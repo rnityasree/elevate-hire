@@ -25,11 +25,113 @@ import MenuBookIcon from "@mui/icons-material/MenuBook";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import CodeIcon from "@mui/icons-material/Code";
 import TimelineIcon from "@mui/icons-material/Timeline";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 import { toPng } from "html-to-image";
+import API from "../services/api";
+
+// Maps career names to relevant roadmap.sh pages.
+const getOfficialRoadmapUrl = (role) => {
+  const value = role.trim().toLowerCase();
+
+  const roadmaps = [
+    {
+      keywords: ["full stack", "full-stack", "fullstack", "mern"],
+      url: "https://roadmap.sh/full-stack",
+    },
+    {
+      keywords: ["frontend", "front-end", "front end"],
+      url: "https://roadmap.sh/frontend",
+    },
+    {
+      keywords: ["backend", "back-end", "back end"],
+      url: "https://roadmap.sh/backend",
+    },
+    {
+      keywords: ["data analyst", "data analytics", "data analysis"],
+      url: "https://roadmap.sh/data-analyst",
+    },
+    {
+      keywords: ["data engineer", "data engineering"],
+      url: "https://roadmap.sh/data-engineer",
+    },
+    {
+      keywords: ["ai engineer", "artificial intelligence"],
+      url: "https://roadmap.sh/ai-engineer",
+    },
+    {
+      keywords: [
+        "machine learning",
+        "machine-learning",
+        "ml engineer",
+      ],
+      url: "https://roadmap.sh/ai-data-scientist",
+    },
+    {
+      keywords: ["cybersecurity", "cyber security"],
+      url: "https://roadmap.sh/cyber-security",
+    },
+    {
+      keywords: ["devops"],
+      url: "https://roadmap.sh/devops",
+    },
+    {
+      keywords: ["python developer", "python programming", "python"],
+      url: "https://roadmap.sh/python",
+    },
+    {
+      keywords: ["java developer", "java programming", "java"],
+      url: "https://roadmap.sh/java",
+    },
+    {
+      keywords: ["react developer", "react"],
+      url: "https://roadmap.sh/react",
+    },
+    {
+      keywords: ["sql"],
+      url: "https://roadmap.sh/sql",
+    },
+    {
+      keywords: ["software engineer", "software developer"],
+      url: "https://roadmap.sh/software-design-architecture",
+    },
+    {
+      keywords: ["system design", "system designer"],
+      url: "https://roadmap.sh/system-design",
+    },
+    {
+      keywords: ["cloud engineer", "cloud architect", "cloud computing"],
+      url: "https://roadmap.sh/aws",
+    },
+    {
+      keywords: ["android developer", "android"],
+      url: "https://roadmap.sh/android",
+    },
+    {
+      keywords: ["ios developer", "ios"],
+      url: "https://roadmap.sh/ios",
+    },
+    {
+      keywords: ["blockchain"],
+      url: "https://roadmap.sh/blockchain",
+    },
+    {
+      keywords: ["ux designer", "ui designer", "ui/ux", "ui ux"],
+      url: "https://roadmap.sh/ux-design",
+    },
+  ];
+
+  const match = roadmaps.find((item) =>
+    item.keywords.some((keyword) => value.includes(keyword))
+  );
+
+  return match?.url || "https://roadmap.sh/";
+};
 
 export default function CareerRoadmap() {
-  const [targetRole, setTargetRole] = useState("Full Stack MERN Developer");
+  const [targetRole, setTargetRole] = useState(
+    "Full Stack MERN Developer"
+  );
   const [timeframe, setTimeframe] = useState("6 Months");
   const [loading, setLoading] = useState(false);
   const [exportingImg, setExportingImg] = useState(false);
@@ -38,56 +140,100 @@ export default function CareerRoadmap() {
 
   const roadmapRef = useRef(null);
 
+  const officialRoadmapUrl = getOfficialRoadmapUrl(targetRole);
+
   const handleGenerateRoadmap = async () => {
-    if (!targetRole.trim()) return;
+    if (!targetRole.trim()) {
+      setErrorMsg("Please enter a career role first.");
+      return;
+    }
 
     setLoading(true);
     setErrorMsg("");
 
     try {
-      const response = await fetch("/api/roadmap/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetRole, timeframe }),
+      // Uses the shared API client so it works on Vercel too, and sends the
+      // login token so the roadmap is personalised to the student's skills.
+      const response = await API.post("/roadmap/generate", {
+        targetRole: targetRole.trim(),
+        timeframe,
       });
 
-      const result = await response.json();
+      const result = response.data;
 
-      if (response.ok && result.success) {
+      if (result.success) {
         setRoadmap(result.data);
       } else {
-        setErrorMsg(result.message || "Failed to generate AI roadmap. Please try again.");
+        setErrorMsg(
+          result.message ||
+            "Failed to generate the AI roadmap. Please try again."
+        );
       }
     } catch (err) {
       console.error("Roadmap Generation Error:", err);
-      // Fallback data
+
+      // Fallback roadmap when the backend cannot be reached.
       setRoadmap({
         role: targetRole,
-        timeframe: timeframe,
-        overview: `Tailored pathway for ${targetRole}.`,
+        timeframe,
+        overview: `A suggested learning pathway for ${targetRole}. Use the official roadmap link below for the role-specific learning path.`,
         coreSkills: [
-          "Data Structures & Algorithms",
-          "Full Stack Architecture",
-          "Cloud Infrastructure",
-          "CI/CD Automation",
+          "Programming Fundamentals",
+          "Data Structures and Algorithms",
+          "Problem Solving",
+          "Git and GitHub",
+          "Projects and Practical Experience",
         ],
         certifications: [
-          "AWS Certified Developer – Associate",
-          "MongoDB Certified Developer",
-          "Meta Front-End Professional",
+          "Choose certifications relevant to your target role",
+          "Build practical projects",
+          "Create a professional portfolio",
         ],
         practicePlatforms: [
-          { name: "LeetCode", focus: "Data Structures & Algorithms" },
-          { name: "Frontend Mentor", focus: "Real-world UI Challenges" },
-          { name: "SystemDesign.one", focus: "Scalable Architecture" },
+          {
+            name: "LeetCode",
+            focus: "Data Structures and Algorithms",
+          },
+          {
+            name: "GitHub",
+            focus: "Projects and version control",
+          },
+          {
+            name: "roadmap.sh",
+            focus: "Role-based learning roadmaps",
+          },
         ],
         timeline: [
-          { phase: "Phase 1: Core Fundamentals", duration: "Month 1", description: "Master core concepts and language fundamentals." },
-          { phase: "Phase 2: Advanced Concepts", duration: "Month 2-3", description: "Build scalable microservices and databases." },
-          { phase: "Phase 3: Production Projects", duration: "Month 4-5", description: "Deploy full-stack applications with CI/CD pipelines." },
-          { phase: "Phase 4: Placement Prep", duration: "Month 6", description: "Practice mock interviews and algorithm challenges." },
+          {
+            phase: "Phase 1: Fundamentals",
+            duration: "Month 1",
+            description:
+              "Learn the core concepts and programming fundamentals for your chosen role.",
+          },
+          {
+            phase: "Phase 2: Technical Skills",
+            duration: "Month 2-3",
+            description:
+              "Study the technologies, tools, and frameworks relevant to your career goal.",
+          },
+          {
+            phase: "Phase 3: Practical Projects",
+            duration: "Month 4-5",
+            description:
+              "Build projects that demonstrate your knowledge and practical skills.",
+          },
+          {
+            phase: "Phase 4: Career Preparation",
+            duration: "Month 6",
+            description:
+              "Prepare your portfolio, practise interviews, and apply for relevant opportunities.",
+          },
         ],
       });
+
+      setErrorMsg(
+        "The AI service could not be reached. A general fallback roadmap is displayed; you can still explore the official roadmap below."
+      );
     } finally {
       setLoading(false);
     }
@@ -95,19 +241,22 @@ export default function CareerRoadmap() {
 
   const handleExportImage = async () => {
     if (!roadmapRef.current) return;
+
     setExportingImg(true);
 
     try {
       const dataUrl = await toPng(roadmapRef.current, {
         cacheBust: true,
-        backgroundColor: "#0b0f19", // Clean dark background matching theme
+        backgroundColor: "#0b0f19",
       });
+
       const link = document.createElement("a");
-      link.download = `${targetRole.replace(/\s+/g, "_")}_Roadmap.png`;
+      link.download = `${targetRole.replace(/[^\w-]+/g, "_")}_Roadmap.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
       console.error("Failed to export roadmap image:", err);
+      setErrorMsg("Unable to export the roadmap image. Please try again.");
     } finally {
       setExportingImg(false);
     }
@@ -146,24 +295,35 @@ export default function CareerRoadmap() {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background:
+              "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
+            fontSize: {
+              xs: "2rem",
+              sm: "2.75rem",
+              md: "3.25rem",
+            },
             mb: 1,
           }}
         >
           AI-Powered Career Pathway
         </Typography>
 
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: "650px", mx: "auto" }}>
-          Input your target job role to generate a personalized learning roadmap, skill progression timeline, and exportable image.
+        <Typography
+          variant="body1"
+          sx={{
+            color: "rgba(203, 213, 225, 0.8)",
+            maxWidth: "650px",
+            mx: "auto",
+          }}
+        >
+          Enter your target career to generate a learning roadmap,
+          explore official learning paths, and plan your skill development.
         </Typography>
       </Box>
 
-      {/* Input Control Box */}
+      {/* Career Input */}
       <Paper
         elevation={0}
         sx={{
@@ -174,38 +334,53 @@ export default function CareerRoadmap() {
           border: "1px solid rgba(255, 255, 255, 0.08)",
         }}
       >
-        <Grid container spacing={2} alignItems="center">
-          <Grid item xs={12} sm={6} md={6}>
+        <Grid container spacing={2} sx={{ alignItems: "center" }}>
+          <Grid size={{ xs: 12, sm: 6, md: 6 }}>
             <TextField
               fullWidth
               label="Target Role or Goal"
-              placeholder="e.g. Cloud Architect, AI Engineer, Full Stack Developer"
+              placeholder="e.g. Full Stack Developer, Data Analyst, AI Engineer"
               value={targetRole}
               onChange={(e) => setTargetRole(e.target.value)}
-              InputProps={{
-                sx: { color: "#fff", borderRadius: "12px" },
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  handleGenerateRoadmap();
+                }
               }}
-              InputLabelProps={{ sx: { color: "rgba(203, 213, 225, 0.7)" } }}
+              slotProps={{ input: {
+                sx: { color: "#fff", borderRadius: "12px" },
+              }, inputLabel: {
+                sx: { color: "rgba(203, 213, 225, 0.7)" },
+              } }}
             />
           </Grid>
-          <Grid item xs={12} sm={3} md={3}>
+
+          <Grid size={{ xs: 12, sm: 3, md: 3 }}>
             <TextField
               fullWidth
               label="Target Timeframe"
               value={timeframe}
               onChange={(e) => setTimeframe(e.target.value)}
-              InputProps={{
+              slotProps={{ input: {
                 sx: { color: "#fff", borderRadius: "12px" },
-              }}
-              InputLabelProps={{ sx: { color: "rgba(203, 213, 225, 0.7)" } }}
+              }, inputLabel: {
+                sx: { color: "rgba(203, 213, 225, 0.7)" },
+              } }}
             />
           </Grid>
-          <Grid item xs={12} sm={3} md={3}>
+
+          <Grid size={{ xs: 12, sm: 3, md: 3 }}>
             <Button
               fullWidth
               variant="contained"
               disabled={loading}
-              startIcon={loading ? <CircularProgress size={20} color="inherit" /> : <AutoAwesomeIcon />}
+              startIcon={
+                loading ? (
+                  <CircularProgress size={20} color="inherit" />
+                ) : (
+                  <AutoAwesomeIcon />
+                )
+              }
               onClick={handleGenerateRoadmap}
               sx={{
                 py: 1.8,
@@ -219,52 +394,169 @@ export default function CareerRoadmap() {
             </Button>
           </Grid>
         </Grid>
+
+        <Typography
+          variant="body2"
+          sx={{ color: "rgba(203, 213, 225, 0.65)", mt: 2 }}
+        >
+          Explore the learning roadmap for your chosen career, even if
+          AI generation is temporarily unavailable.
+        </Typography>
+
+        <Button
+          component="a"
+          href={officialRoadmapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outlined"
+          startIcon={<OpenInNewIcon />}
+          sx={{
+            mt: 1,
+            borderRadius: "12px",
+            fontWeight: 700,
+            color: "#60a5fa",
+            borderColor: "rgba(96, 165, 250, 0.5)",
+            "&:hover": {
+              borderColor: "#60a5fa",
+              bgcolor: "rgba(96, 165, 250, 0.1)",
+            },
+          }}
+        >
+          Explore Official Roadmap
+        </Button>
       </Paper>
 
       {errorMsg && (
-        <Alert severity="error" sx={{ borderRadius: "12px" }}>
+        <Alert
+          severity={roadmap ? "warning" : "error"}
+          sx={{ borderRadius: "12px" }}
+        >
           {errorMsg}
         </Alert>
       )}
 
-      {/* Generated Roadmap Display Area */}
+      {/* Generated Roadmap */}
       {roadmap && (
         <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
           {/* Action Bar */}
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Typography variant="h5" fontWeight={800} sx={{ color: "#fff" }}>
-              Personalized Pathway: <span style={{ color: "#60a5fa" }}>{roadmap.role}</span>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            sx={{ flexWrap: "wrap", justifyContent: "space-between", alignItems: { xs: "stretch", sm: "center" } }}
+          >
+            <Typography
+              variant="h5"
+              sx={{ fontWeight: 800, color: "#fff", overflowWrap: "anywhere" }}
+            >
+              Personalized Pathway:{" "}
+              <span style={{ color: "#60a5fa" }}>
+                {roadmap.role || targetRole}
+              </span>
             </Typography>
 
-            <Button
-              variant="outlined"
-              startIcon={exportingImg ? <CircularProgress size={18} color="inherit" /> : <ImageIcon />}
-              onClick={handleExportImage}
-              disabled={exportingImg}
-              sx={{
-                borderRadius: "12px",
-                fontWeight: 700,
-                color: "#38bdf8",
-                borderColor: "rgba(56, 189, 248, 0.4)",
-                "&:hover": { borderColor: "#38bdf8", bgcolor: "rgba(56, 189, 248, 0.1)" },
-              }}
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1.5}
+              sx={{ flexWrap: "wrap" }}
             >
-              Save Image
-            </Button>
+              <Button
+                component="a"
+                href={officialRoadmapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outlined"
+                startIcon={<OpenInNewIcon />}
+                sx={{
+                  borderRadius: "12px",
+                  fontWeight: 700,
+                  color: "#60a5fa",
+                  borderColor: "rgba(96, 165, 250, 0.5)",
+                  "&:hover": {
+                    borderColor: "#60a5fa",
+                    bgcolor: "rgba(96, 165, 250, 0.1)",
+                  },
+                }}
+              >
+                Explore Official Roadmap
+              </Button>
+
+              <Button
+                variant="outlined"
+                startIcon={
+                  exportingImg ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <ImageIcon />
+                  )
+                }
+                onClick={handleExportImage}
+                disabled={exportingImg}
+                sx={{
+                  borderRadius: "12px",
+                  fontWeight: 700,
+                  color: "#38bdf8",
+                  borderColor: "rgba(56, 189, 248, 0.4)",
+                  "&:hover": {
+                    borderColor: "#38bdf8",
+                    bgcolor: "rgba(56, 189, 248, 0.1)",
+                  },
+                }}
+              >
+                {exportingImg ? "Saving..." : "Save Image"}
+              </Button>
+            </Stack>
           </Stack>
 
-          {/* Targeted Export Wrapper */}
+          {/* Exportable Roadmap Content */}
           <Box
             ref={roadmapRef}
-            sx={{ display: "flex", flexDirection: "column", gap: 3, p: { xs: 0, sm: 2 }, borderRadius: "16px" }}
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 3,
+              p: { xs: 0, sm: 2 },
+              borderRadius: "16px",
+            }}
           >
             <Alert severity="info" sx={{ borderRadius: "12px" }}>
-              {roadmap.overview}
+              {roadmap.overview ||
+                `Learning pathway for ${roadmap.role || targetRole}.`}
             </Alert>
 
+            {/* Skills from the student's profile that this role needs */}
+            {roadmap.alreadyHave?.length > 0 && (
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ flexWrap: "wrap", rowGap: 1, alignItems: "center" }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{ fontWeight: 800, color: "#34d399" }}
+                >
+                  You already have:
+                </Typography>
+                {roadmap.alreadyHave.map((skill) => (
+                  <Chip
+                    key={skill}
+                    size="small"
+                    icon={<CheckCircleOutlinedIcon />}
+                    label={skill}
+                    sx={{
+                      fontWeight: 700,
+                      color: "#34d399",
+                      bgcolor: "rgba(16, 185, 129, 0.12)",
+                      border: "1px solid rgba(52, 211, 153, 0.3)",
+                      "& .MuiChip-icon": { color: "#34d399" },
+                    }}
+                  />
+                ))}
+              </Stack>
+            )}
+
             <Grid container spacing={3}>
-              {/* Must-Have Technical Skills */}
-              <Grid item xs={12} md={6}>
+              {/* Technical Skills */}
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Card
                   sx={{
                     p: 3,
@@ -275,22 +567,47 @@ export default function CareerRoadmap() {
                     border: "1px solid rgba(255, 255, 255, 0.08)",
                   }}
                 >
-                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center", mb: 2 }}
+                  >
                     <CodeIcon sx={{ color: "#60a5fa" }} />
-                    <Typography variant="h6" fontWeight={800} sx={{ color: "#fff" }}>
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: 800, color: "#fff" }}
+                    >
                       Must-Have Technical Skills
                     </Typography>
                   </Stack>
-                  <Divider sx={{ mb: 2, borderColor: "rgba(255, 255, 255, 0.08)" }} />
+
+                  <Divider
+                    sx={{
+                      mb: 2,
+                      borderColor: "rgba(255, 255, 255, 0.08)",
+                    }}
+                  />
+
                   <List disablePadding>
-                    {roadmap.coreSkills?.map((skill, idx) => (
-                      <ListItem key={idx} disableGutters sx={{ py: 0.8 }}>
-                        <ListItemIcon sx={{ minWidth: 32, color: "#60a5fa" }}>
+                    {(roadmap.coreSkills || []).map((skill, idx) => (
+                      <ListItem
+                        key={idx}
+                        disableGutters
+                        sx={{ py: 0.8 }}
+                      >
+                        <ListItemIcon
+                          sx={{ minWidth: 32, color: "#60a5fa" }}
+                        >
                           <CheckCircleOutlinedIcon fontSize="small" />
                         </ListItemIcon>
+
                         <ListItemText
                           primary={skill}
-                          primaryTypographyProps={{ fontSize: "0.92rem", color: "rgba(203, 213, 225, 0.9)", fontWeight: 600 }}
+                          slotProps={{ primary: {
+                            fontSize: "0.92rem",
+                            color: "rgba(203, 213, 225, 0.9)",
+                            fontWeight: 600,
+                          } }}
                         />
                       </ListItem>
                     ))}
@@ -298,8 +615,8 @@ export default function CareerRoadmap() {
                 </Card>
               </Grid>
 
-              {/* Target Certifications & Platforms */}
-              <Grid item xs={12} md={6}>
+              {/* Certifications and Practice Platforms */}
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Card
                   sx={{
                     p: 3,
@@ -314,14 +631,26 @@ export default function CareerRoadmap() {
                   }}
                 >
                   <Box>
-                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      sx={{ alignItems: "center", mb: 2 }}
+                    >
                       <WorkspacePremiumIcon sx={{ color: "#f59e0b" }} />
-                      <Typography variant="h6" fontWeight={800} sx={{ color: "#fff" }}>
+                      <Typography
+                        variant="h6"
+                        sx={{ fontWeight: 800, color: "#fff" }}
+                      >
                         Target Certifications
                       </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1} sx={{ mb: 3 }}>
-                      {roadmap.certifications?.map((cert, idx) => (
+
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{ flexWrap: "wrap", rowGap: 1, mb: 3 }}
+                    >
+                      {(roadmap.certifications || []).map((cert, idx) => (
                         <Chip
                           key={idx}
                           label={cert}
@@ -338,29 +667,52 @@ export default function CareerRoadmap() {
                   </Box>
 
                   <Box>
-                    <Divider sx={{ my: 2, borderColor: "rgba(255, 255, 255, 0.08)" }} />
-                    <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 1.5 }}>
+                    <Divider
+                      sx={{
+                        my: 2,
+                        borderColor: "rgba(255, 255, 255, 0.08)",
+                      }}
+                    />
+
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      sx={{ alignItems: "center", mb: 1.5 }}
+                    >
                       <MenuBookIcon sx={{ color: "#60a5fa" }} />
-                      <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#fff" }}>
+                      <Typography
+                        variant="subtitle1"
+                        sx={{ fontWeight: 800, color: "#fff" }}
+                      >
                         Recommended Practice Platforms
                       </Typography>
                     </Stack>
-                    {roadmap.practicePlatforms?.map((platform, idx) => (
-                      <Box key={idx} sx={{ mb: 1 }}>
-                        <Typography variant="subtitle2" fontWeight={700} sx={{ color: "#60a5fa" }}>
-                          {platform.name}
-                        </Typography>
-                        <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
-                          {platform.focus}
-                        </Typography>
-                      </Box>
-                    ))}
+
+                    {(roadmap.practicePlatforms || []).map(
+                      (platform, idx) => (
+                        <Box key={idx} sx={{ mb: 1 }}>
+                          <Typography
+                            variant="subtitle2"
+                            sx={{ fontWeight: 700, color: "#60a5fa" }}
+                          >
+                            {platform.name}
+                          </Typography>
+
+                          <Typography
+                            variant="caption"
+                            sx={{ color: "rgba(203, 213, 225, 0.7)" }}
+                          >
+                            {platform.focus}
+                          </Typography>
+                        </Box>
+                      )
+                    )}
                   </Box>
                 </Card>
               </Grid>
 
-              {/* Execution Timeline */}
-              <Grid item xs={12}>
+              {/* Learning Timeline */}
+              <Grid size={{ xs: 12 }}>
                 <Card
                   sx={{
                     p: 3,
@@ -370,16 +722,23 @@ export default function CareerRoadmap() {
                     border: "1px solid rgba(255, 255, 255, 0.08)",
                   }}
                 >
-                  <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 3 }}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ alignItems: "center", mb: 3 }}
+                  >
                     <TimelineIcon sx={{ color: "#60a5fa" }} />
-                    <Typography variant="h6" fontWeight={800} sx={{ color: "#fff" }}>
+                    <Typography
+                      variant="h6"
+                      sx={{ fontWeight: 800, color: "#fff" }}
+                    >
                       Execution Timeline
                     </Typography>
                   </Stack>
 
                   <Grid container spacing={2}>
-                    {roadmap.timeline?.map((step, idx) => (
-                      <Grid item xs={12} sm={6} md={3} key={idx}>
+                    {(roadmap.timeline || []).map((step, idx) => (
+                      <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx}>
                         <Paper
                           elevation={0}
                           sx={{
@@ -405,10 +764,21 @@ export default function CareerRoadmap() {
                                 color: "#60a5fa",
                               }}
                             />
-                            <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#fff", mb: 1 }}>
+
+                            <Typography
+                              variant="subtitle2"
+                              sx={{ fontWeight: 800, color: "#fff", mb: 1 }}
+                            >
                               {step.phase}
                             </Typography>
-                            <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.7)", fontSize: "0.82rem" }}>
+
+                            <Typography
+                              variant="body2"
+                              sx={{
+                                color: "rgba(203, 213, 225, 0.7)",
+                                fontSize: "0.82rem",
+                              }}
+                            >
                               {step.description}
                             </Typography>
                           </Box>

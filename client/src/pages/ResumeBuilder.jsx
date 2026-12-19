@@ -130,9 +130,7 @@ const ResumeBuilder = () => {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -148,8 +146,8 @@ const ResumeBuilder = () => {
       </Box>
 
       {/* Top Action Bar */}
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
-        <Typography variant="h6" fontWeight={800} sx={{ color: "#fff" }}>
+      <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
+        <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
           Live Interactive Canvas
         </Typography>
         <Button
@@ -176,7 +174,7 @@ const ResumeBuilder = () => {
       {/* Grid: Editor Left, Live Preview Right */}
       <Grid container spacing={3}>
         {/* Editor Column */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -191,54 +189,51 @@ const ResumeBuilder = () => {
           >
             {/* Personal Details Section */}
             <Box>
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
                 <PersonIcon sx={{ color: "#60a5fa" }} />
-                <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#fff" }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
                   Personal Information
                 </Typography>
               </Stack>
 
               <Grid container spacing={2}>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <TextField
                     label="Full Name"
                     fullWidth
                     size="small"
                     value={resumeData.fullName}
                     onChange={(e) => setResumeData({ ...resumeData, fullName: e.target.value })}
-                    InputLabelProps={{ style: { color: "rgba(203, 213, 225, 0.7)" } }}
-                    InputProps={{
+                    slotProps={{ input: {
                       style: { color: "#fff" },
                       sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }}
+                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
                   />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                   <TextField
                     label="Email"
                     fullWidth
                     size="small"
                     value={resumeData.email}
                     onChange={(e) => setResumeData({ ...resumeData, email: e.target.value })}
-                    InputLabelProps={{ style: { color: "rgba(203, 213, 225, 0.7)" } }}
-                    InputProps={{
+                    slotProps={{ input: {
                       style: { color: "#fff" },
                       sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }}
+                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
                   />
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={{ xs: 6 }}>
                   <TextField
                     label="Phone"
                     fullWidth
                     size="small"
                     value={resumeData.phone}
                     onChange={(e) => setResumeData({ ...resumeData, phone: e.target.value })}
-                    InputLabelProps={{ style: { color: "rgba(203, 213, 225, 0.7)" } }}
-                    InputProps={{
+                    slotProps={{ input: {
                       style: { color: "#fff" },
                       sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }}
+                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
                   />
                 </Grid>
               </Grid>
@@ -248,8 +243,8 @@ const ResumeBuilder = () => {
 
             {/* AI Summary Section */}
             <Box>
-              <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1.5 }}>
-                <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#fff" }}>
+              <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
                   Professional Summary
                 </Typography>
 
@@ -277,10 +272,10 @@ const ResumeBuilder = () => {
                 fullWidth
                 value={resumeData.summary}
                 onChange={(e) => setResumeData({ ...resumeData, summary: e.target.value })}
-                InputProps={{
+                slotProps={{ input: {
                   style: { color: "#fff" },
                   sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                }}
+                } }}
               />
             </Box>
 
@@ -288,9 +283,9 @@ const ResumeBuilder = () => {
 
             {/* Skills Input */}
             <Box>
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
                 <CodeIcon sx={{ color: "#34d399" }} />
-                <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#fff" }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
                   Skills & Expertise
                 </Typography>
               </Stack>
@@ -303,10 +298,10 @@ const ResumeBuilder = () => {
                   value={newSkill}
                   onChange={(e) => setNewSkill(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleAddSkill()}
-                  InputProps={{
+                  slotProps={{ input: {
                     style: { color: "#fff" },
                     sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                  }}
+                  } }}
                 />
                 <Button
                   variant="outlined"
@@ -318,7 +313,7 @@ const ResumeBuilder = () => {
                 </Button>
               </Stack>
 
-              <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
+              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
                 {resumeData.skills.map((skill, idx) => (
                   <Chip
                     key={idx}
@@ -339,7 +334,7 @@ const ResumeBuilder = () => {
         </Grid>
 
         {/* Real-time Document Paper Preview */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Paper
             elevation={10}
             sx={{
@@ -353,7 +348,7 @@ const ResumeBuilder = () => {
           >
             {/* Header Preview */}
             <Box sx={{ borderBottom: "2px solid #2563eb", pb: 2, mb: 2 }}>
-              <Typography variant="h4" fontWeight={900} sx={{ color: "#1e3a8a" }}>
+              <Typography variant="h4" sx={{ fontWeight: 900, color: "#1e3a8a" }}>
                 {resumeData.fullName || "Your Name"}
               </Typography>
               <Typography variant="body2" sx={{ color: "#4b5563" }}>
@@ -363,7 +358,7 @@ const ResumeBuilder = () => {
 
             {/* Summary */}
             <Box sx={{ mb: 2.5 }}>
-              <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#2563eb", textTransform: "uppercase" }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase" }}>
                 Professional Summary
               </Typography>
               <Typography variant="body2" sx={{ color: "#374151", mt: 0.5, lineHeight: 1.5 }}>
@@ -373,7 +368,7 @@ const ResumeBuilder = () => {
 
             {/* Skills */}
             <Box sx={{ mb: 2.5 }}>
-              <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
                 Skills
               </Typography>
               <Typography variant="body2" sx={{ color: "#374151" }}>
@@ -383,13 +378,13 @@ const ResumeBuilder = () => {
 
             {/* Experience */}
             <Box sx={{ mb: 2.5 }}>
-              <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
                 Experience
               </Typography>
               {resumeData.experience.map((exp) => (
                 <Box key={exp.id} sx={{ mb: 1 }}>
-                  <Stack direction="row" justifyContent="space-between">
-                    <Typography variant="body2" fontWeight={700}>
+                  <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
                       {exp.role} - {exp.company}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "#6b7280" }}>
@@ -405,13 +400,13 @@ const ResumeBuilder = () => {
 
             {/* Education */}
             <Box>
-              <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
                 Education
               </Typography>
               {resumeData.education.map((edu) => (
                 <Box key={edu.id}>
-                  <Stack direction="row" justifyContent="space-between">
-                    <Typography variant="body2" fontWeight={700}>
+                  <Stack direction="row" sx={{ justifyContent: "space-between" }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
                       {edu.degree}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "#6b7280" }}>

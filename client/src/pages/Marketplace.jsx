@@ -167,9 +167,7 @@ const Marketplace = () => {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -200,7 +198,7 @@ const Marketplace = () => {
           gap: 2,
         }}
       >
-        <Stack direction="row" spacing={2} alignItems="center">
+        <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
           <Paper
             elevation={0}
             sx={{
@@ -219,7 +217,7 @@ const Marketplace = () => {
               <Typography variant="caption" sx={{ color: "#93c5fd", fontWeight: 700, display: "block" }}>
                 WALLET BALANCE
               </Typography>
-              <Typography variant="subtitle1" fontWeight={900} sx={{ color: "#fff", lineHeight: 1 }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 900, color: "#fff", lineHeight: 1 }}>
                 {userTokens} Tokens
               </Typography>
             </Box>
@@ -249,7 +247,7 @@ const Marketplace = () => {
       )}
 
       {/* Filter Tabs & Search */}
-      <Stack direction={{ xs: "column", md: "row" }} justifyContent="space-between" alignItems="center" gap={2}>
+      <Stack direction={{ xs: "column", md: "row" }} sx={{ justifyContent: "space-between", alignItems: "center", gap: 2 }}>
         <Tabs
           value={activeCategory}
           onChange={(e, val) => setActiveCategory(val)}
@@ -268,21 +266,21 @@ const Marketplace = () => {
           placeholder="Search tutors, skills..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon sx={{ color: "rgba(255,255,255,0.4)" }} />
               </InputAdornment>
             ),
             sx: { borderRadius: "12px", bgcolor: "rgba(255,255,255,0.03)", color: "#fff" },
-          }}
+          } }}
         />
       </Stack>
 
       {/* Service Listings Grid */}
       <Grid container spacing={3}>
         {filteredServices.map((service) => (
-          <Grid item xs={12} sm={6} md={4} key={service.id}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={service.id}>
             <Card
               sx={{
                 borderRadius: "20px",
@@ -303,35 +301,35 @@ const Marketplace = () => {
             >
               <Box>
                 {/* Seller Info */}
-                <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 2 }}>
                   <Avatar sx={{ bgcolor: "#2563eb", fontWeight: 800 }}>{service.avatar}</Avatar>
                   <Box sx={{ overflow: "hidden" }}>
-                    <Stack direction="row" spacing={0.5} alignItems="center">
-                      <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#fff" }} noWrap>
+                    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#fff" }} noWrap>
                         {service.sellerName}
                       </Typography>
                       <VerifiedIcon sx={{ fontSize: 16, color: "#60a5fa" }} />
                     </Stack>
-                    <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }} noWrap display="block">
+                    <Typography variant="caption" sx={{ display: "block", color: "rgba(203, 213, 225, 0.6)" }} noWrap>
                       {service.role}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Typography variant="h6" fontWeight={800} sx={{ color: "#fff", fontSize: "1.05rem", mb: 1, lineHeight: 1.3 }}>
+                <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", fontSize: "1.05rem", mb: 1, lineHeight: 1.3 }}>
                   {service.title}
                 </Typography>
 
                 {/* Rating & Response Time */}
-                <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
                   <Rating value={service.rating} precision={0.1} size="small" readOnly />
-                  <Typography variant="caption" fontWeight={800} sx={{ color: "#f59e0b" }}>
+                  <Typography variant="caption" sx={{ fontWeight: 800, color: "#f59e0b" }}>
                     {service.rating} ({service.reviewsCount})
                   </Typography>
                 </Stack>
 
                 {/* Skills Tags */}
-                <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1} sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1, mb: 2 }}>
                   {service.skills.map((skill, idx) => (
                     <Chip
                       key={idx}
@@ -350,12 +348,12 @@ const Marketplace = () => {
 
               <Box>
                 <Divider sx={{ my: 1.5, borderColor: "rgba(255, 255, 255, 0.08)" }} />
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
                   <Box>
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.5)", display: "block" }}>
                       SESSION FEE
                     </Typography>
-                    <Typography variant="h6" fontWeight={900} sx={{ color: "#60a5fa" }}>
+                    <Typography variant="h6" sx={{ fontWeight: 900, color: "#60a5fa" }}>
                       {service.price} Tokens
                     </Typography>
                   </Box>
@@ -375,7 +373,7 @@ const Marketplace = () => {
       </Grid>
 
       {/* List Service Dialog */}
-      <Dialog open={openModal} onClose={() => setOpenModal(false)} PaperProps={{ sx: { borderRadius: "20px", p: 1 } }}>
+      <Dialog open={openModal} onClose={() => setOpenModal(false)} slotProps={{ paper: { sx: { borderRadius: "20px", p: 1 } } }}>
         <DialogTitle fontWeight={800}>List Your Micro-Service</DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
           <TextField

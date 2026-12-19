@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 import {
     Alert,
@@ -51,7 +52,7 @@ const JobMatch = () => {
 
             const res = await axios.post(
 
-                "http://localhost:5000/api/ai/job-match",
+                `${BASE_URL}/api/ai/job-match`,
 
                 {
 
@@ -124,7 +125,7 @@ const JobMatch = () => {
 
                 <Typography
                     variant="h3"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
 
@@ -165,7 +166,7 @@ const JobMatch = () => {
 
                 <Typography
                     variant="h5"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
 
@@ -234,10 +235,10 @@ const JobMatch = () => {
                     <Grid
                         container
                         spacing={3}
-                        mb={4}
+                        sx={{ mb: 4 }}
                     >
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <Card sx={{borderRadius:4}}>
 
@@ -252,7 +253,7 @@ const JobMatch = () => {
 
                                     <Typography
                                         variant="h3"
-                                        fontWeight={700}
+                                        sx={{ fontWeight: 700 }}
                                     >
 
                                         {result.matchScore}%
@@ -271,7 +272,7 @@ const JobMatch = () => {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <Card sx={{borderRadius:4}}>
 
@@ -286,8 +287,7 @@ const JobMatch = () => {
 
                                     <Typography
                                         variant="h5"
-                                        fontWeight={700}
-                                        mt={2}
+                                        sx={{ fontWeight: 700, mt: 2 }}
                                     >
 
                                         {result.hiringProbability}
@@ -313,7 +313,7 @@ const JobMatch = () => {
                         spacing={3}
                     >                        {/* Strengths */}
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <Card
                                 sx={{
@@ -326,13 +326,13 @@ const JobMatch = () => {
 
                                     <Typography
                                         variant="h5"
-                                        fontWeight={700}
+                                        sx={{ fontWeight: 700 }}
                                         gutterBottom
                                     >
                                         Strengths
                                     </Typography>
 
-                                    <Stack spacing={2} mt={3}>
+                                    <Stack spacing={2} sx={{ mt: 3 }}>
 
                                         {result.strengths?.map((item, index) => (
 
@@ -363,7 +363,7 @@ const JobMatch = () => {
 
                         {/* Missing Skills */}
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <Card
                                 sx={{
@@ -376,7 +376,7 @@ const JobMatch = () => {
 
                                     <Typography
                                         variant="h5"
-                                        fontWeight={700}
+                                        sx={{ fontWeight: 700 }}
                                         gutterBottom
                                     >
                                         Missing Skills
@@ -385,9 +385,8 @@ const JobMatch = () => {
                                     <Stack
                                         direction="row"
                                         spacing={1}
-                                        flexWrap="wrap"
+                                        sx={{ flexWrap: "wrap", mt: 3 }}
                                         useFlexGap
-                                        mt={3}
                                     >
 
                                         {result.missingSkills?.map((item, index) => (
@@ -415,7 +414,7 @@ const JobMatch = () => {
 
                         </Grid>
 
-                        <Grid item xs={12}>                            <Card
+                        <Grid size={{ xs: 12 }}>                            <Card
                                 sx={{
                                     borderRadius: 4
                                 }}
@@ -425,13 +424,13 @@ const JobMatch = () => {
 
                                     <Typography
                                         variant="h5"
-                                        fontWeight={700}
+                                        sx={{ fontWeight: 700 }}
                                         gutterBottom
                                     >
                                         AI Recommendations
                                     </Typography>
 
-                                    <Stack spacing={2} mt={3}>
+                                    <Stack spacing={2} sx={{ mt: 3 }}>
 
                                         {result.recommendations?.map((item, index) => (
 

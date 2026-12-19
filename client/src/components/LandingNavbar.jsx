@@ -91,8 +91,7 @@ function LandingNavbar() {
                     <Stack
                         direction="row"
                         spacing={1.5}
-                        alignItems="center"
-                        sx={{ cursor: "pointer" }}
+                        sx={{ alignItems: "center", cursor: "pointer" }}
                         onClick={() => navigate("/")}
                     >
                         <AutoAwesome
@@ -146,9 +145,7 @@ function LandingNavbar() {
                     <Stack
                         direction="row"
                         spacing={1.5}
-                        alignItems="center"
-                        sx={{
-                            ml: 4,
+                        sx={{ alignItems: "center", ml: 4,
                             display: {
                                 xs: "none",
                                 md: "flex"
@@ -226,13 +223,13 @@ function LandingNavbar() {
                 anchor="right"
                 open={drawerOpen}
                 onClose={() => setDrawerOpen(false)}
-                PaperProps={{
+                slotProps={{ paper: {
                     sx: {
                         width: 280,
                         bgcolor: "background.paper",
                         color: "text.primary"
                     }
-                }}
+                } }}
             >
                 <Box
                     sx={{
@@ -242,7 +239,7 @@ function LandingNavbar() {
                         p: 2
                     }}
                 >
-                    <Typography variant="h6" fontWeight={700}>
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>
                         Menu
                     </Typography>
                     <IconButton onClick={() => setDrawerOpen(false)}>

@@ -219,7 +219,7 @@ function MockInterview() {
 
                     <Typography
                         variant="h3"
-                        fontWeight={700}
+                        sx={{ fontWeight: 700 }}
                         gutterBottom
                     >
 
@@ -246,7 +246,7 @@ function MockInterview() {
 
                         <Typography
                             variant="h4"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                         >
 
                             Overall Score: {report.overallScore}/100
@@ -286,13 +286,13 @@ function MockInterview() {
 
                         <Divider sx={{ my:4 }} />                        <Typography
                             variant="h5"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                             gutterBottom
                         >
                             Strengths
                         </Typography>
 
-                        <Stack spacing={2} mb={4}>
+                        <Stack spacing={2} sx={{ mb: 4 }}>
 
                             {report.strengths.map((item, index) => (
 
@@ -317,13 +317,13 @@ function MockInterview() {
 
                         <Typography
                             variant="h5"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                             gutterBottom
                         >
                             Improvements
                         </Typography>
 
-                        <Stack spacing={2} mb={4}>
+                        <Stack spacing={2} sx={{ mb: 4 }}>
 
                             {report.improvements.map((item, index) => (
 
@@ -350,7 +350,7 @@ function MockInterview() {
 
                         <Typography
                             variant="h5"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                             gutterBottom
                         >
                             Overall Feedback
@@ -423,7 +423,7 @@ function MockInterview() {
 
                 <Typography
                     variant="h3"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
 
@@ -463,7 +463,7 @@ function MockInterview() {
 
                     <Typography
                         variant="h5"
-                        fontWeight={700}
+                        sx={{ fontWeight: 700 }}
                         gutterBottom
                     >
                         Paste Job Description
@@ -507,8 +507,7 @@ function MockInterview() {
                 <>
 
                     <Typography
-                        fontWeight={600}
-                        mb={1}
+                        sx={{ fontWeight: 600, mb: 1 }}
                     >
                         Question {questionNumber} of {totalQuestions}
                     </Typography>
@@ -551,15 +550,14 @@ function MockInterview() {
                                 <Stack
                                     direction="row"
                                     spacing={1}
-                                    alignItems="center"
-                                    mb={1}
+                                    sx={{ alignItems: "center", mb: 1 }}
                                 >
 
                                     {msg.sender === "user"
                                         ? <Person />
                                         : <SmartToy />}
 
-                                    <Typography fontWeight={700}>
+                                    <Typography sx={{ fontWeight: 700 }}>
                                         {msg.sender === "user"
                                             ? "You"
                                             : "AI Interviewer"}
@@ -567,7 +565,7 @@ function MockInterview() {
 
                                 </Stack>
 
-                                <Typography whiteSpace="pre-line">
+                                <Typography sx={{ whiteSpace: "pre-line" }}>
                                     {msg.text}
                                 </Typography>
 

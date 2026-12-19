@@ -170,8 +170,7 @@ function CompanyProfile() {
 
                 <Typography
                     variant="h4"
-                    fontWeight={700}
-                    mb={3}
+                    sx={{ fontWeight: 700, mb: 3 }}
                 >
 
                     Company Profile
@@ -211,7 +210,7 @@ function CompanyProfile() {
 
                     <Grid container spacing={2}>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -223,7 +222,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -235,7 +234,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
 
                             <TextField
                                 fullWidth
@@ -247,7 +246,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -259,7 +258,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -271,7 +270,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -283,7 +282,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -295,7 +294,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
 
                             <TextField
                                 fullWidth
@@ -307,7 +306,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
 
                             <TextField
                                 fullWidth
@@ -321,11 +320,11 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
 
                             <Typography
                                 variant="h6"
-                                fontWeight={600}
+                                sx={{ fontWeight: 600 }}
                             >
 
                                 Social Links
@@ -334,7 +333,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={4}>
+                        <Grid size={{ xs: 12, md: 4 }}>
 
                             <TextField
                                 fullWidth
@@ -346,7 +345,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={4}>
+                        <Grid size={{ xs: 12, md: 4 }}>
 
                             <TextField
                                 fullWidth
@@ -358,7 +357,7 @@ function CompanyProfile() {
 
                         </Grid>
 
-                        <Grid item xs={12} md={4}>
+                        <Grid size={{ xs: 12, md: 4 }}>
 
                             <TextField
                                 fullWidth

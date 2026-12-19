@@ -35,6 +35,7 @@ import VideocamIcon from "@mui/icons-material/Videocam";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 import GroupsIcon from "@mui/icons-material/Groups";
 import TimelineIcon from "@mui/icons-material/Timeline";
+import VerifiedIcon from "@mui/icons-material/Verified";
 
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -50,6 +51,7 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
 
   const menu = [
     { name: "Dashboard", path: "/dashboard", icon: <DashboardIcon /> },
+    { name: "Skill Passport", path: "/skill-passport", icon: <VerifiedIcon /> },
     { name: "Abroad Studies", path: "/abroad", icon: <PublicIcon /> },
     { name: "Fetch Jobs", path: "/gov-jobs", icon: <SchoolIcon /> },
     { name: "Resume Upload", path: "/resume-upload", icon: <DescriptionIcon /> },
@@ -123,16 +125,15 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
 
         {!isCollapsed && (
           <>
-            <Typography fontWeight={800} fontSize="0.95rem" noWrap sx={{ color: "text.primary" }}>
+            <Typography noWrap sx={{ fontWeight: 800, fontSize: "0.95rem", color: "text.primary" }}>
               {user?.name || "Student"}
             </Typography>
 
             <Typography
               variant="caption"
               color="text.secondary"
-              display="block"
               noWrap
-              sx={{ mb: 1.5 }}
+              sx={{ display: "block", mb: 1.5 }}
             >
               {user?.email || "user@domain.com"}
             </Typography>

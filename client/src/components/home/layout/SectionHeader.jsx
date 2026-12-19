@@ -14,7 +14,7 @@ function SectionHeader({
     >
       <Typography
         variant="h3"
-        fontWeight={800}
+        sx={{ fontWeight: 800 }}
         gutterBottom
       >
         {title}

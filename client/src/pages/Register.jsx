@@ -187,10 +187,7 @@ function Register() {
 
                     {/* LEFT PANEL */}
 {/*
-                    <Grid
-                        item
-                        xs={12}
-                        md={6}
+                    <Grid size={{ xs: 12, md: 6 }}
                         sx={{
                             display: {
                                 xs: "none",
@@ -207,7 +204,7 @@ function Register() {
 
                         <Typography
                             variant="h3"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                             gutterBottom
                         >
                             Join ElevateHire
@@ -235,7 +232,7 @@ function Register() {
 
                             <Box>
 
-                                <Typography fontWeight={700}>
+                                <Typography sx={{ fontWeight: 700 }}>
                                     Resume Intelligence
                                 </Typography>
 
@@ -259,7 +256,7 @@ function Register() {
 
                             <Box>
 
-                                <Typography fontWeight={700}>
+                                <Typography sx={{ fontWeight: 700 }}>
                                     AI Career Coach
                                 </Typography>
 
@@ -283,7 +280,7 @@ function Register() {
 
                             <Box>
 
-                                <Typography fontWeight={700}>
+                                <Typography sx={{ fontWeight: 700 }}>
                                     Job Matching
                                 </Typography>
 
@@ -306,7 +303,7 @@ function Register() {
 
                             <Box>
 
-                                <Typography fontWeight={700}>
+                                <Typography sx={{ fontWeight: 700 }}>
                                     Career Growth
                                 </Typography>
 
@@ -322,10 +319,7 @@ function Register() {
 
                     {/* RIGHT PANEL */}
 
-                    <Grid
-                        item
-                        xs={12}
-                    >
+                    <Grid size={{ xs: 12 }}>
 
                         <Box
                             sx={{
@@ -338,7 +332,7 @@ function Register() {
 
                             <Typography
                                 variant="h4"
-                                fontWeight={700}
+                                sx={{ fontWeight: 700 }}
                                 gutterBottom
                             >
                                 Create Account 🚀
@@ -346,7 +340,7 @@ function Register() {
 
                             <Typography
                                 color="text.secondary"
-                                mb={4}
+                                sx={{ mb: 4 }}
                             >
                                 Start your AI-powered career journey today.
                             </Typography>
@@ -375,7 +369,7 @@ function Register() {
                             >
                                                                 <Grid container spacing={2}>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Full Name"
                                             name="name"
@@ -385,7 +379,7 @@ function Register() {
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Email Address"
                                             type="email"
@@ -396,7 +390,7 @@ function Register() {
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Phone Number"
                                             name="phone"
@@ -405,7 +399,7 @@ function Register() {
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Password"
                                             name="password"
@@ -417,7 +411,7 @@ function Register() {
                                             value={formData.password}
                                             onChange={handleChange}
                                             required
-                                            InputProps={{
+                                            slotProps={{ input: {
                                                 endAdornment: (
                                                     <InputAdornment position="end">
                                                         <IconButton
@@ -433,11 +427,11 @@ function Register() {
                                                         </IconButton>
                                                     </InputAdornment>
                                                 )
-                                            }}
+                                            } }}
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
 
                                         <LinearProgress
                                             variant="determinate"
@@ -461,7 +455,7 @@ function Register() {
 
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Confirm Password"
                                             type={
@@ -476,7 +470,7 @@ function Register() {
                                                 )
                                             }
                                             required
-                                            InputProps={{
+                                            slotProps={{ input: {
                                                 endAdornment: (
                                                     <InputAdornment position="end">
                                                         <IconButton
@@ -492,24 +486,24 @@ function Register() {
                                                         </IconButton>
                                                     </InputAdornment>
                                                 )
-                                            }}
+                                            } }}
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <TextField
                                             label="Years of Experience"
                                             type="number"
                                             name="experienceYears"
                                             value={formData.experienceYears}
                                             onChange={handleChange}
-                                            inputProps={{
+                                            slotProps={{ htmlInput: {
                                                 min: 0
-                                            }}
+                                            } }}
                                         />
                                     </Grid>
 
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
 
                                         <FormControl fullWidth>
 
@@ -546,7 +540,7 @@ function Register() {
 
                                     </Grid>
 
-                                    <Grid item xs={12} sm={6}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
 
                                         <FormControl fullWidth>
 

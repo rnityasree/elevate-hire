@@ -196,7 +196,7 @@ function ReviewsSection() {
                 </Typography>
               </Box>
 
-              <Stack direction="row" spacing={2} alignItems="center">
+              <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                 <Avatar
                   sx={{
                     bgcolor: alpha(theme.palette.primary.main, 0.8),
@@ -210,7 +210,7 @@ function ReviewsSection() {
                 <Box>
                   <Typography
                     variant="subtitle2"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     color="#f8fafc"
                   >
                     {rev.name}
@@ -230,7 +230,7 @@ function ReviewsSection() {
           onClose={handleClose}
           maxWidth="xs"
           fullWidth
-          PaperProps={{
+          slotProps={{ paper: {
             sx: {
               borderRadius: "20px",
               bgcolor: "#0f172a",
@@ -238,7 +238,7 @@ function ReviewsSection() {
               border: `1px solid ${alpha(theme.palette.primary.main, 0.3)}`,
               p: 1,
             },
-          }}
+          } }}
         >
           <DialogTitle sx={{ fontWeight: 700, fontSize: "1.25rem" }}>
             Add Your Review

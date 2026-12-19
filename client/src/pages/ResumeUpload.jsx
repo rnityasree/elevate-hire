@@ -115,7 +115,7 @@ function ResumeUpload() {
             >
                 <Typography
                     variant="h3"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
                     Resume Upload
@@ -145,14 +145,14 @@ function ResumeUpload() {
 
                 <Typography
                     variant="h5"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                 >
                     Upload PDF Resume
                 </Typography>
 
                 <Typography
                     color="text.secondary"
-                    mb={4}
+                    sx={{ mb: 4 }}
                 >
                     Supported format: PDF only
                 </Typography>
@@ -173,7 +173,7 @@ function ResumeUpload() {
                 </Button>
 
                 {file && (
-                    <Box mt={4}>
+                    <Box sx={{ mt: 4 }}>
                         <Chip
                             icon={<Description />}
                             label={file.name}
@@ -187,7 +187,7 @@ function ResumeUpload() {
                     </Box>
                 )}
 
-                <Box mt={5}>
+                <Box sx={{ mt: 5 }}>
                     <Button
                         variant="contained"
                         size="large"
@@ -205,12 +205,12 @@ function ResumeUpload() {
                 </Box>
 
                 {loading && (
-                    <Box mt={4}>
+                    <Box sx={{ mt: 4 }}>
                         <LinearProgress />
                         <Typography
                             variant="body2"
                             color="text.secondary"
-                            mt={1}
+                            sx={{ mt: 1 }}
                         >
                             Uploading and analyzing your resume...
                         </Typography>
@@ -253,8 +253,7 @@ function ResumeUpload() {
                     <Stack
                         direction="row"
                         spacing={2}
-                        alignItems="center"
-                        mb={3}
+                        sx={{ alignItems: "center", mb: 3 }}
                     >
                         <CheckCircle
                             color="success"
@@ -262,7 +261,7 @@ function ResumeUpload() {
                         />
                         <Typography
                             variant="h5"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                         >
                             Resume Uploaded Successfully
                         </Typography>
@@ -277,7 +276,7 @@ function ResumeUpload() {
                             variant="outlined"
                             sx={{ p: 2, borderRadius: 3 }}
                         >
-                            <Typography fontWeight={600}>Resume File</Typography>
+                            <Typography sx={{ fontWeight: 600 }}>Resume File</Typography>
                             <Typography color="text.secondary">
                                 {resumeData.fileName}
                             </Typography>
@@ -287,7 +286,7 @@ function ResumeUpload() {
                             variant="outlined"
                             sx={{ p: 2, borderRadius: 3 }}
                         >
-                            <Typography fontWeight={600}>Extracted Text</Typography>
+                            <Typography sx={{ fontWeight: 600 }}>Extracted Text</Typography>
                             <Typography color="text.secondary">
                                 {resumeData.extractedText?.length || 0} Characters
                             </Typography>
@@ -297,10 +296,10 @@ function ResumeUpload() {
                             variant="outlined"
                             sx={{ p: 2, borderRadius: 3 }}
                         >
-                            <Typography fontWeight={600}>Status</Typography>
+                            <Typography sx={{ fontWeight: 600 }}>Status</Typography>
                             <Typography
                                 color="success.main"
-                                fontWeight={600}
+                                sx={{ fontWeight: 600 }}
                             >
                                 Ready for AI Analysis
                             </Typography>
@@ -310,7 +309,7 @@ function ResumeUpload() {
                     <Stack
                         direction={{ xs: "column", sm: "row" }}
                         spacing={2}
-                        mt={4}
+                        sx={{ mt: 4 }}
                     >
                         <Button
                             variant="contained"

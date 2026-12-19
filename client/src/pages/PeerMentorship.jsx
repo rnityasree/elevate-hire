@@ -145,9 +145,7 @@ export default function PeerMentorship() {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -178,12 +176,12 @@ export default function PeerMentorship() {
           gap: 2,
         }}
       >
-        <Stack direction="row" spacing={2} alignItems="center">
+        <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
           <Avatar sx={{ bgcolor: "rgba(37, 99, 235, 0.2)", color: "#60a5fa" }}>
             <WorkHistoryIcon />
           </Avatar>
           <Box>
-            <Typography variant="subtitle1" fontWeight={800} sx={{ color: "#fff" }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
               Want to Become a Verified Mentor?
             </Typography>
             <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
@@ -215,7 +213,7 @@ export default function PeerMentorship() {
       )}
 
       {/* Search & Domain Filter Bar */}
-      <Stack direction={{ xs: "column", md: "row" }} justifyContent="space-between" alignItems="center" gap={2}>
+      <Stack direction={{ xs: "column", md: "row" }} sx={{ justifyContent: "space-between", alignItems: "center", gap: 2 }}>
         <Tabs
           value={activeDomain}
           onChange={(e, val) => setActiveDomain(val)}
@@ -234,21 +232,21 @@ export default function PeerMentorship() {
           placeholder="Search mentor name, title, or company..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          InputProps={{
+          slotProps={{ input: {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchIcon sx={{ color: "rgba(255,255,255,0.4)" }} />
               </InputAdornment>
             ),
             sx: { borderRadius: "12px", bgcolor: "rgba(255,255,255,0.03)", color: "#fff", width: 280 },
-          }}
+          } }}
         />
       </Stack>
 
       {/* Mentors Grid */}
       <Grid container spacing={3}>
         {filteredMentors.map((mentor) => (
-          <Grid item xs={12} sm={6} md={4} key={mentor.id}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={mentor.id}>
             <Card
               sx={{
                 borderRadius: "20px",
@@ -268,18 +266,18 @@ export default function PeerMentorship() {
               }}
             >
               <Box>
-                <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center", mb: 2 }}>
                   <Avatar sx={{ bgcolor: "#2563eb", width: 50, height: 50, fontWeight: 800 }}>
                     {mentor.avatar}
                   </Avatar>
                   <Box sx={{ overflow: "hidden" }}>
-                    <Stack direction="row" spacing={0.5} alignItems="center">
-                      <Typography variant="h6" fontWeight={800} sx={{ color: "#fff", fontSize: "1.1rem" }} noWrap>
+                    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                      <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", fontSize: "1.1rem" }} noWrap>
                         {mentor.name}
                       </Typography>
                       <CheckCircleIcon sx={{ fontSize: 18, color: "#60a5fa" }} />
                     </Stack>
-                    <Typography variant="caption" sx={{ color: "#93c5fd", fontWeight: 700 }} display="block" noWrap>
+                    <Typography variant="caption" sx={{ display: "block", color: "#93c5fd", fontWeight: 700 }} noWrap>
                       {mentor.title}
                     </Typography>
                   </Box>
@@ -289,14 +287,14 @@ export default function PeerMentorship() {
                   {mentor.bio}
                 </Typography>
 
-                <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 2 }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
                   <Rating value={mentor.rating} precision={0.05} size="small" readOnly />
-                  <Typography variant="caption" fontWeight={800} sx={{ color: "#f59e0b" }}>
+                  <Typography variant="caption" sx={{ fontWeight: 800, color: "#f59e0b" }}>
                     {mentor.rating} ({mentor.sessionsCount} sessions)
                   </Typography>
                 </Stack>
 
-                <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
                   <Chip
                     label={`${mentor.experienceYears}+ Yrs Exp`}
                     size="small"
@@ -331,9 +329,9 @@ export default function PeerMentorship() {
       <Dialog
         open={gatekeeperModalOpen}
         onClose={() => setGatekeeperModalOpen(false)}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { borderRadius: "20px", p: 2, bgcolor: "#111827", color: "#fff", maxWidth: 450, width: "100%" },
-        }}
+        } }}
       >
         <DialogTitle fontWeight={800} sx={{ px: 0 }}>
           Mentor Eligibility Verification
@@ -349,9 +347,9 @@ export default function PeerMentorship() {
             value={userExpYears}
             onChange={(e) => setUserExpYears(Number(e.target.value))}
             fullWidth
-            InputProps={{
+            slotProps={{ input: {
               sx: { color: "#fff", borderRadius: "12px" },
-            }}
+            } }}
           />
 
           {!isEligibleToMentor ? (
@@ -386,9 +384,9 @@ export default function PeerMentorship() {
       <Dialog
         open={Boolean(selectedMentor)}
         onClose={() => setSelectedMentor(null)}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: { borderRadius: "20px", p: 2, bgcolor: "#111827", color: "#fff", maxWidth: 450, width: "100%" },
-        }}
+        } }}
       >
         <DialogTitle fontWeight={800} sx={{ px: 0 }}>
           Schedule Session with {selectedMentor?.name}

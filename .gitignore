@@ -32,3 +32,4 @@ server/uploads/
 # Environment files
 server/.env
 client/.env
+mail to be sent.txt

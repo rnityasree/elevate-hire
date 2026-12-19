@@ -9,6 +9,7 @@ import {
 
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
+import Copilot from "../components/Copilot";
 
 const DRAWER_WIDTH = 270;
 
@@ -80,6 +81,8 @@ function MainLayout({ children }) {
           </Box>
         </Box>
       </Box>
+
+      <Copilot />
     </Box>
   );
 }

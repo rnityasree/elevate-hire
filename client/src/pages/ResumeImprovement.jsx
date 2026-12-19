@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 import {
   Box,
@@ -33,7 +34,7 @@ const ResumeImprovement = () => {
     try {
       const token = localStorage.getItem("token");
       const res = await axios.get(
-        "http://localhost:5000/api/ai/resume-improvement",
+        `${BASE_URL}/api/ai/resume-improvement`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -53,10 +54,7 @@ const ResumeImprovement = () => {
   if (loading) {
     return (
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        height="70vh"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "70vh" }}
       >
         <CircularProgress size={70} sx={{ color: "#60a5fa" }} />
       </Box>
@@ -97,7 +95,7 @@ const ResumeImprovement = () => {
           boxShadow: "0 10px 30px rgba(37, 99, 235, 0.2)",
         }}
       >
-        <Typography variant="h3" fontWeight={800} gutterBottom sx={{ fontSize: { xs: "2rem", sm: "2.75rem" } }}>
+        <Typography variant="h3" gutterBottom sx={{ fontWeight: 800, fontSize: { xs: "2rem", sm: "2.75rem" } }}>
           AI Resume Improvement
         </Typography>
 
@@ -107,8 +105,8 @@ const ResumeImprovement = () => {
       </Paper>
 
       {/* Score Cards */}
-      <Grid container spacing={3} mb={4}>
-        <Grid item xs={12} md={4}>
+      <Grid container spacing={3} sx={{ mb: 4 }}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -119,7 +117,7 @@ const ResumeImprovement = () => {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <TrendingUpIcon sx={{ fontSize: 42, color: "#34d399", mb: 1 }} />
-              <Typography variant="h3" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {data?.atsScore ?? "-"}
               </Typography>
               <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
@@ -129,7 +127,7 @@ const ResumeImprovement = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -140,7 +138,7 @@ const ResumeImprovement = () => {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <PsychologyIcon sx={{ fontSize: 42, color: "#60a5fa", mb: 1 }} />
-              <Typography variant="h3" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {data?.resumeScore ?? "-"}
               </Typography>
               <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
@@ -150,7 +148,7 @@ const ResumeImprovement = () => {
           </Card>
         </Grid>
 
-        <Grid item xs={12} md={4}>
+        <Grid size={{ xs: 12, md: 4 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -161,7 +159,7 @@ const ResumeImprovement = () => {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <DescriptionIcon sx={{ fontSize: 42, color: "#c084fc", mb: 1 }} />
-              <Typography variant="h3" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {data?.resumeLength ?? 0}
               </Typography>
               <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
@@ -184,7 +182,7 @@ const ResumeImprovement = () => {
           border: "1px solid rgba(255, 255, 255, 0.08)",
         }}
       >
-        <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+        <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
           Overall Resume Quality
         </Typography>
 
@@ -207,7 +205,7 @@ const ResumeImprovement = () => {
       {/* Breakdown Grid */}
       <Grid container spacing={3}>
         {/* Professional Summary */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -217,7 +215,7 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 Professional Summary
               </Typography>
 
@@ -236,7 +234,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* Improved Experience */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -247,11 +245,11 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 Improved Experience
               </Typography>
 
-              <Stack spacing={2} mt={3}>
+              <Stack spacing={2} sx={{ mt: 3 }}>
                 {data?.improvedExperience?.map((item, index) => (
                   <Paper
                     key={index}
@@ -274,7 +272,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* Missing Skills */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -285,11 +283,11 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 Missing Skills
               </Typography>
 
-              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={3}>
+              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", mt: 3 }} useFlexGap>
                 {data?.missingSkills?.map((skill, index) => (
                   <Chip
                     key={index}
@@ -309,7 +307,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* ATS Suggestions */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -319,11 +317,11 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 ATS Suggestions
               </Typography>
 
-              <Stack spacing={2} mt={3}>
+              <Stack spacing={2} sx={{ mt: 3 }}>
                 {data?.atsSuggestions?.map((item, index) => (
                   <Paper
                     key={index}
@@ -346,7 +344,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* Recruiter Feedback */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -357,11 +355,11 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 Recruiter Feedback
               </Typography>
 
-              <Stack spacing={2} mt={3}>
+              <Stack spacing={2} sx={{ mt: 3 }}>
                 {data?.recruiterFeedback?.map((item, index) => (
                   <Paper
                     key={index}
@@ -384,7 +382,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* Suggested Keywords */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -395,11 +393,11 @@ const ResumeImprovement = () => {
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
                 Suggested Keywords
               </Typography>
 
-              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap mt={3}>
+              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", mt: 3 }} useFlexGap>
                 {data?.keywords?.map((item, index) => (
                   <Chip
                     key={index}
@@ -420,7 +418,7 @@ const ResumeImprovement = () => {
         </Grid>
 
         {/* AI Insight Footer */}
-        <Grid item xs={12}>
+        <Grid size={{ xs: 12 }}>
           <Paper
             elevation={0}
             sx={{
@@ -431,11 +429,11 @@ const ResumeImprovement = () => {
               border: "1px solid rgba(96, 165, 250, 0.25)",
             }}
           >
-            <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
               <AutoAwesomeIcon sx={{ fontSize: 40, color: "#60a5fa" }} />
 
               <Box>
-                <Typography variant="h5" fontWeight={700} sx={{ color: "#60a5fa" }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: "#60a5fa" }}>
                   AI Insight
                 </Typography>
 

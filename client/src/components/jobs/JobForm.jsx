@@ -277,8 +277,7 @@ function JobForm({ mode = "create" }) {
 
                 <Typography
                     variant="h4"
-                    fontWeight={700}
-                    mb={3}
+                    sx={{ fontWeight: 700, mb: 3 }}
                 >
 
                     {mode === "create"

@@ -115,15 +115,14 @@ function ResetPassword() {
 
                 <Typography
                     variant="h4"
-                    fontWeight={700}
-                    mb={1}
+                    sx={{ fontWeight: 700, mb: 1 }}
                 >
                     Reset Password
                 </Typography>
 
                 <Typography
                     color="text.secondary"
-                    mb={4}
+                    sx={{ mb: 4 }}
                 >
                     Enter your new password.
                 </Typography>
@@ -169,7 +168,7 @@ function ResetPassword() {
                         onChange={(e) =>
                             setPassword(e.target.value)
                         }
-                        InputProps={{
+                        slotProps={{ input: {
                             endAdornment: (
 
                                 <InputAdornment position="end">
@@ -191,7 +190,7 @@ function ResetPassword() {
                                 </InputAdornment>
 
                             )
-                        }}
+                        } }}
                     />
 
                     <TextField
@@ -208,7 +207,7 @@ function ResetPassword() {
                         onChange={(e) =>
                             setConfirmPassword(e.target.value)
                         }
-                        InputProps={{
+                        slotProps={{ input: {
                             endAdornment: (
 
                                 <InputAdornment position="end">
@@ -230,7 +229,7 @@ function ResetPassword() {
                                 </InputAdornment>
 
                             )
-                        }}
+                        } }}
                     />
 
                     <Button
@@ -261,7 +260,7 @@ function ResetPassword() {
                 </Box>
 
                 <Typography
-                    mt={4}
+                    sx={{ mt: 4 }}
                     align="center"
                 >
 

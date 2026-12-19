@@ -104,10 +104,7 @@ function Login() {
 
                     {/* Left Side */}
 
-                    <Grid
-                        item
-                        xs={12}
-                        md={6}
+                    <Grid size={{ xs: 12, md: 6 }}
                         sx={{
                             background:
                                 "linear-gradient(180deg,#2563eb,#4338ca)",
@@ -124,7 +121,7 @@ function Login() {
 
                         <Typography
                             variant="h3"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                             gutterBottom
                         >
                             ElevateHire
@@ -143,7 +140,7 @@ function Login() {
                         <Box sx={{ mb: 4, display: "flex", gap: 2 }}>
                             <School fontSize="large" />
                             <Box>
-                                <Typography fontWeight={600}>
+                                <Typography sx={{ fontWeight: 600 }}>
                                     Resume Intelligence
                                 </Typography>
 
@@ -156,7 +153,7 @@ function Login() {
                         <Box sx={{ mb: 4, display: "flex", gap: 2 }}>
                             <Psychology fontSize="large" />
                             <Box>
-                                <Typography fontWeight={600}>
+                                <Typography sx={{ fontWeight: 600 }}>
                                     AI Mock Interviews
                                 </Typography>
 
@@ -169,7 +166,7 @@ function Login() {
                         <Box sx={{ mb: 4, display: "flex", gap: 2 }}>
                             <TrendingUp fontSize="large" />
                             <Box>
-                                <Typography fontWeight={600}>
+                                <Typography sx={{ fontWeight: 600 }}>
                                     Career Roadmaps
                                 </Typography>
 
@@ -182,7 +179,7 @@ function Login() {
                         <Box sx={{ display: "flex", gap: 2 }}>
                             <Work fontSize="large" />
                             <Box>
-                                <Typography fontWeight={600}>
+                                <Typography sx={{ fontWeight: 600 }}>
                                     Jobs & Internships
                                 </Typography>
 
@@ -196,11 +193,7 @@ function Login() {
 
                     {/* Right Side */}
 
-                    <Grid
-                        item
-                        xs={12}
-                        md={6}
-                    >
+                    <Grid size={{ xs: 12, md: 6 }}>
 
                         <Box
                             sx={{
@@ -213,7 +206,7 @@ function Login() {
 
                             <Typography
                                 variant="h4"
-                                fontWeight={700}
+                                sx={{ fontWeight: 700 }}
                                 gutterBottom
                             >
                                 Welcome Back 👋
@@ -221,7 +214,7 @@ function Login() {
 
                             <Typography
                                 color="text.secondary"
-                                mb={4}
+                                sx={{ mb: 4 }}
                             >
                                 Login to continue your career journey.
                             </Typography>
@@ -264,7 +257,7 @@ function Login() {
                                         setPassword(e.target.value)
                                     }
                                     required
-                                    InputProps={{
+                                    slotProps={{ input: {
                                         endAdornment: (
                                             <InputAdornment position="end">
 
@@ -282,7 +275,7 @@ function Login() {
 
                                             </InputAdornment>
                                         )
-                                    }}
+                                    } }}
                                 />
 
                                 <Box

@@ -88,6 +88,29 @@ const userSchema = new mongoose.Schema(
             uploadedAt: Date
         },
 
+        // Verified Skill Passport
+        githubUsername: {
+            type: String,
+            trim: true,
+            default: ""
+        },
+
+        verifiedSkills: [
+            {
+                name: String,
+                method: {
+                    type: String,
+                    enum: ["quiz", "github"]
+                },
+                score: Number,
+                evidence: String,
+                verifiedAt: {
+                    type: Date,
+                    default: Date.now
+                }
+            }
+        ],
+
         // Mentorship
         isAvailableAsMentor: {
             type: Boolean,

@@ -135,9 +135,7 @@ function EmployerRegister() {
 
                     variant="h4"
 
-                    fontWeight={700}
-
-                    mb={4}
+                    sx={{ fontWeight: 700, mb: 4 }}
 
                 >
 
@@ -165,7 +163,7 @@ function EmployerRegister() {
 
                     <Grid container spacing={2}>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Full Name"
@@ -176,7 +174,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Email"
@@ -188,7 +186,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Phone"
@@ -198,7 +196,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Password"
@@ -210,7 +208,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Company Name"
@@ -221,7 +219,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Company Email"
@@ -232,7 +230,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Industry"
@@ -242,7 +240,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 select
                                 fullWidth
@@ -275,7 +273,7 @@ function EmployerRegister() {
                             </TextField>
                         </Grid>
 
-                        <Grid item xs={12} md={6}>
+                        <Grid size={{ xs: 12, md: 6 }}>
                             <TextField
                                 fullWidth
                                 label="Founded Year"
@@ -285,7 +283,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Website"
@@ -295,7 +293,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 label="Location"
@@ -305,7 +303,7 @@ function EmployerRegister() {
                             />
                         </Grid>
 
-                        <Grid item xs={12}>
+                        <Grid size={{ xs: 12 }}>
                             <TextField
                                 fullWidth
                                 multiline
@@ -363,7 +361,7 @@ function EmployerRegister() {
 
                 <Typography
                     align="center"
-                    mt={3}
+                    sx={{ mt: 3 }}
                 >
 
                     Already have an account?{" "}

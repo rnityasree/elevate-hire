@@ -130,7 +130,7 @@ function FAQSection() {
                   },
                 }}
               >
-                <Typography fontWeight={700} fontSize="1.05rem">
+                <Typography sx={{ fontWeight: 700, fontSize: "1.05rem" }}>
                   {faq.question}
                 </Typography>
               </AccordionSummary>
@@ -142,7 +142,7 @@ function FAQSection() {
                   pt: 0,
                 }}
               >
-                <Typography color="#94a3b8" lineHeight={1.8}>
+                <Typography color="#94a3b8" sx={{ lineHeight: 1.8 }}>
                   {faq.answer}
                 </Typography>
               </AccordionDetails>

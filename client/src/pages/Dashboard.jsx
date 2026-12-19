@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 import {
   Box,
@@ -46,7 +47,7 @@ function Dashboard() {
       try {
         const token = localStorage.getItem("token");
         const response = await axios.get(
-          "http://localhost:5000/api/dashboard",
+          `${BASE_URL}/api/dashboard`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -111,9 +112,7 @@ function Dashboard() {
 
           <Typography
             variant="h3"
-            fontWeight={900}
-            sx={{
-              fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
+            sx={{ fontWeight: 900, fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
               letterSpacing: "-1px",
               mb: 1.5,
               textShadow: "0 4px 12px rgba(0, 0, 0, 0.2)",
@@ -218,7 +217,7 @@ function Dashboard() {
         />
 
         <DashboardCard
-          title="ATS Score"
+          title="Resume Structure Score"
           value={`${dashboard.atsScore}%`}
           icon={<Assessment sx={{ fontSize: 28 }} />}
           color="#f97316"
@@ -227,7 +226,7 @@ function Dashboard() {
 
       {/* AI Career Tools */}
       <Box sx={{ width: "100%" }}>
-        <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 2.5, letterSpacing: "-0.5px" }}>
+        <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 2.5, letterSpacing: "-0.5px" }}>
           AI Career Tools
         </Typography>
 
@@ -266,7 +265,7 @@ function Dashboard() {
           >
             <AutoAwesome sx={{ fontSize: 38, color: "#60a5fa" }} />
             <Box>
-              <Typography variant="h6" fontWeight={700} sx={{ color: "text.primary", mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 AI Resume Review
               </Typography>
               <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.5 }}>
@@ -298,7 +297,7 @@ function Dashboard() {
           >
             <Work sx={{ fontSize: 38, color: "#34d399" }} />
             <Box>
-              <Typography variant="h6" fontWeight={700} sx={{ color: "text.primary", mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 AI Job Match
               </Typography>
               <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.5 }}>
@@ -330,7 +329,7 @@ function Dashboard() {
           >
             <Psychology sx={{ fontSize: 38, color: "#c084fc" }} />
             <Box>
-              <Typography variant="h6" fontWeight={700} sx={{ color: "text.primary", mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 Interview Prep
               </Typography>
               <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.5 }}>
@@ -362,7 +361,7 @@ function Dashboard() {
           >
             <EmojiEvents sx={{ fontSize: 38, color: "#fbbf24" }} />
             <Box>
-              <Typography variant="h6" fontWeight={700} sx={{ color: "text.primary", mb: 0.5 }}>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 Mock Interview
               </Typography>
               <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.5 }}>
@@ -396,7 +395,7 @@ function Dashboard() {
           }}
         >
           <Box sx={{ mb: 3 }}>
-            <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 1 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 1 }}>
               Resume Overview
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6 }}>
@@ -454,7 +453,7 @@ function Dashboard() {
           }}
         >
           <Box sx={{ mb: 3 }}>
-            <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 1 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 1 }}>
               Recommended Jobs
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.6 }}>

@@ -44,7 +44,7 @@ function FooterSection() {
         >
           {/* Brand Info Column */}
           <Box sx={{ maxWidth: 360 }}>
-            <Stack direction="row" spacing={1.5} alignItems="center" mb={2}>
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 2 }}>
               <Box
                 sx={{
                   width: 36,
@@ -62,9 +62,7 @@ function FooterSection() {
               </Box>
               <Typography
                 variant="h6"
-                fontWeight={800}
-                sx={{
-                  color: "#f8fafc",
+                sx={{ fontWeight: 800, color: "#f8fafc",
                   letterSpacing: "-0.5px",
                 }}
               >
@@ -86,9 +84,8 @@ function FooterSection() {
           <Box>
             <Typography
               variant="subtitle1"
-              fontWeight={700}
+              sx={{ fontWeight: 700, mb: 2.5 }}
               color="#f8fafc"
-              mb={2.5}
             >
               Quick Links
             </Typography>
@@ -118,20 +115,19 @@ function FooterSection() {
           <Box>
             <Typography
               variant="subtitle1"
-              fontWeight={700}
+              sx={{ fontWeight: 700, mb: 2.5 }}
               color="#f8fafc"
-              mb={2.5}
             >
               Contact
             </Typography>
             <Stack spacing={1.5}>
-              <Typography variant="body2" color="#94a3b8" fontSize="0.9rem">
+              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
                 support@elevatehire.com
               </Typography>
-              <Typography variant="body2" color="#94a3b8" fontSize="0.9rem">
+              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
                 Bengaluru, India
               </Typography>
-              <Typography variant="body2" color="#94a3b8" fontSize="0.9rem">
+              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
                 AI Career Platform
               </Typography>
             </Stack>
@@ -156,7 +152,7 @@ function FooterSection() {
             textAlign: "center",
           }}
         >
-          <Typography variant="body2" color="#64748b" fontSize="0.85rem">
+          <Typography variant="body2" color="#64748b" sx={{ fontSize: "0.85rem" }}>
             © 2026 ElevateHire. All Rights Reserved.
           </Typography>
 

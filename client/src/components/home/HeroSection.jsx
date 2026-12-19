@@ -25,9 +25,7 @@ const HeroSection = () => {
       <Container maxWidth="lg">
         <Stack
           spacing={4}
-          alignItems="center"
-          textAlign="center"
-          sx={{ mx: "auto", maxWidth: 900 }}
+          sx={{ alignItems: "center", textAlign: "center", mx: "auto", maxWidth: 900 }}
         >
           {/* Top AI Badge */}
           <Chip
@@ -78,9 +76,7 @@ const HeroSection = () => {
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={2.5}
-            justifyContent="center"
-            alignItems="center"
-            sx={{ pt: 1, width: "100%" }}
+            sx={{ justifyContent: "center", alignItems: "center", pt: 1, width: "100%" }}
           >
             <Button
               variant="contained"
@@ -134,8 +130,7 @@ const HeroSection = () => {
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={3}
-            justifyContent="center"
-            sx={{ pt: 4, width: "100%" }}
+            sx={{ justifyContent: "center", pt: 4, width: "100%" }}
           >
             {[
               { title: "AI Resume Match", desc: "Instant Score & Feedback" },
@@ -154,7 +149,7 @@ const HeroSection = () => {
                   textAlign: "center",
                 }}
               >
-                <Typography variant="subtitle1" fontWeight={700} color="#f8fafc">
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }} color="#f8fafc">
                   {stat.title}
                 </Typography>
                 <Typography variant="body2" color="#64748b" sx={{ mt: 0.5 }}>

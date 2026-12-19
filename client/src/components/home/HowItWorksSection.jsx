@@ -111,10 +111,8 @@ function HowItWorksSection() {
 
               <Typography
                 variant="h6"
-                fontWeight={700}
-                mb={1}
+                sx={{ fontWeight: 700, mb: 1, fontSize: "1.05rem" }}
                 color="#f8fafc"
-                fontSize="1.05rem"
               >
                 {step.title}
               </Typography>

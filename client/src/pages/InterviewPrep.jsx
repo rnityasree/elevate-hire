@@ -175,7 +175,7 @@ function InterviewPrep() {
 
                 <Typography
                     variant="h3"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
 
@@ -218,7 +218,7 @@ function InterviewPrep() {
 
                     <Typography
                         variant="h5"
-                        fontWeight={700}
+                        sx={{ fontWeight: 700 }}
                         gutterBottom
                     >
 
@@ -289,7 +289,7 @@ function InterviewPrep() {
                         md: "row"
                     }}
                     spacing={2}
-                    mb={3}
+                    sx={{ mb: 3 }}
                 >
 
                     <Button
@@ -323,7 +323,7 @@ function InterviewPrep() {
                     spacing={3}
                 >
 
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
 
                         <Card
                             sx={{
@@ -335,7 +335,7 @@ function InterviewPrep() {
 
                                 <Typography
                                     variant="h5"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                     gutterBottom
                                 >
 
@@ -359,14 +359,12 @@ function InterviewPrep() {
 
                                         <Stack
                                             direction="row"
-                                            justifyContent="space-between"
-                                            alignItems="center"
-                                            mb={2}
+                                            sx={{ justifyContent: "space-between", alignItems: "center", mb: 2 }}
                                         >
 
                                             <Typography
                                                 variant="h6"
-                                                fontWeight={700}
+                                                sx={{ fontWeight: 700 }}
                                             >
                                                 {index + 1}. {item.question}
                                             </Typography>
@@ -380,8 +378,7 @@ function InterviewPrep() {
                                         </Stack>
 
                                         <Typography
-                                            whiteSpace="pre-line"
-                                            lineHeight={1.8}
+                                            sx={{ whiteSpace: "pre-line", lineHeight: 1.8 }}
                                         >
                                             {item.answer}
                                         </Typography>
@@ -396,7 +393,7 @@ function InterviewPrep() {
 
                     </Grid>
 
-                    <Grid item xs={12}>                        <Card
+                    <Grid size={{ xs: 12 }}>                        <Card
                             sx={{
                                 borderRadius: 4
                             }}
@@ -406,7 +403,7 @@ function InterviewPrep() {
 
                                 <Typography
                                     variant="h5"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                     gutterBottom
                                 >
 
@@ -430,15 +427,13 @@ function InterviewPrep() {
 
                                         <Typography
                                             variant="h6"
-                                            fontWeight={700}
-                                            mb={2}
+                                            sx={{ fontWeight: 700, mb: 2 }}
                                         >
                                             {index + 1}. {item.question}
                                         </Typography>
 
                                         <Typography
-                                            whiteSpace="pre-line"
-                                            lineHeight={1.8}
+                                            sx={{ whiteSpace: "pre-line", lineHeight: 1.8 }}
                                         >
                                             {item.answer}
                                         </Typography>
@@ -453,7 +448,7 @@ function InterviewPrep() {
 
                     </Grid>
 
-                    <Grid item xs={12}>                        <Card
+                    <Grid size={{ xs: 12 }}>                        <Card
                             sx={{
                                 borderRadius: 4
                             }}
@@ -463,7 +458,7 @@ function InterviewPrep() {
 
                                 <Typography
                                     variant="h5"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                     gutterBottom
                                 >
                                     HR Questions
@@ -485,15 +480,13 @@ function InterviewPrep() {
 
                                         <Typography
                                             variant="h6"
-                                            fontWeight={700}
-                                            mb={2}
+                                            sx={{ fontWeight: 700, mb: 2 }}
                                         >
                                             {index + 1}. {item.question}
                                         </Typography>
 
                                         <Typography
-                                            whiteSpace="pre-line"
-                                            lineHeight={1.8}
+                                            sx={{ whiteSpace: "pre-line", lineHeight: 1.8 }}
                                         >
                                             {item.answer}
                                         </Typography>

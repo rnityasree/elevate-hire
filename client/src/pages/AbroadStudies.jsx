@@ -155,9 +155,7 @@ const AbroadStudies = () => {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -237,8 +235,7 @@ const AbroadStudies = () => {
       >
         <Typography
           variant="caption"
-          fontWeight={800}
-          sx={{ color: "text.secondary", letterSpacing: "1px", textTransform: "uppercase" }}
+          sx={{ fontWeight: 800, color: "text.secondary", letterSpacing: "1px", textTransform: "uppercase" }}
         >
           Choose Search Pathway
         </Typography>
@@ -335,7 +332,14 @@ const AbroadStudies = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchPrograms()}
-            InputProps={{
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                borderRadius: "14px",
+                bgcolor: "rgba(255, 255, 255, 0.02)",
+                borderColor: "rgba(255, 255, 255, 0.12)",
+              },
+            }}
+            slotProps={{ input: {
               endAdornment: (
                 <Button
                   onClick={fetchPrograms}
@@ -351,14 +355,7 @@ const AbroadStudies = () => {
                   <SearchIcon />
                 </Button>
               ),
-            }}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                borderRadius: "14px",
-                bgcolor: "rgba(255, 255, 255, 0.02)",
-                borderColor: "rgba(255, 255, 255, 0.12)",
-              },
-            }}
+            } }}
           />
         </Box>
       </Paper>
@@ -449,7 +446,7 @@ const AbroadStudies = () => {
                 </Box>
 
                 {/* Program & University Title */}
-                <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 0.5 }}>
+                <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 0.5 }}>
                   {program.programName}
                 </Typography>
 
@@ -458,10 +455,10 @@ const AbroadStudies = () => {
                 </Typography>
 
                 {/* Tuition & Visa Meta Row */}
-                <Stack direction="row" spacing={3} flexWrap="wrap" rowGap={1.5} sx={{ mb: 2.5 }}>
+                <Stack direction="row" spacing={3} sx={{ flexWrap: "wrap", rowGap: 1.5, mb: 2.5 }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
                     <MonetizationOnIcon fontSize="small" sx={{ color: "#34d399" }} />
-                    <Typography variant="body2" fontWeight={700} sx={{ color: "#34d399" }}>
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: "#34d399" }}>
                       {program.tuitionFeeUSD === 0
                         ? "Tuition Free"
                         : `$${program.tuitionFeeUSD.toLocaleString()}/yr`}
@@ -470,14 +467,14 @@ const AbroadStudies = () => {
 
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
                     <AccessTimeIcon fontSize="small" sx={{ color: "#fbbf24" }} />
-                    <Typography variant="body2" fontWeight={600} sx={{ color: "text.secondary" }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600, color: "text.secondary" }}>
                       PSW Visa: {program.postStudyWorkVisaYears} yrs
                     </Typography>
                   </Box>
                 </Stack>
 
                 {/* Exams Chips */}
-                <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
+                <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
                   <Chip
                     label={`IELTS: ${program.examsRequired?.ieltsScore || "N/A"}`}
                     size="small"

@@ -6,21 +6,14 @@ export default function EqualHeightGrid({ children, spacing = 4, ...props }) {
     <Grid
       container
       spacing={spacing}
-      justifyContent="center"
-      alignItems="stretch"
-      sx={{
-        width: '100%',
+      sx={{ justifyContent: "center", alignItems: "stretch", width: '100%',
         margin: 0,
         boxSizing: 'border-box'
       }}
       {...props}
     >
       {React.Children.map(children, (child) => (
-        <Grid
-          item
-          xs={12}
-          sm={6}
-          md={4}
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}
           sx={{
             display: 'flex',
             flexDirection: 'column'

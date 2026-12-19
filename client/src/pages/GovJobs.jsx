@@ -29,6 +29,7 @@ import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
 import CorporateFareIcon from "@mui/icons-material/CorporateFare";
 
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 const GovJobs = () => {
   const theme = useTheme();
@@ -49,7 +50,7 @@ const GovJobs = () => {
       setLoading(true);
       setError("");
 
-      const res = await axios.get("http://localhost:5000/api/opportunities", {
+      const res = await axios.get(`${BASE_URL}/api/opportunities`, {
         headers: getAuthHeaders(),
       });
 
@@ -72,7 +73,7 @@ const GovJobs = () => {
       setError("");
 
       await axios.post(
-        "http://localhost:5000/api/opportunities/sync-gov",
+        `${BASE_URL}/api/opportunities/sync-gov`,
         {},
         { headers: getAuthHeaders() }
       );
@@ -149,9 +150,7 @@ const GovJobs = () => {
         {/* Display Title */}
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -275,13 +274,6 @@ const GovJobs = () => {
             placeholder="Search by job title, company, or location (e.g. Bengaluru, SBI)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon sx={{ color: "text.secondary" }} />
-                </InputAdornment>
-              ),
-            }}
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "14px",
@@ -289,6 +281,13 @@ const GovJobs = () => {
                 borderColor: "rgba(255, 255, 255, 0.12)",
               },
             }}
+            slotProps={{ input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon sx={{ color: "text.secondary" }} />
+                </InputAdornment>
+              ),
+            } }}
           />
         </Box>
       </Paper>
@@ -374,19 +373,19 @@ const GovJobs = () => {
                     />
                   </Box>
 
-                  <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 0.8 }}>
+                  <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 0.8 }}>
                     {job.title || "Untitled Opportunity"}
                   </Typography>
 
-                  <Stack direction="row" spacing={2.5} flexWrap="wrap" rowGap={1} sx={{ mt: 1.5, color: "text.secondary" }}>
-                    <Stack direction="row" spacing={0.8} alignItems="center">
+                  <Stack direction="row" spacing={2.5} sx={{ flexWrap: "wrap", rowGap: 1, mt: 1.5, color: "text.secondary" }}>
+                    <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                       <BusinessIcon sx={{ fontSize: 18, color: theme.palette.primary.light }} />
-                      <Typography variant="body2" fontWeight={600}>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
                         {job.company || "Organization"}
                       </Typography>
                     </Stack>
 
-                    <Stack direction="row" spacing={0.8} alignItems="center">
+                    <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                       <LocationOnIcon sx={{ fontSize: 18, color: "#ef4444" }} />
                       <Typography variant="body2">{job.location || "India"}</Typography>
                     </Stack>

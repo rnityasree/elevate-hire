@@ -28,23 +28,20 @@ function NotFound() {
                     }}
                 />
 
-                <Typography variant="h1" fontWeight={800}>
+                <Typography variant="h1" sx={{ fontWeight: 800 }}>
                     404
                 </Typography>
 
                 <Typography
                     variant="h4"
-                    mt={2}
-                    fontWeight={700}
+                    sx={{ mt: 2, fontWeight: 700 }}
                 >
                     Page Not Found
                 </Typography>
 
                 <Typography
                     variant="h6"
-                    mt={2}
-                    sx={{
-                        opacity: 0.9,
+                    sx={{ mt: 2, opacity: 0.9,
                         maxWidth: 650,
                         mx: "auto"
                     }}
@@ -59,8 +56,7 @@ function NotFound() {
                         sm: "row"
                     }}
                     spacing={2}
-                    justifyContent="center"
-                    mt={6}
+                    sx={{ justifyContent: "center", mt: 6 }}
                 >
                     <Button
                         variant="contained"

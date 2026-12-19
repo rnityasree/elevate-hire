@@ -43,6 +43,7 @@ import Applications from "./pages/Applications";
 import Profile from "./pages/Profile";
 import AbroadStudies from "./pages/AbroadStudies";
 import NotFound from "./pages/NotFound";
+import SkillPassport from "./pages/SkillPassport";
 
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -273,6 +274,15 @@ function AppContent() {
                 element={
                   <ProtectedLayout>
                     <Profile />
+                  </ProtectedLayout>
+                }
+              />
+
+              <Route
+                path="/skill-passport"
+                element={
+                  <ProtectedLayout>
+                    <SkillPassport />
                   </ProtectedLayout>
                 }
               />

@@ -9,7 +9,7 @@ function JobDetails({ formData, handleChange }) {
 
         <Grid container spacing={2} sx={{ mt: 1 }}>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <TextField
                     fullWidth
                     label="Skills (comma separated)"
@@ -20,7 +20,7 @@ function JobDetails({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <TextField
                     fullWidth
                     multiline
@@ -32,7 +32,7 @@ function JobDetails({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <TextField
                     fullWidth
                     multiline
@@ -44,7 +44,7 @@ function JobDetails({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <TextField
                     fullWidth
                     multiline

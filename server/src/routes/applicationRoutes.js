@@ -11,6 +11,7 @@ const {
     updateStatus,
     deleteApplication
 } = require("../controllers/applicationController");
+const { getDebrief } = require("../controllers/debriefController");
 
 // Save a job
 router.post("/save", protect, saveJob);
@@ -23,6 +24,7 @@ router.get("/", protect, getApplications);
 
 // Update application status
 router.put("/:id", protect, updateStatus);
+router.post("/:id/debrief", protect, getDebrief);
 
 // Delete application
 router.delete("/:id", protect, deleteApplication);

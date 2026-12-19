@@ -53,7 +53,7 @@ function EmployerDashboard() {
 
             <Typography
                 variant="h4"
-                fontWeight={700}
+                sx={{ fontWeight: 700 }}
                 gutterBottom
             >
                 Employer Dashboard
@@ -62,7 +62,7 @@ function EmployerDashboard() {
             <Typography
                 variant="h6"
                 color="text.secondary"
-                mb={4}
+                sx={{ mb: 4 }}
             >
                 Welcome, {employer.companyName || "Employer"}
             </Typography>
@@ -71,11 +71,7 @@ function EmployerDashboard() {
 
                 {stats.map((item) => (
 
-                    <Grid
-                        item
-                        xs={12}
-                        sm={6}
-                        md={3}
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}
                         key={item.title}
                     >
 
@@ -86,7 +82,7 @@ function EmployerDashboard() {
                                 {item.icon}
 
                                 <Typography
-                                    mt={2}
+                                    sx={{ mt: 2 }}
                                     variant="body2"
                                     color="text.secondary"
                                 >
@@ -95,7 +91,7 @@ function EmployerDashboard() {
 
                                 <Typography
                                     variant="h4"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                 >
                                     {item.value}
                                 </Typography>
@@ -119,7 +115,7 @@ function EmployerDashboard() {
 
                 <Typography
                     variant="h5"
-                    fontWeight={600}
+                    sx={{ fontWeight: 600 }}
                     gutterBottom
                 >
                     Quick Actions
@@ -127,7 +123,7 @@ function EmployerDashboard() {
 
                 <Grid container spacing={2}>
 
-                    <Grid item>
+                    <Grid>
 
                         <Button
                             variant="contained"
@@ -138,7 +134,7 @@ function EmployerDashboard() {
 
                     </Grid>
 
-                    <Grid item>
+                    <Grid>
 
                         <Button
                             variant="outlined"
@@ -149,7 +145,7 @@ function EmployerDashboard() {
 
                     </Grid>
 
-                    <Grid item>
+                    <Grid>
 
                         <Button
                             variant="outlined"
@@ -160,7 +156,7 @@ function EmployerDashboard() {
 
                     </Grid>
 
-                    <Grid item>
+                    <Grid>
 
                         <Button
                             variant="outlined"

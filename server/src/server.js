@@ -21,6 +21,9 @@ const abroadRoutes = require("./routes/abroadRoutes");
 const mentorshipRoutes = require("./routes/mentorship");
 const roadmapRoutes = require("./routes/roadmap");
 const notificationRoutes = require("./routes/notifications"); // Added Notifications Route
+const passportRoutes = require("./routes/passportRoutes");
+const copilotRoutes = require("./routes/copilotRoutes");
+const employerApplicantsRoutes = require("./routes/employerApplicantsRoutes");
 
 const app = express();
 
@@ -90,6 +93,11 @@ app.use("/api/roadmap", roadmapRoutes);
 
 // Notification Route (Email & Twilio SMS)
 app.use("/api/notifications", notificationRoutes);
+
+// New features: Skill Passport, Copilot, Employer Applicants
+app.use("/api/passport", passportRoutes);
+app.use("/api/copilot", copilotRoutes);
+app.use("/api/employer/applicants", employerApplicantsRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

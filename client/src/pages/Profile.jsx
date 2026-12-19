@@ -59,10 +59,7 @@ function Profile() {
   if (loading) {
     return (
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="70vh"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "70vh" }}
       >
         <CircularProgress size={60} sx={{ color: "#60a5fa" }} />
       </Box>
@@ -82,7 +79,7 @@ function Profile() {
             border: "1px solid rgba(255, 255, 255, 0.08)",
           }}
         >
-          <Typography variant="h5" fontWeight={700} color="error.main">
+          <Typography variant="h5" sx={{ fontWeight: 700 }} color="error.main">
             Unable to load profile information.
           </Typography>
         </Paper>
@@ -119,7 +116,7 @@ function Profile() {
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={3}
-          alignItems="center"
+          sx={{ alignItems: "center" }}
         >
           <Avatar
             sx={{
@@ -138,9 +135,7 @@ function Profile() {
           <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
             <Typography
               variant="h3"
-              fontWeight={800}
-              sx={{
-                fontSize: { xs: "1.8rem", sm: "2.5rem" },
+              sx={{ fontWeight: 800, fontSize: { xs: "1.8rem", sm: "2.5rem" },
                 letterSpacing: "-0.5px",
               }}
             >
@@ -173,7 +168,7 @@ function Profile() {
 
       {/* Top 4 Quick Statistics Grid */}
       <Grid container spacing={3}>
-        <Grid item xs={6} md={3}>
+        <Grid size={{ xs: 6, md: 3 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -189,7 +184,7 @@ function Profile() {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <TrendingUpIcon sx={{ fontSize: 38, color: "#60a5fa", mb: 1 }} />
-              <Typography variant="h4" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {atsScore}
               </Typography>
               <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", fontWeight: 700, letterSpacing: "0.5px" }}>
@@ -199,7 +194,7 @@ function Profile() {
           </Card>
         </Grid>
 
-        <Grid item xs={6} md={3}>
+        <Grid size={{ xs: 6, md: 3 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -215,7 +210,7 @@ function Profile() {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <DescriptionIcon sx={{ fontSize: 38, color: "#34d399", mb: 1 }} />
-              <Typography variant="h4" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {profile.resumeUploaded ? "Yes" : "No"}
               </Typography>
               <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", fontWeight: 700, letterSpacing: "0.5px" }}>
@@ -225,7 +220,7 @@ function Profile() {
           </Card>
         </Grid>
 
-        <Grid item xs={6} md={3}>
+        <Grid size={{ xs: 6, md: 3 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -241,7 +236,7 @@ function Profile() {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <WorkIcon sx={{ fontSize: 38, color: "#fbbf24", mb: 1 }} />
-              <Typography variant="h4" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {profile.experienceYears ?? 0}
               </Typography>
               <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", fontWeight: 700, letterSpacing: "0.5px" }}>
@@ -251,7 +246,7 @@ function Profile() {
           </Card>
         </Grid>
 
-        <Grid item xs={6} md={3}>
+        <Grid size={{ xs: 6, md: 3 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -267,7 +262,7 @@ function Profile() {
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
               <PsychologyIcon sx={{ fontSize: 38, color: "#c084fc", mb: 1 }} />
-              <Typography variant="h4" fontWeight={800} sx={{ color: "#ffffff" }}>
+              <Typography variant="h4" sx={{ fontWeight: 800, color: "#ffffff" }}>
                 {profile.skills || 0}
               </Typography>
               <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", fontWeight: 700, letterSpacing: "0.5px" }}>
@@ -281,7 +276,7 @@ function Profile() {
       {/* Details Section */}
       <Grid container spacing={3}>
         {/* Personal Information */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -292,12 +287,12 @@ function Profile() {
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h6" fontWeight={800} sx={{ color: "#ffffff", mb: 3 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: "#ffffff", mb: 3 }}>
                 Personal Information
               </Typography>
 
               <Stack spacing={2.5}>
-                <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                   <Box sx={{ p: 1, borderRadius: "10px", bgcolor: "rgba(37, 99, 235, 0.15)" }}>
                     <PersonIcon sx={{ color: "#60a5fa", display: "block" }} />
                   </Box>
@@ -305,13 +300,13 @@ function Profile() {
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
                       Full Name
                     </Typography>
-                    <Typography fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                    <Typography sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                       {profile.name}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                   <Box sx={{ p: 1, borderRadius: "10px", bgcolor: "rgba(37, 99, 235, 0.15)" }}>
                     <EmailIcon sx={{ color: "#60a5fa", display: "block" }} />
                   </Box>
@@ -319,13 +314,13 @@ function Profile() {
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
                       Email Address
                     </Typography>
-                    <Typography fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                    <Typography sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                       {profile.email}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                   <Box sx={{ p: 1, borderRadius: "10px", bgcolor: "rgba(37, 99, 235, 0.15)" }}>
                     <BadgeIcon sx={{ color: "#60a5fa", display: "block" }} />
                   </Box>
@@ -333,13 +328,13 @@ function Profile() {
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
                       Account Role
                     </Typography>
-                    <Typography fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                    <Typography sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                       {profile.role || "User"}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                   <Box sx={{ p: 1, borderRadius: "10px", bgcolor: "rgba(37, 99, 235, 0.15)" }}>
                     <WorkIcon sx={{ color: "#60a5fa", display: "block" }} />
                   </Box>
@@ -347,13 +342,13 @@ function Profile() {
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
                       Experience
                     </Typography>
-                    <Typography fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                    <Typography sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                       {profile.experienceYears ?? 0} Years
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Stack direction="row" spacing={2} alignItems="center">
+                <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
                   <Box sx={{ p: 1, borderRadius: "10px", bgcolor: "rgba(37, 99, 235, 0.15)" }}>
                     <CalendarMonthIcon sx={{ color: "#60a5fa", display: "block" }} />
                   </Box>
@@ -361,7 +356,7 @@ function Profile() {
                     <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
                       Joined
                     </Typography>
-                    <Typography fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                    <Typography sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                       {profile.joined
                         ? new Date(profile.joined).toLocaleDateString()
                         : "N/A"}
@@ -374,7 +369,7 @@ function Profile() {
         </Grid>
 
         {/* Resume Overview */}
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -385,12 +380,12 @@ function Profile() {
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h6" fontWeight={800} sx={{ color: "#ffffff", mb: 2 }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: "#ffffff", mb: 2 }}>
                 Resume Overview
               </Typography>
 
               <Box sx={{ mb: 3 }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
                   <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600 }}>
                     ATS Optimization Level
                   </Typography>
@@ -415,7 +410,7 @@ function Profile() {
                 />
               </Box>
 
-              <Stack spacing={1.5} flexWrap="wrap">
+              <Stack spacing={1.5} sx={{ flexWrap: "wrap" }}>
                 <Chip
                   label={profile.resumeUploaded ? "Resume Uploaded" : "Resume Not Uploaded"}
                   sx={{
@@ -486,7 +481,7 @@ function Profile() {
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={2}
-          justifyContent="center"
+          sx={{ justifyContent: "center" }}
         >
           <Button
             variant="contained"

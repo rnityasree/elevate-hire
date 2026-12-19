@@ -10,7 +10,7 @@ function JobBasicInfo({ formData, handleChange }) {
 
         <Grid container spacing={2}>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     select
                     fullWidth
@@ -26,7 +26,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 </TextField>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     fullWidth
                     required
@@ -37,7 +37,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     fullWidth
                     required
@@ -48,7 +48,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     select
                     fullWidth
@@ -66,7 +66,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 </TextField>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     select
                     fullWidth
@@ -81,7 +81,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 </TextField>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     fullWidth
                     label="Salary"
@@ -91,7 +91,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     fullWidth
                     type="number"
@@ -102,7 +102,7 @@ function JobBasicInfo({ formData, handleChange }) {
                 />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                     fullWidth
                     type="date"
@@ -110,9 +110,9 @@ function JobBasicInfo({ formData, handleChange }) {
                     name="applicationDeadline"
                     value={formData.applicationDeadline}
                     onChange={handleChange}
-                    InputLabelProps={{
+                    slotProps={{ inputLabel: {
                         shrink: true
-                    }}
+                    } }}
                 />
             </Grid>
 

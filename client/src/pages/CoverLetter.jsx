@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 import {
     Alert,
@@ -52,7 +53,7 @@ function CoverLetter() {
 
             const res = await axios.post(
 
-                "http://localhost:5000/api/ai/cover-letter",
+                `${BASE_URL}/api/ai/cover-letter`,
 
                 {
                     jobDescription
@@ -144,7 +145,7 @@ function CoverLetter() {
 
                 <Typography
                     variant="h3"
-                    fontWeight={700}
+                    sx={{ fontWeight: 700 }}
                     gutterBottom
                 >
 
@@ -187,7 +188,7 @@ function CoverLetter() {
 
                     <Typography
                         variant="h5"
-                        fontWeight={700}
+                        sx={{ fontWeight: 700 }}
                         gutterBottom
                     >
 
@@ -255,7 +256,7 @@ function CoverLetter() {
                     container
                     spacing={3}
                 >
-                                        <Grid item xs={12}>
+                                        <Grid size={{ xs: 12 }}>
 
                         <Card
                             sx={{
@@ -267,7 +268,7 @@ function CoverLetter() {
 
                                 <Typography
                                     variant="h5"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                     gutterBottom
                                 >
 
@@ -299,9 +300,7 @@ function CoverLetter() {
 
                                     <Typography
 
-                                        whiteSpace="pre-line"
-
-                                        lineHeight={1.9}
+                                        sx={{ whiteSpace: "pre-line", lineHeight: 1.9 }}
 
                                     >
 
@@ -317,7 +316,7 @@ function CoverLetter() {
 
                     </Grid>
 
-                    <Grid item xs={12}>                        <Card
+                    <Grid size={{ xs: 12 }}>                        <Card
                             sx={{
                                 borderRadius: 4
                             }}
@@ -327,7 +326,7 @@ function CoverLetter() {
 
                                 <Typography
                                     variant="h5"
-                                    fontWeight={700}
+                                    sx={{ fontWeight: 700 }}
                                     gutterBottom
                                 >
                                     Actions
@@ -339,7 +338,7 @@ function CoverLetter() {
                                         sm: "row"
                                     }}
                                     spacing={2}
-                                    mt={3}
+                                    sx={{ mt: 3 }}
                                 >
 
                                     <Button

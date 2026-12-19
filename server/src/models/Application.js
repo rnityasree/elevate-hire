@@ -31,6 +31,12 @@ const applicationSchema = new mongoose.Schema(
             default: ""
         },
 
+        // AI Rejection Debrief (saved so it isn't regenerated every time)
+        debrief: {
+            type: mongoose.Schema.Types.Mixed,
+            default: null
+        },
+
         appliedDate: {
             type: Date,
             default: Date.now

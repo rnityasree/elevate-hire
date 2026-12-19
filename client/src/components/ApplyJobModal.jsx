@@ -57,7 +57,7 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
       onClose={handleClose}
       fullWidth
       maxWidth="sm"
-      PaperProps={{
+      slotProps={{ paper: {
         sx: {
           borderRadius: "20px",
           bgcolor: "rgba(17, 24, 39, 0.95)",
@@ -66,7 +66,7 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
           color: "#fff",
           p: 1,
         },
-      }}
+      } }}
     >
       <DialogTitle sx={{ fontWeight: 800, fontSize: "1.4rem" }}>
         Apply to {job?.title || "Position"}
@@ -80,7 +80,7 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
         )}
 
         <Box sx={{ p: 2, borderRadius: "12px", bgcolor: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.08)" }}>
-          <Typography variant="subtitle2" fontWeight={700} sx={{ color: "#60a5fa" }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "#60a5fa" }}>
             {job?.company || "Company"}
           </Typography>
           <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
@@ -96,19 +96,18 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
           value={coverNote}
           onChange={(e) => setCoverNote(e.target.value)}
           placeholder="Briefly explain why you're a fit..."
-          InputLabelProps={{ style: { color: "rgba(203, 213, 225, 0.7)" } }}
-          InputProps={{
+          slotProps={{ input: {
             style: { color: "#fff" },
             sx: {
               borderRadius: "12px",
               bgcolor: "rgba(255, 255, 255, 0.03)",
               "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
             },
-          }}
+          }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
         />
 
         <Box>
-          <Typography variant="subtitle2" fontWeight={700} sx={{ mb: 1, color: "#f3f4f6" }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: "#f3f4f6" }}>
             Optional: Propose Preferred Interview Date
           </Typography>
           <TextField
@@ -116,15 +115,14 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
             fullWidth
             value={interviewDate}
             onChange={(e) => setInterviewDate(e.target.value)}
-            InputLabelProps={{ shrink: true }}
-            InputProps={{
+            slotProps={{ input: {
               style: { color: "#fff" },
               sx: {
                 borderRadius: "12px",
                 bgcolor: "rgba(255, 255, 255, 0.03)",
                 "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
               },
-            }}
+            }, inputLabel: { shrink: true } }}
           />
         </Box>
 

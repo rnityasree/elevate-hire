@@ -2,6 +2,7 @@ const Resume = require("../models/Resume");
 const Job = require("../models/Job");
 const User = require("../models/User");
 const { sendJobEmailNotification, sendJobSMSNotification } = require("../utils/notificationService");
+const { norm, getStudentSkills } = require("../utils/skillMatch");
 
 /**
  * @desc    Get recommended jobs for the logged-in student based on resume skills
@@ -20,9 +21,9 @@ const getRecommendedJobs = async (req, res) => {
             });
         }
 
-        const userSkills = resume.skills.map(skill =>
-            skill.trim().toLowerCase()
-        );
+                // Same matching as the Copilot: resume + profile + verified skills,
+        // with "NodeJS" = "Node.js" and "HTML5" = "HTML"
+        const { allSet: userSkills } = await getStudentSkills(req.user.id);
 
         const jobs = await Job.find({
             isActive: true
@@ -34,14 +35,14 @@ const getRecommendedJobs = async (req, res) => {
                 skill.trim().toLowerCase()
             );
 
-            const matchedSkills = job.skills.filter(skill =>
-                userSkills.includes(skill.toLowerCase())
+                        const matchedSkills = job.skills.filter(skill =>
+                userSkills.has(norm(skill))
             );
 
             const missingSkills = job.skills.filter(skill =>
-                !userSkills.includes(skill.toLowerCase())
+                !userSkills.has(norm(skill))
             );
-
+            
             const matchPercentage =
                 job.skills.length === 0
                     ? 0

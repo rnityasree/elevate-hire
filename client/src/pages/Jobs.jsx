@@ -104,11 +104,7 @@ function Jobs() {
   if (loading) {
     return (
       <Box
-        display="flex"
-        justifyContent="center"
-        alignItems="center"
-        minHeight="70vh"
-        width="100%"
+        sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "70vh", width: "100%" }}
       >
         <CircularProgress size={60} sx={{ color: theme.palette.primary.main }} />
       </Box>
@@ -159,9 +155,7 @@ function Jobs() {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -194,13 +188,6 @@ function Jobs() {
             placeholder="Search by job title, company or location..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search sx={{ color: "text.secondary" }} />
-                </InputAdornment>
-              ),
-            }}
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "16px",
@@ -212,13 +199,20 @@ function Jobs() {
                 },
               },
             }}
+            slotProps={{ input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search sx={{ color: "text.secondary" }} />
+                </InputAdornment>
+              ),
+            } }}
           />
         </Box>
       </Box>
 
       {/* Results Count */}
       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%" }}>
-        <Typography variant="h6" fontWeight={700} sx={{ color: "text.primary" }}>
+        <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
           {filteredJobs.length} Jobs Found
         </Typography>
       </Box>
@@ -267,34 +261,32 @@ function Jobs() {
             {/* Main Header & Metadata Stack */}
             <Stack
               direction={{ xs: "column", md: "row" }}
-              justifyContent="space-between"
+              sx={{ justifyContent: "space-between" }}
               spacing={3}
             >
-              <Box flex={1}>
-                <Typography variant="h5" fontWeight={800} sx={{ color: "text.primary", mb: 1 }}>
+              <Box sx={{ flex: 1 }}>
+                <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 1 }}>
                   {job.title}
                 </Typography>
 
                 <Stack
                   direction="row"
                   spacing={2.5}
-                  flexWrap="wrap"
-                  rowGap={1}
-                  sx={{ color: "text.secondary" }}
+                  sx={{ flexWrap: "wrap", rowGap: 1, color: "text.secondary" }}
                 >
-                  <Stack direction="row" spacing={0.8} alignItems="center">
+                  <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                     <Business sx={{ fontSize: 18, color: theme.palette.primary.light }} />
-                    <Typography variant="body2" fontWeight={600}>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
                       {job.company}
                     </Typography>
                   </Stack>
 
-                  <Stack direction="row" spacing={0.8} alignItems="center">
+                  <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                     <LocationOn sx={{ fontSize: 18, color: "#ef4444" }} />
                     <Typography variant="body2">{job.location}</Typography>
                   </Stack>
 
-                  <Stack direction="row" spacing={0.8} alignItems="center">
+                  <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                     <Work sx={{ fontSize: 18, color: "#10b981" }} />
                     <Typography variant="body2">
                       {job.employmentType || "Full Time"}
@@ -302,9 +294,9 @@ function Jobs() {
                   </Stack>
 
                   {job.salary && (
-                    <Stack direction="row" spacing={0.8} alignItems="center">
+                    <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
                       <Paid sx={{ fontSize: 18, color: "#f59e0b" }} />
-                      <Typography variant="body2" fontWeight={600} sx={{ color: "#fbbf24" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#fbbf24" }}>
                         {job.salary}
                       </Typography>
                     </Stack>
@@ -325,9 +317,9 @@ function Jobs() {
               <Stack
                 direction="row"
                 spacing={1.5}
-                alignItems="flex-start"
+                sx={{ alignItems: "flex-start" }}
               >
-                {job.matchPercentage && (
+                {job.matchPercentage > 0 && (
                   <Chip
                     icon={<AutoAwesome sx={{ fontSize: "15px !important", color: "#34d399 !important" }} />}
                     label={`ATS Match ${job.matchPercentage}%`}
@@ -343,7 +335,7 @@ function Jobs() {
                 )}
 
                 <Chip
-                  label={`${job.skills?.length || 0} Skills`}
+                  label={`${job.requiredSkills?.length || 0} Skills`}
                   sx={{
                     bgcolor: "rgba(37, 99, 235, 0.15)",
                     color: "#60a5fa",
@@ -358,17 +350,16 @@ function Jobs() {
             {/* Skills Sections */}
             <Box sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
               {/* Required Skills */}
-              {job.skills?.length > 0 && (
+              {job.requiredSkills?.length > 0 && (
                 <Box>
                   <Typography
                     variant="caption"
-                    fontWeight={700}
-                    sx={{ color: "text.secondary", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
+                    sx={{ fontWeight: 700, color: "text.secondary", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
                   >
                     REQUIRED SKILLS
                   </Typography>
-                  <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
-                    {job.skills.map((skill) => (
+                  <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+                    {job.requiredSkills.map((skill) => (
                       <Chip
                         key={skill}
                         label={skill}
@@ -391,12 +382,11 @@ function Jobs() {
                 <Box>
                   <Typography
                     variant="caption"
-                    fontWeight={700}
-                    sx={{ color: "#34d399", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
+                    sx={{ fontWeight: 700, color: "#34d399", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
                   >
                     MATCHED SKILLS
                   </Typography>
-                  <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
+                  <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
                     {job.matchedSkills.map((skill) => (
                       <Chip
                         key={skill}
@@ -421,12 +411,11 @@ function Jobs() {
                 <Box>
                   <Typography
                     variant="caption"
-                    fontWeight={700}
-                    sx={{ color: "#fbbf24", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
+                    sx={{ fontWeight: 700, color: "#fbbf24", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
                   >
                     MISSING SKILLS
                   </Typography>
-                  <Stack direction="row" spacing={1} flexWrap="wrap" rowGap={1}>
+                  <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
                     {job.missingSkills.map((skill) => (
                       <Chip
                         key={skill}

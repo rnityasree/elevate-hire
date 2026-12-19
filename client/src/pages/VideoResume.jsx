@@ -193,9 +193,7 @@ const VideoResume = () => {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -219,7 +217,7 @@ const VideoResume = () => {
       {/* Main Grid */}
       <Grid container spacing={3}>
         {/* Recording Studio & Preview Player */}
-        <Grid item xs={12} md={7}>
+        <Grid size={{ xs: 12, md: 7 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -232,12 +230,12 @@ const VideoResume = () => {
               gap: 2.5,
             }}
           >
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Typography variant="h6" fontWeight={800} sx={{ color: "#fff" }}>
+            <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
                 Recording Studio
               </Typography>
               {recording && (
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                   <Box
                     sx={{
                       width: 10,
@@ -252,7 +250,7 @@ const VideoResume = () => {
                       },
                     }}
                   />
-                  <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#ef4444" }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#ef4444" }}>
                     REC {formatTime(recordTime)}
                   </Typography>
                 </Stack>
@@ -295,7 +293,7 @@ const VideoResume = () => {
             </Paper>
 
             {/* Controls Bar */}
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} justifyContent="space-between">
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between" }}>
               {!recording ? (
                 <Button
                   variant="contained"
@@ -363,7 +361,7 @@ const VideoResume = () => {
         </Grid>
 
         {/* AI Analytics Column */}
-        <Grid item xs={12} md={5}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Card
             sx={{
               borderRadius: "20px",
@@ -376,7 +374,7 @@ const VideoResume = () => {
               flexDirection: "column",
             }}
           >
-            <Typography variant="h6" fontWeight={800} sx={{ color: "#fff", mb: 2 }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", mb: 2 }}>
               AI Analysis Breakdown
             </Typography>
 
@@ -416,7 +414,7 @@ const VideoResume = () => {
                     <Typography variant="caption" sx={{ color: "#93c5fd", fontWeight: 700 }}>
                       OVERALL IMPACT SCORE
                     </Typography>
-                    <Typography variant="h4" fontWeight={900} sx={{ color: "#fff" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: "#fff" }}>
                       {analysisResult.overallScore} / 100
                     </Typography>
                   </Box>
@@ -427,14 +425,14 @@ const VideoResume = () => {
                 <Stack spacing={2}>
                   {/* Tone & Pace */}
                   <Box>
-                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                      <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                         <SpeedIcon fontSize="small" sx={{ color: "#60a5fa" }} />
-                        <Typography variant="body2" fontWeight={700} sx={{ color: "#fff" }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
                           Pace & Vocal Clarity
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" fontWeight={800} sx={{ color: "#60a5fa" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#60a5fa" }}>
                         {analysisResult.tone.score}%
                       </Typography>
                     </Stack>
@@ -445,14 +443,14 @@ const VideoResume = () => {
 
                   {/* Body Language */}
                   <Box>
-                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                      <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                         <FaceIcon fontSize="small" sx={{ color: "#34d399" }} />
-                        <Typography variant="body2" fontWeight={700} sx={{ color: "#fff" }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
                           Eye Contact & Posture
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" fontWeight={800} sx={{ color: "#34d399" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#34d399" }}>
                         {analysisResult.bodyLanguage.score}%
                       </Typography>
                     </Stack>
@@ -463,14 +461,14 @@ const VideoResume = () => {
 
                   {/* Confidence */}
                   <Box>
-                    <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                      <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                         <PsychologyIcon fontSize="small" sx={{ color: "#c084fc" }} />
-                        <Typography variant="body2" fontWeight={700} sx={{ color: "#fff" }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
                           Confidence & Energy
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" fontWeight={800} sx={{ color: "#c084fc" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#c084fc" }}>
                         {analysisResult.confidence.score}%
                       </Typography>
                     </Stack>
@@ -484,7 +482,7 @@ const VideoResume = () => {
 
                 {/* Key Highlights */}
                 <Box>
-                  <Typography variant="subtitle2" fontWeight={800} sx={{ color: "#fff", mb: 1 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#fff", mb: 1 }}>
                     Timestamped Feedback
                   </Typography>
                   <Stack spacing={1}>

@@ -82,7 +82,9 @@ const NavbarNotification = () => {
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
-        PaperProps={{
+        transformOrigin={{ horizontal: "right", vertical: "top" }}
+        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        slotProps={{ paper: {
           sx: {
             width: 360,
             maxHeight: 480,
@@ -94,13 +96,11 @@ const NavbarNotification = () => {
             mt: 1.5,
             boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
           },
-        }}
-        transformOrigin={{ horizontal: "right", vertical: "top" }}
-        anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
+        } }}
       >
         <Box sx={{ p: 2, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Stack direction="row" spacing={1} alignItems="center">
-            <Typography variant="subtitle1" fontWeight={800}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
               Notifications
             </Typography>
             {unreadCount > 0 && (
@@ -146,7 +146,7 @@ const NavbarNotification = () => {
                 "&:hover": { bgcolor: "rgba(255, 255, 255, 0.05)" },
               }}
             >
-              <Stack direction="row" spacing={1.5} alignItems="flex-start" sx={{ width: "100%" }}>
+              <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start", width: "100%" }}>
                 <Box
                   sx={{
                     p: 1,
@@ -158,7 +158,7 @@ const NavbarNotification = () => {
                   {getIcon(item.type)}
                 </Box>
                 <Box sx={{ flexGrow: 1 }}>
-                  <Typography variant="body2" fontWeight={700} sx={{ color: "#f3f4f6" }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: "#f3f4f6" }}>
                     {item.title}
                   </Typography>
                   <Typography

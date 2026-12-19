@@ -79,15 +79,14 @@ function ForgotPassword() {
 
                 <Typography
                     variant="h4"
-                    fontWeight={700}
-                    mb={1}
+                    sx={{ fontWeight: 700, mb: 1 }}
                 >
                     Forgot Password
                 </Typography>
 
                 <Typography
                     color="text.secondary"
-                    mb={4}
+                    sx={{ mb: 4 }}
                 >
                     Enter your registered email address.
                 </Typography>
@@ -161,7 +160,7 @@ function ForgotPassword() {
                 </Box>
 
                 <Typography
-                    mt={4}
+                    sx={{ mt: 4 }}
                     align="center"
                 >
 

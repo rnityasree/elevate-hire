@@ -83,9 +83,7 @@ function WhyChooseSection() {
           >
             <Typography
               variant="h5"
-              fontWeight={700}
-              mb={3}
-              textAlign="center"
+              sx={{ fontWeight: 700, mb: 3, textAlign: "center" }}
               color="#f87171"
             >
               Traditional Process
@@ -97,7 +95,7 @@ function WhyChooseSection() {
                   key={item.traditional}
                   direction="row"
                   spacing={2}
-                  alignItems="center"
+                  sx={{ alignItems: "center" }}
                 >
                   <Box
                     sx={{
@@ -141,11 +139,7 @@ function WhyChooseSection() {
           >
             <Typography
               variant="h5"
-              fontWeight={800}
-              mb={3}
-              textAlign="center"
-              sx={{
-                background: "linear-gradient(135deg, #60a5fa 0%, #c084fc 100%)",
+              sx={{ fontWeight: 800, mb: 3, textAlign: "center", background: "linear-gradient(135deg, #60a5fa 0%, #c084fc 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -159,7 +153,7 @@ function WhyChooseSection() {
                   key={item.elevate}
                   direction="row"
                   spacing={2}
-                  alignItems="center"
+                  sx={{ alignItems: "center" }}
                 >
                   <Box
                     sx={{

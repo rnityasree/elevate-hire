@@ -134,9 +134,7 @@ function EmployerLogin() {
 
                     variant="h4"
 
-                    fontWeight={700}
-
-                    mb={1}
+                    sx={{ fontWeight: 700, mb: 1 }}
 
                 >
 
@@ -148,7 +146,7 @@ function EmployerLogin() {
 
                     color="text.secondary"
 
-                    mb={4}
+                    sx={{ mb: 4 }}
 
                 >
 
@@ -223,8 +221,7 @@ function EmployerLogin() {
                         onChange={(e) =>
                             setPassword(e.target.value)
                         }
-
-                        InputProps={{
+                        slotProps={{ input: {
 
                             endAdornment: (
 
@@ -260,8 +257,7 @@ function EmployerLogin() {
 
                             )
 
-                        }}
-
+                        } }}
                     />
 
                     <Button
@@ -310,7 +306,7 @@ function EmployerLogin() {
 
                     align="center"
 
-                    mt={4}
+                    sx={{ mt: 4 }}
 
                 >
 

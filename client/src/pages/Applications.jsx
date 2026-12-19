@@ -33,6 +33,8 @@ import CheckCircleOutlined from "@mui/icons-material/CheckCircleOutlined";
 import RecordVoiceOver from "@mui/icons-material/RecordVoiceOver";
 import EmojiEvents from "@mui/icons-material/EmojiEvents";
 import EventAvailable from "@mui/icons-material/EventAvailable";
+import Psychology from "@mui/icons-material/Psychology";
+import DebriefDialog from "../components/DebriefDialog";
 
 function Applications() {
   const theme = useTheme();
@@ -43,6 +45,9 @@ function Applications() {
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [selectedApp, setSelectedApp] = useState(null);
   const [interviewDate, setInterviewDate] = useState("");
+
+  // Rejection Debrief State
+  const [debriefApp, setDebriefApp] = useState(null);
 
   const token = localStorage.getItem("token");
 
@@ -156,7 +161,7 @@ function Applications() {
 
   if (loading) {
     return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="60vh" width="100%">
+      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "60vh", width: "100%" }}>
         <CircularProgress size={60} sx={{ color: theme.palette.primary.main }} />
       </Box>
     );
@@ -205,9 +210,7 @@ function Applications() {
 
         <Typography
           variant="h3"
-          fontWeight={900}
-          sx={{
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -268,7 +271,7 @@ function Applications() {
               },
             }}
           >
-            <Typography variant="h3" fontWeight={800} sx={{ color: stat.color, mb: 0.5 }}>
+            <Typography variant="h3" sx={{ fontWeight: 800, color: stat.color, mb: 0.5 }}>
               {stat.count}
             </Typography>
             <Typography
@@ -326,7 +329,7 @@ function Applications() {
           >
             {/* Top Row */}
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2, flexWrap: "wrap", gap: 1 }}>
-              <Typography variant="h5" fontWeight={700} sx={{ color: "text.primary" }}>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "text.primary" }}>
                 {app.job?.title || "Role Title Unavailable"}
               </Typography>
 
@@ -363,18 +366,18 @@ function Applications() {
             </Box>
 
             {/* Sub Info Row */}
-            <Stack direction="row" spacing={3} flexWrap="wrap" sx={{ color: "text.secondary", mb: 2, rowGap: 1.5 }}>
-              <Stack direction="row" spacing={1} alignItems="center">
+            <Stack direction="row" spacing={3} sx={{ flexWrap: "wrap", color: "text.secondary", mb: 2, rowGap: 1.5 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                 <Business sx={{ fontSize: 18, color: theme.palette.primary.light }} />
                 <Typography variant="body2">{app.job?.company || "N/A"}</Typography>
               </Stack>
 
-              <Stack direction="row" spacing={1} alignItems="center">
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                 <LocationOn sx={{ fontSize: 18, color: "#ef4444" }} />
                 <Typography variant="body2">{app.job?.location || "N/A"}</Typography>
               </Stack>
 
-              <Stack direction="row" spacing={1} alignItems="center">
+              <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                 <CalendarMonth sx={{ fontSize: 18, color: "#10b981" }} />
                 <Typography variant="body2">
                   {app.appliedDate ? new Date(app.appliedDate).toLocaleDateString() : "Recently"}
@@ -399,9 +402,9 @@ function Applications() {
                   gap: 1,
                 }}
               >
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                   <RecordVoiceOver sx={{ color: "#fbbf24", fontSize: 20 }} />
-                  <Typography variant="body2" fontWeight={600} sx={{ color: "#f3f4f6" }}>
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#f3f4f6" }}>
                     Interview Stage Active
                   </Typography>
                 </Stack>
@@ -416,6 +419,47 @@ function Applications() {
                   }}
                 >
                   Sync Google Calendar
+                </Button>
+              </Paper>
+            )}
+
+            {/* Rejection Debrief Banner if Status is Rejected */}
+            {app.status === "Rejected" && (
+              <Paper
+                elevation={0}
+                sx={{
+                  mb: 2.5,
+                  p: 1.5,
+                  borderRadius: "12px",
+                  bgcolor: "rgba(168, 85, 247, 0.08)",
+                  border: "1px solid rgba(168, 85, 247, 0.25)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: 1,
+                }}
+              >
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                  <Psychology sx={{ color: "#c084fc", fontSize: 20 }} />
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#f3f4f6" }}>
+                    Find out why, and get a 14-day comeback plan
+                  </Typography>
+                </Stack>
+
+                <Button
+                  size="small"
+                  variant="contained"
+                  startIcon={<Psychology />}
+                  onClick={() => setDebriefApp(app)}
+                  sx={{
+                    borderRadius: "10px",
+                    fontWeight: 700,
+                    textTransform: "none",
+                    background: "linear-gradient(135deg, #a855f7, #7c3aed)",
+                  }}
+                >
+                  Why didn't I get this?
                 </Button>
               </Paper>
             )}
@@ -475,11 +519,18 @@ function Applications() {
         ))}
       </Box>
 
+      {/* AI Rejection Debrief Dialog */}
+      <DebriefDialog
+        application={debriefApp}
+        open={Boolean(debriefApp)}
+        onClose={() => setDebriefApp(null)}
+      />
+
       {/* Schedule Interview Dialog */}
       <Dialog
         open={scheduleModalOpen}
         onClose={() => setScheduleModalOpen(false)}
-        PaperProps={{
+        slotProps={{ paper: {
           sx: {
             borderRadius: "20px",
             bgcolor: "rgba(17, 24, 39, 0.95)",
@@ -490,7 +541,7 @@ function Applications() {
             width: "100%",
             maxWidth: 480,
           },
-        }}
+        } }}
       >
         <DialogTitle sx={{ fontWeight: 800 }}>Schedule Interview</DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
@@ -504,15 +555,14 @@ function Applications() {
             fullWidth
             value={interviewDate}
             onChange={(e) => setInterviewDate(e.target.value)}
-            InputLabelProps={{ shrink: true }}
-            InputProps={{
+            slotProps={{ input: {
               style: { color: "#fff" },
               sx: {
                 borderRadius: "12px",
                 bgcolor: "rgba(255, 255, 255, 0.03)",
                 "& fieldset": { borderColor: "rgba(255, 255, 255, 0.12)" },
               },
-            }}
+            }, inputLabel: { shrink: true } }}
           />
         </DialogContent>
 

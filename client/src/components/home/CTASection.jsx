@@ -4,7 +4,7 @@ import { Box, Typography, Button, Container } from "@mui/material";
 const CTASection = () => {
   return (
     <Container maxWidth="md" sx={{ py: 8, textAlign: "center" }}>
-      <Typography variant="h4" fontWeight="bold" gutterBottom>
+      <Typography variant="h4" sx={{ fontWeight: "bold" }} gutterBottom>
         Ready to Elevate Your Career?
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ mb: 4 }}>
