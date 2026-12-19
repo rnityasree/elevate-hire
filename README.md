@@ -7,7 +7,7 @@
 [![API Status](https://img.shields.io/badge/Backend-Render_Live-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://elevate-hire.onrender.com)
 [![Database](https://img.shields.io/badge/Database-MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
 
-> 🔗 **Live Demo:** [https://elevate-hire-ten.vercel.app](https://elevate-hire-ten.vercel.app)  
+> 🔗 **Live Demo:** https://elevate-hire-ten.vercel.app  
 > *(Note: The backend runs on a free cloud instance; the initial request may take ~40–50s to wake up if idle).*
 
 
