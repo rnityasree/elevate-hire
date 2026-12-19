@@ -26,6 +26,7 @@ import Code from "@mui/icons-material/Code";
 import FolderSpecial from "@mui/icons-material/FolderSpecial";
 
 import DashboardCard from "../components/DashboardCard";
+import ReadinessCard from "../components/ReadinessCard";
 
 function Dashboard() {
   const theme = useTheme();
@@ -182,6 +183,9 @@ function Dashboard() {
         </Box>
       </Paper>
 
+      {/* Career Readiness Score */}
+      <ReadinessCard />
+
       {/* Metrics Grid */}
       <Box
         sx={{
@@ -217,7 +221,7 @@ function Dashboard() {
         />
 
         <DashboardCard
-          title="Resume Structure Score"
+          title="ATS Score"
           value={`${dashboard.atsScore}%`}
           icon={<Assessment sx={{ fontSize: 28 }} />}
           color="#f97316"

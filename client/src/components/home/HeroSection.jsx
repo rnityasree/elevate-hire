@@ -69,7 +69,7 @@ const HeroSection = () => {
               lineHeight: 1.6,
             }}
           >
-            Find top global opportunities, optimize your resume with AI precision, and prepare for technical interviews seamlessly.
+            Prove your skills, see exactly how job-ready you are, and get coached by an AI copilot that knows your profile, from first resume to final offer.
           </Typography>
 
           {/* Centered CTA Action Buttons */}

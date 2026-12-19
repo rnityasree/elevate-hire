@@ -1,31 +1,66 @@
 # ElevateHire 🚀
 
-> **Intelligent Full-Stack Talent Match Engine & High-Priority Event Dispatcher**
+> **AI career platform that helps students prove their skills, see how job-ready they are, and get hired.**
 
 
 [![Live Application](https://img.shields.io/badge/Live_Demo-elevate--hire.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://elevate-hire-ten.vercel.app)
 [![API Status](https://img.shields.io/badge/Backend-Render_Live-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://elevate-hire.onrender.com)
 [![Database](https://img.shields.io/badge/Database-MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
+[![AI](https://img.shields.io/badge/AI-Google_Gemini-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev)
 
 > 🔗 **Live Demo:** https://elevate-hire-ten.vercel.app  
 > *(Note: The backend runs on a free cloud instance; the initial request may take ~40–50s to wake up if idle).*
 
 
-ElevateHire is an end-to-end recruitment platform engineered to bridge the gap between graduating engineering students and industry opportunities. By pairing dynamic skill-matching algorithms with an automated multi-channel dispatch pipeline, the platform eliminates communication latency and ensures candidates never miss short-notice interview drives.
+ElevateHire is an end-to-end career platform that bridges the gap between graduating students and industry opportunities. Most job portals stop at listing jobs and taking self-declared skills at face value. ElevateHire goes further: students **prove** their skills, see a single **Career Readiness Score**, get coached by an **AI copilot that knows their profile**, learn from **peers who just cracked it**, and turn every rejection into a concrete **comeback plan**. Employers, in turn, see candidates ranked by **verified** skills instead of keyword-stuffed resumes.
 
 ---
 
-## 🌟 Key Features
+## ✨ What Makes ElevateHire Different
 
-* **Dynamic Skill-Matching Algorithm:** Computes mathematical affinity scores and highlights both matching proficiencies and actionable skill gaps.
-* **Dual-Tier Priority Notification Engine:**
-* **Standard Window:** Automatically dispatches structured HTML digests via Nodemailer (Gmail SMTP).
-* **48-Hour Urgent Window:** Escalates fast-tracked hiring drives to high priority, triggering instant WhatsApp alerts via the Twilio Messaging API.
+| Feature | What it does |
+| --- | --- |
+| 🛡️ **Verified Skill Passport** | Students prove skills with a timed, AI-generated 5-question challenge or by scanning their public GitHub repositories. Passing earns a **Verified** badge and raises their Trust Score. |
+| 🤖 **Elevate AI Copilot** | A chatbot on every page that knows the student's resume, skills, badges, job matches and applications. It answers with **clickable actions**: job cards, "Verify Docker", "Build my roadmap". |
+| 🎯 **Career Readiness Score** | One score out of 100 combining resume quality, proven skills, job fit and application activity, plus the **single next step** that will raise it most. Instant, no AI call. |
+| 💬 **Rejection Debrief** | For any rejected application: the match %, the most likely reasons, what already worked, and a personal **14-day comeback plan**. |
+| 🤝 **Peer Marketplace** | Book 1-on-1 sessions with seniors (mock interviews, code reviews, DSA, study abroad). Pay in tokens, earn them back by teaching. Recommends sessions that fill the student's skill gaps. |
+| 🏢 **Verified Applicant Ranking** | Employers see applicants ranked by verified skill matches first, with a "verified skills only" filter and one-click status updates. |
 
+### Screenshots
 
-* **Non-Blocking Asynchronous Architecture:** Background matching and dispatch pipelines execute independently of the primary HTTP lifecycle, maintaining sub-50ms API response times.
-* **Role-Based Portals:** Dedicated recruiter interfaces for job scheduling and candidate dashboards with countdown urgency badges and real-time application pipelines.
-* **Comprehensive Career Modules:** Integrated support for peer mentorship, marketplace opportunities, video resumes, and international education pathways.
+| Career Readiness Score | Verified Skill Passport |
+| --- | --- |
+| ![Career Readiness Score](docs/screenshots/readiness-score.png) | ![Verified Skill Passport](docs/screenshots/skill-passport.png) |
+
+| Elevate AI Copilot | Rejection Debrief |
+| --- | --- |
+| ![Elevate AI Copilot](docs/screenshots/elevate-copilot.png) | ![Rejection Debrief](docs/screenshots/rejection-debrief.png) |
+
+| Peer Marketplace | Employer: Verified Applicant Ranking |
+| --- | --- |
+| ![Peer Marketplace](docs/screenshots/peer-marketplace.png) | ![Employer Applicants](docs/screenshots/employer-applicants.png) |
+
+---
+
+## 🌟 Full Feature List
+
+**For students**
+* **Smart Job Matching:** every job shows a match %, matched skills and missing skills (understands spelling variants like *NodeJS = Node.js*, *HTML5 = HTML*).
+* **Resume Upload, Analysis & ATS Score:** PDF parsing, skill extraction, ATS scoring and AI improvement suggestions.
+* **AI Resume Builder, Cover Letter, Job Match:** Gemini-powered writing and comparison tools.
+* **AI Interview Prep & Mock Interview:** role-specific questions and a conversational mock interview.
+* **Personal Career Roadmap:** AI roadmap built around the skills the student already has, linked to the matching detailed roadmap on [roadmap.sh](https://roadmap.sh).
+* **Application Tracker:** Saved → Applied → Interview → Offer / Rejected, with Google Calendar sync for interviews.
+* **Government Jobs, Study Abroad, Video Resume** modules.
+
+**For employers**
+* Post, edit and manage opportunities; company profile.
+* Applicants ranked by verified skills, with match % and status management.
+
+**Notifications**
+* **Standard window:** HTML job-match digests via Nodemailer (Gmail SMTP).
+* **48-hour urgent window:** WhatsApp alerts via the Twilio Messaging API for short-notice interview drives.
 
 ---
 
@@ -34,38 +69,42 @@ ElevateHire is an end-to-end recruitment platform engineered to bridge the gap b
 ```
 +-----------------------------------------------------------------------------------+
 |                                PRESENTATION TIER                                  |
-|                         React.js (Vite) + Tailwind CSS                            |
+|                    React 19 (Vite) + Material UI v9 + Framer Motion               |
 |                                                                                   |
-|  +---------------------------+                     +---------------------------+  |
-|  |      Recruiter Portal     |                     |     Candidate Portal      |  |
-|  |  - Job Creation Form      |                     |  - Match Score View       |  |
-|  |  - ISO Schedule Picker    |                     |  - Urgent Alert Badges    |  |
-|  +---------------------------+                     +---------------------------+  |
+|  +---------------------------+  +---------------------------+  +----------------+ |
+|  |     Candidate Portal      |  |     Recruiter Portal      |  | Elevate Copilot| |
+|  |  - Readiness Score        |  |  - Job Posting            |  | (on every page)| |
+|  |  - Skill Passport         |  |  - Verified Applicant     |  +----------------+ |
+|  |  - Debrief / Marketplace  |  |    Ranking                |                     |
+|  +---------------------------+  +---------------------------+                     |
 +----------------------------------------+------------------------------------------+
-                                         |  REST APIs / HTTPS
+                                         |  REST APIs / HTTPS (JWT)
                                          v
 +-----------------------------------------------------------------------------------+
 |                                APPLICATION TIER                                   |
 |                             Node.js + Express.js                                  |
 |                                                                                   |
-|  +-----------------------+  +-----------------------+  +-----------------------+  |
-|  |   Auth & Security     |  |   Matching Engine     |  |  Notification Engine  |  |
-|  |  - JWT Middleware     |  |  - Set Affinity Calc  |  |  - Nodemailer (Email) |  |
-|  |  - Role Verification  |  |  - Gap Analysis       |  |  - Twilio (WhatsApp)  |  |
-|  +-----------------------+  +-----------------------+  +-----------------------+  |
+|  +--------------------+  +--------------------+  +-----------------------------+  |
+|  |  Auth & Security   |  |  Matching Engine   |  |  AI Layer (Gemini, JSON)    |  |
+|  |  - JWT Middleware  |  |  - Skill normalise |  |  - Skill challenges         |  |
+|  |  - Bcrypt          |  |  - Gap analysis    |  |  - Copilot / Debrief        |  |
+|  |                    |  |  - Readiness score |  |  - Roadmap / Resume tools   |  |
+|  +--------------------+  +--------------------+  +-----------------------------+  |
+|                          +-----------------------------------------------------+  |
+|                          |  Notification Engine: Nodemailer + Twilio WhatsApp  |  |
+|                          +-----------------------------------------------------+  |
 +---------------------+----------------------------------+--------------------------+
                       |                                  |
-         Mongoose ODM |                                  | External Webhooks
+         Mongoose ODM |                                  | External APIs
                       v                                  v
 +------------------------------------+  +-------------------------------------------+
 |             DATA TIER              |  |         EXTERNAL SERVICES TIER            |
-|         MongoDB Atlas              |  |                                           |
-|                                    |  |  - Twilio Messaging REST API              |
-|  - Users (Candidates / Employers)  |  |    (Verified WhatsApp Template Sandbox)   |
-|  - Resumes (Extracted Skills)      |  |  - Gmail SMTP Gateway                     |
-|  - Jobs (Postings & Schedules)     |  |  - Google Gemini AI API                   |
+|         MongoDB Atlas              |  |  - Google Gemini API                      |
+|  - Users (+ verified skills)       |  |  - GitHub REST API (skill evidence)       |
+|  - Resumes (extracted skills)      |  |  - Twilio Messaging API (WhatsApp)        |
+|  - Jobs, Applications (+ debriefs) |  |  - Gmail SMTP Gateway                     |
+|  - Skill Challenges                |  |                                           |
 +------------------------------------+  +-------------------------------------------+
-
 ```
 
 ---
@@ -80,17 +119,19 @@ ElevateHire is an end-to-end recruitment platform engineered to bridge the gap b
 | **F1-Score** | **87.50%** | Harmonic mean balancing precision and discovery |
 | **DB Query Latency** | **32 ms** | Candidate filtering across array indices |
 | **WhatsApp Dispatch Latency** | **420 ms** | Average transit time via Twilio Gateway |
-| **API Response Time** | **45 ms** | Non-blocking execution on Node.js event loop |
+| **API Response Time** | **45 ms** | Non-blocking execution on Node.js event loop (non-AI endpoints) |
 
 ---
 
 ## 🛠️ Technology Stack
 
-* **Frontend:** React 18, Vite, Tailwind CSS, Axios
-* **Backend:** Node.js, Express.js, REST APIs
+* **Frontend:** React 19, Vite, Material UI v9, Framer Motion, Axios, Chart.js
+* **Backend:** Node.js, Express.js 5, REST APIs
 * **Database:** MongoDB Atlas, Mongoose ODM
+* **AI:** Google Gemini API (`@google/genai`) with JSON-mode responses and safe parsing
 * **Authentication:** JSON Web Tokens (JWT), Bcrypt.js
-* **Integrations:** Twilio Messaging API (WhatsApp Business), Nodemailer (Gmail SMTP), Google Gemini API
+* **Integrations:** GitHub REST API, Twilio Messaging API (WhatsApp Business), Nodemailer (Gmail SMTP)
+* **Hosting:** Vercel (frontend), Render (backend)
 
 ---
 
@@ -98,30 +139,52 @@ ElevateHire is an end-to-end recruitment platform engineered to bridge the gap b
 
 ```text
 elevate-hire/
-├── client/                     # Frontend React application (Vite)
+├── client/                         # Frontend React application (Vite)
 │   ├── src/
-│   │   ├── components/         # Reusable UI (PostJob, Navbar, Modals)
-│   │   ├── layouts/            # Role-based dashboard layouts
-│   │   ├── pages/              # Views (Jobs, Dashboard, Profile, VideoResume)
-│   │   ├── App.jsx             # Client router and route guards
-│   │   └── main.jsx            # React root mount
+│   │   ├── components/             # Reusable UI (Copilot, ReadinessCard, DebriefDialog, Navbar…)
+│   │   ├── layouts/                # Role-based dashboard layouts
+│   │   ├── pages/                  # Views (Dashboard, SkillPassport, Marketplace, Jobs…)
+│   │   ├── services/api.js         # Shared Axios client (uses VITE_API_BASE_URL)
+│   │   ├── App.jsx                 # Client router and route guards
+│   │   └── main.jsx                # React root mount
 │   ├── package.json
 │   └── vite.config.js
 │
-├── server/                     # Backend Node.js & Express application
+├── server/                         # Backend Node.js & Express application
 │   ├── src/
-│   │   ├── controllers/        # Business logic (jobController, abroadController)
-│   │   ├── models/             # Mongoose schemas (User, Resume, Job)
-│   │   ├── routes/             # Express API routing definitions
-│   │   ├── utils/              # Notification engine (Nodemailer + Twilio)
-│   │   └── server.js           # Express app bootstrap & DB connection
-│   ├── test-trigger.js         # Standalone notification verification script
+│   │   ├── controllers/            # passport, copilot, debrief, readiness, jobs, employer…
+│   │   ├── models/                 # Mongoose schemas (User, Resume, Job, Application, SkillChallenge)
+│   │   ├── routes/                 # Express API routing definitions
+│   │   ├── utils/                  # gemini.js, skillMatch.js, notification engine
+│   │   └── server.js               # Express app bootstrap & DB connection
+│   ├── test-trigger.js             # Standalone notification verification script
 │   └── package.json
 │
-├── .gitignore                  # Exclusion rules (node_modules, .env)
-└── README.md                   # Project documentation
-
+├── docs/screenshots/               # README images
+├── .gitignore
+└── README.md
 ```
+
+---
+
+## 🔌 Key API Endpoints
+
+All endpoints except auth require `Authorization: Bearer <token>`.
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/readiness` | Career Readiness Score, breakdown and next best action |
+| `GET` | `/api/passport` | Student's skills, verified badges and Trust Score |
+| `POST` | `/api/passport/challenge/start` | Generate a timed 5-question AI skill challenge |
+| `POST` | `/api/passport/challenge/submit` | Grade answers; award a badge at 4/5 or better |
+| `POST` | `/api/passport/github` | Verify claimed skills from public GitHub repositories |
+| `GET` | `/api/copilot/welcome` | Personalised greeting with suggested actions (no AI call) |
+| `POST` | `/api/copilot/chat` | Context-aware Copilot reply with clickable actions |
+| `POST` | `/api/applications/:id/debrief` | AI rejection debrief and 14-day plan (cached) |
+| `POST` | `/api/roadmap/generate` | Personalised career roadmap |
+| `GET` | `/api/jobs` | Recommended jobs with match %, matched and missing skills |
+| `GET` | `/api/employer/applicants` | Employer view: applicants ranked by verified skills |
+| `PUT` | `/api/employer/applicants/:id/status` | Employer updates an applicant's status |
 
 ---
 
@@ -148,7 +211,17 @@ TWILIO_CONTENT_SID=your_whatsapp_template_id
 
 # Google Gemini API
 GEMINI_API_KEY=your_gemini_api_key
+# Optional: model used by Skill Passport, Copilot, Debrief and Roadmap
+GEMINI_MODEL=gemini-flash-lite-latest
 
+# Optional: raises the GitHub API limit for Skill Passport scans (any token, no scopes needed)
+GITHUB_TOKEN=
+```
+
+For the deployed frontend, set this in Vercel (or `client/.env`):
+
+```env
+VITE_API_BASE_URL=https://elevate-hire.onrender.com
 ```
 
 ### 2. Installation & Run
@@ -167,8 +240,9 @@ npm run dev
 cd ../client
 npm install
 npm run dev
-
 ```
+
+Open http://localhost:5173, register as a student, upload a resume, and open the Dashboard to see your Career Readiness Score.
 
 ---
 
@@ -179,5 +253,13 @@ To verify both the SMTP and Twilio WhatsApp pipelines without starting the clien
 ```bash
 cd server
 node test-trigger.js
-
 ```
+
+---
+
+## 🗺️ Roadmap
+
+* Connect the Peer Marketplace and Mentorship modules to the backend (real listings, bookings and token ledger)
+* Persistent cloud storage for uploaded resumes
+* Rate limiting and role-based access control on all employer endpoints
+* Automated tests for the matching engine and readiness score

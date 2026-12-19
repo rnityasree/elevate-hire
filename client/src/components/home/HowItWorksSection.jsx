@@ -13,27 +13,27 @@ import SectionHeader from "./layout/SectionHeader";
 const steps = [
   {
     number: "01",
-    title: "Create Your Profile",
+    title: "Upload Your Resume",
     description:
-      "Sign up, complete your profile, and upload your resume to begin your AI-powered career journey.",
+      "Create your profile and upload your resume. AI extracts your skills and checks your ATS score instantly.",
   },
   {
     number: "02",
-    title: "AI Resume Analysis",
+    title: "See Where You Stand",
     description:
-      "Our AI evaluates your resume, checks ATS compatibility, and recommends targeted improvements.",
+      "Get your Career Readiness Score, your best job matches, and the exact skills holding you back.",
   },
   {
     number: "03",
-    title: "Improve & Prepare",
+    title: "Prove & Improve",
     description:
-      "Optimize your resume, generate custom cover letters, and practice AI-powered interview questions.",
+      "Verify skills with AI challenges or your GitHub, follow a personal roadmap, and book peer sessions to close gaps.",
   },
   {
     number: "04",
-    title: "Apply & Grow",
+    title: "Apply With Confidence",
     description:
-      "Apply confidently, monitor application responses, and continuously refine your professional standing.",
+      "Apply with a verified profile recruiters trust, and turn every rejection into a 14-day comeback plan.",
   },
 ];
 

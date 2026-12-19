@@ -24,6 +24,7 @@ const notificationRoutes = require("./routes/notifications"); // Added Notificat
 const passportRoutes = require("./routes/passportRoutes");
 const copilotRoutes = require("./routes/copilotRoutes");
 const employerApplicantsRoutes = require("./routes/employerApplicantsRoutes");
+const readinessRoutes = require("./routes/readinessRoutes");
 
 const app = express();
 
@@ -98,6 +99,7 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/passport", passportRoutes);
 app.use("/api/copilot", copilotRoutes);
 app.use("/api/employer/applicants", employerApplicantsRoutes);
+app.use("/api/readiness", readinessRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

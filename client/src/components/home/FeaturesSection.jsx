@@ -3,6 +3,7 @@ import {
   Box,
   Paper,
   Typography,
+  Chip,
   alpha,
   useTheme,
   Container,
@@ -10,11 +11,14 @@ import {
 
 import {
   Description,
-  TrendingUp,
   Psychology,
   Work,
   School,
-  AutoAwesome,
+  Verified,
+  SmartToy,
+  Speed,
+  Storefront,
+  RestartAlt,
 } from "@mui/icons-material";
 
 import HomeSection from "./layout/HomeSection";
@@ -22,40 +26,63 @@ import SectionHeader from "./layout/SectionHeader";
 
 const features = [
   {
-    icon: <Description sx={{ fontSize: 28 }} />,
-    title: "Resume Analysis",
+    icon: <Verified sx={{ fontSize: 28 }} />,
+    title: "Verified Skill Passport",
+    isNew: true,
     description:
-      "Receive detailed AI-powered insights into your resume and identify key improvement opportunities.",
+      "Prove skills with timed AI challenges or your GitHub code. Recruiters see verified badges, not just claims.",
   },
   {
-    icon: <TrendingUp sx={{ fontSize: 28 }} />,
-    title: "ATS Optimization",
+    icon: <SmartToy sx={{ fontSize: 28 }} />,
+    title: "Elevate AI Copilot",
+    isNew: true,
     description:
-      "Increase your ATS score with intelligent keyword and formatting suggestions tailored to job specs.",
+      "A career assistant that knows your resume, skills and applications, and answers with actions you can click.",
   },
   {
-    icon: <Psychology sx={{ fontSize: 28 }} />,
-    title: "AI Interview Prep",
+    icon: <Speed sx={{ fontSize: 28 }} />,
+    title: "Career Readiness Score",
+    isNew: true,
     description:
-      "Practice technical and HR interviews using realistic, role-specific AI-generated questions.",
+      "One score out of 100 for how job-ready you are, with the single next step that will raise it most.",
+  },
+  {
+    icon: <RestartAlt sx={{ fontSize: 28 }} />,
+    title: "Rejection Debrief",
+    isNew: true,
+    description:
+      "Didn't get the job? See the likely reasons and get a personal 14-day comeback plan.",
+  },
+  {
+    icon: <Storefront sx={{ fontSize: 28 }} />,
+    title: "Peer Marketplace",
+    isNew: true,
+    description:
+      "Book 1-on-1 sessions with seniors who just cracked it. Pay in tokens, earn them back by teaching.",
   },
   {
     icon: <Work sx={{ fontSize: 28 }} />,
     title: "Smart Job Matching",
     description:
-      "Discover active tech and business roles matched precisely to your experience level and skills.",
+      "Every job shows your match %, the skills you have and the ones you're missing.",
+  },
+  {
+    icon: <Description sx={{ fontSize: 28 }} />,
+    title: "Resume & ATS Analysis",
+    description:
+      "AI-powered resume review, ATS scoring, and improvement suggestions tailored to real job specs.",
+  },
+  {
+    icon: <Psychology sx={{ fontSize: 28 }} />,
+    title: "AI Interview Prep",
+    description:
+      "Practise with role-specific questions and a full AI mock interview before the real one.",
   },
   {
     icon: <School sx={{ fontSize: 28 }} />,
-    title: "Career Guidance",
+    title: "Personal Career Roadmap",
     description:
-      "Follow personalized learning roadmaps to accelerate your professional growth.",
-  },
-  {
-    icon: <AutoAwesome sx={{ fontSize: 28 }} />,
-    title: "AI Cover Letter",
-    description:
-      "Generate custom, high-converting cover letters in seconds with advanced AI.",
+      "An AI roadmap built around the skills you already have, linked to detailed roadmaps for every role.",
   },
 ];
 
@@ -67,7 +94,7 @@ function FeaturesSection() {
       <Container maxWidth="lg">
         <SectionHeader
           title="Powerful Features"
-          subtitle="Everything you need to launch your career with confidence."
+          subtitle="From proving your skills to landing the offer: everything in one place."
         />
 
         {/* Responsive CSS Grid for equal sizing and multi-column centering */}
@@ -96,6 +123,7 @@ function FeaturesSection() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "flex-start",
+                position: "relative",
                 bgcolor: "rgba(15, 23, 42, 0.6)",
                 backdropFilter: "blur(12px)",
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
@@ -139,6 +167,25 @@ function FeaturesSection() {
               >
                 {feature.title}
               </Typography>
+
+              {feature.isNew && (
+                <Chip
+                  label="NEW"
+                  size="small"
+                  sx={{
+                    position: "absolute",
+                    top: 16,
+                    right: 16,
+                    height: 22,
+                    fontSize: "0.65rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.8px",
+                    color: "#34d399",
+                    bgcolor: "rgba(16, 185, 129, 0.12)",
+                    border: "1px solid rgba(52, 211, 153, 0.35)",
+                  }}
+                />
+              )}
 
               <Typography
                 variant="body2"
