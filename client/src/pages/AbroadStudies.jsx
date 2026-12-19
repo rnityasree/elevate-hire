@@ -28,6 +28,7 @@ import SyncIcon from "@mui/icons-material/Sync";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import LaunchIcon from "@mui/icons-material/Launch";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 
 const countries = ["All", "Germany", "United States", "Canada", "Australia"];
 const disciplines = [
@@ -71,7 +72,7 @@ const AbroadStudies = () => {
       }
 
       // Root-relative path with leading slash
-      const res = await axios.get("/api/abroad", {
+      const res = await axios.get(`${BASE_URL}/api/abroad`, {
         headers: getAuthHeaders(),
         params,
         timeout: 8000,
@@ -93,7 +94,7 @@ const AbroadStudies = () => {
 
       // Root-relative path with leading slash
       await axios.post(
-        "/api/abroad/seed",
+        `${BASE_URL}/api/abroad/seed`,
         {},
         { headers: getAuthHeaders() }
       );
