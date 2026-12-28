@@ -259,6 +259,16 @@ npm install
 npm run dev
 ```
 
+### 3. Demo data (optional)
+
+```bash
+cd server
+npm run demo          # adds demo companies, jobs, students and applications, and prints the logins
+npm run demo:remove   # removes all of it
+```
+
+Demo companies only reach demo students, no emails are sent and no Gemini requests are used.
+
 Open http://localhost:5173, register as a student, upload a resume, and open the Dashboard to see your Career Readiness Score.
 
 ---

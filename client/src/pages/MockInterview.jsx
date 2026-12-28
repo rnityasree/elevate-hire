@@ -539,7 +539,7 @@ function MockInterview() {
                                     bgcolor:
                                         msg.sender === "user"
                                             ? "primary.main"
-                                            : "grey.100",
+                                            : (theme) => theme.palette.mode === "dark" ? "#1f2937" : "grey.100",
                                     color:
                                         msg.sender === "user"
                                             ? "primary.contrastText"

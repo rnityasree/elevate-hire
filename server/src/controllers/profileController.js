@@ -21,6 +21,7 @@ const getProfile = async (req, res) => {
 
             name: user.name,
             email: user.email,
+            phone: user.phone || "",
             role: user.role,
             experienceYears: user.experienceYears,
             joined: user.createdAt,

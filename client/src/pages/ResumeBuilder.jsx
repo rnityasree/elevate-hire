@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Box,
   Typography,
@@ -10,7 +10,6 @@ import {
   Chip,
   Divider,
   Paper,
-  CircularProgress,
   Alert,
 } from "@mui/material";
 
@@ -22,56 +21,76 @@ import WorkIcon from "@mui/icons-material/Work";
 import CodeIcon from "@mui/icons-material/Code";
 import PersonIcon from "@mui/icons-material/Person";
 
+import API from "../services/api";
+import { writeSummary } from "../services/summaryWriter";
+
 const ResumeBuilder = () => {
-  const [loadingAi, setLoadingAi] = useState(false);
+  const [hasOwnResume, setHasOwnResume] = useState(false);
+  const [previousSummary, setPreviousSummary] = useState(null);
+  const polishCount = useRef(0);
   const [aiNotice, setAiNotice] = useState("");
 
   // Live Resume Form State
   const [resumeData, setResumeData] = useState({
-    fullName: "Alex Johnson",
-    email: "alex.johnson@example.com",
-    phone: "+1 (555) 019-2834",
-    summary:
-      "Passionate Software Engineer skilled in React, Node.js, and modern full-stack web applications with a focus on scalable UI components.",
-    skills: ["JavaScript", "React", "Node.js", "MongoDB", "MUI", "Git"],
-    experience: [
-      {
-        id: 1,
-        role: "Frontend Developer Intern",
-        company: "Tech Solutions Inc.",
-        duration: "2025 - Present",
-        details: "Built responsive dashboards using React and Material-UI.",
-      },
-    ],
-    education: [
-      {
-        id: 1,
-        degree: "B.S. in Computer Science",
-        school: "State University",
-        year: "2022 - 2026",
-      },
-    ],
+    fullName: "",
+    email: "",
+    phone: "",
+    summary: "",
+    skills: [],
+    projects: [],
+    experience: [],
+    education: [],
   });
 
   const [newSkill, setNewSkill] = useState("");
 
-  // AI Instant Summarizer / Enhancer
-  const handleAiEnhanceSummary = async () => {
-    setLoadingAi(true);
-    setAiNotice("");
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+  // Start from the student's own details instead of the sample person
+  useEffect(() => {
+    let active = true;
+    Promise.allSettled([API.get("/profile"), API.get("/resume-analysis")]).then(([profile, resume]) => {
+      if (!active) return;
+      const me = profile.value?.data;
+      const mine = resume.value?.data;
+      setHasOwnResume(Boolean(mine));
       setResumeData((prev) => ({
         ...prev,
-        summary:
-          "Results-driven Full-Stack Software Engineer specializing in modern MERN architectures, responsive UI/UX systems, and API optimization. Proven track record in designing high-performance React applications with glassmorphic design standards.",
+        ...(me && { fullName: me.name || prev.fullName, email: me.email || prev.email, phone: me.phone || "" }),
+        summary: "",
+        skills: mine?.skills || [],
+        projects: mine?.projects || [],
+        experience: (mine?.experience || []).map((role, id) => ({ id, role })),
+        education: (mine?.education || []).map((degree, id) => ({ id, degree })),
       }));
-      setAiNotice("Summary enhanced with high-impact keywords!");
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoadingAi(false);
+      if (!mine) setAiNotice("Upload your resume to fill this in automatically, or type your details below.");
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Writes the summary from the details on this page. No AI request, so it never uses the Gemini limit.
+  const handlePolishSummary = () => {
+    const text = writeSummary(
+      {
+        skills: resumeData.skills,
+        projects: resumeData.projects,
+        experience: resumeData.experience.map((e) => e.role),
+        education: resumeData.education.map((e) => e.degree),
+      },
+      polishCount.current++
+    );
+    if (!text) {
+      setPreviousSummary(null);
+      setAiNotice("Add a few skills first, then try again.");
+      return;
     }
+    setPreviousSummary(resumeData.summary);
+    setResumeData((prev) => ({ ...prev, summary: text }));
+    setAiNotice(
+      hasOwnResume
+        ? "Summary written from your own resume. Click again for another version."
+        : "Summary written from your skills. Upload your resume to include your projects, experience and education."
+    );
   };
 
   // Add & Remove Skills
@@ -166,7 +185,26 @@ const ResumeBuilder = () => {
       </Stack>
 
       {aiNotice && (
-        <Alert severity="success" onClose={() => setAiNotice("")} sx={{ borderRadius: "12px" }}>
+        <Alert
+          severity={previousSummary === null ? "info" : "success"}
+          sx={{ borderRadius: "12px" }}
+          onClose={previousSummary ? undefined : () => setAiNotice("")}
+          action={
+            previousSummary ? (
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => {
+                  setResumeData((prev) => ({ ...prev, summary: previousSummary }));
+                  setPreviousSummary(null);
+                  setAiNotice("");
+                }}
+              >
+                Undo
+              </Button>
+            ) : undefined
+          }
+        >
           {aiNotice}
         </Alert>
       )}
@@ -250,9 +288,8 @@ const ResumeBuilder = () => {
 
                 <Button
                   size="small"
-                  startIcon={loadingAi ? <CircularProgress size={14} color="inherit" /> : <AutoAwesomeIcon />}
-                  onClick={handleAiEnhanceSummary}
-                  disabled={loadingAi}
+                  startIcon={<AutoAwesomeIcon />}
+                  onClick={handlePolishSummary}
                   sx={{
                     color: "#c084fc",
                     bgcolor: "rgba(192, 132, 252, 0.1)",
@@ -262,7 +299,7 @@ const ResumeBuilder = () => {
                     "&:hover": { bgcolor: "rgba(192, 132, 252, 0.2)" },
                   }}
                 >
-                  AI Polish
+                  Polish Summary
                 </Button>
               </Stack>
 
@@ -352,7 +389,7 @@ const ResumeBuilder = () => {
                 {resumeData.fullName || "Your Name"}
               </Typography>
               <Typography variant="body2" sx={{ color: "#4b5563" }}>
-                {resumeData.email} • {resumeData.phone}
+                {[resumeData.email, resumeData.phone].filter(Boolean).join(" • ")}
               </Typography>
             </Box>
 
@@ -376,6 +413,20 @@ const ResumeBuilder = () => {
               </Typography>
             </Box>
 
+            {/* Projects */}
+            {resumeData.projects?.length > 0 && (
+              <Box sx={{ mb: 2.5 }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
+                  Projects
+                </Typography>
+                {resumeData.projects.map((project) => (
+                  <Typography key={project} variant="body2" sx={{ color: "#374151" }}>
+                    • {project}
+                  </Typography>
+                ))}
+              </Box>
+            )}
+
             {/* Experience */}
             <Box sx={{ mb: 2.5 }}>
               <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#2563eb", textTransform: "uppercase", mb: 0.5 }}>
@@ -385,7 +436,7 @@ const ResumeBuilder = () => {
                 <Box key={exp.id} sx={{ mb: 1 }}>
                   <Stack direction="row" sx={{ justifyContent: "space-between" }}>
                     <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                      {exp.role} - {exp.company}
+                      {[exp.role, exp.company].filter(Boolean).join(" - ")}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "#6b7280" }}>
                       {exp.duration}

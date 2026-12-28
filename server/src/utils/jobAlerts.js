@@ -5,25 +5,33 @@ const Resume = require("../models/Resume");
 const Employer = require("../models/Employer");
 const Notification = require("../models/Notification");
 const { isJobOpen } = require("./jobStatus");
+const { isDemoEmail } = require("./demoAccounts");
 const { norm, toSkillSet, matchJob } = require("./skillMatch");
 const { sendJobEmailNotification, sendJobSMSNotification } = require("./notificationService");
 
 const ALERT_MATCH = 50; // students with at least this match % are told about a new job
 
 /** Every student with their combined skills, ready for matching. */
-async function loadStudents() {
+async function loadStudents({ demoOnly = false } = {}) {
     const [users, resumes] = await Promise.all([
         User.find({ role: "student" }).select("name email phone skills verifiedSkills experienceYears").lean(),
         Resume.find().select("user skills atsScore").lean(),
     ]);
     const resumeByUser = new Map(resumes.map((r) => [String(r.user), r]));
 
-    return users.map((user) => {
+    return users.filter((user) => !demoOnly || isDemoEmail(user.email)).map((user) => {
         const resume = resumeByUser.get(String(user._id));
         const verified = (user.verifiedSkills || []).map((v) => v.name).filter(Boolean);
         const names = [...(resume?.skills || []), ...(user.skills || []).map((s) => s.name).filter(Boolean), ...verified];
         return { user, resume, skillSet: toSkillSet(names), verifiedSet: new Set(verified.map(norm)) };
     });
+}
+
+/** Demo companies only ever reach demo students, so trying things out never disturbs a real person. */
+async function isDemoCompany(employerId) {
+    const employer = await Employer.findById(employerId).select("user").lean();
+    const owner = await User.findById(employer?.user || employerId).select("email").lean();
+    return isDemoEmail(owner?.email);
 }
 
 const formatInterview = (date) =>
@@ -66,7 +74,7 @@ async function alertMatchingStudents(jobId) {
     if (!job || !isJobOpen(job) || !(job.skills || []).length) return 0;
 
     const already = new Set((job.alertedUsers || []).map(String));
-    const matches = (await loadStudents())
+    const matches = (await loadStudents({ demoOnly: await isDemoCompany(job.employer) }))
         .filter((s) => !already.has(String(s.user._id)))
         .map((student) => ({ student, match: matchJob(job, student.skillSet) }))
         .filter(({ match }) => match.percent >= ALERT_MATCH)
@@ -107,4 +115,4 @@ async function notifyEmployerOfApplicant(job, studentId) {
     }
 }
 
-module.exports = { alertMatchingStudents, notifyEmployerOfApplicant, loadStudents, sendJobMessages, ALERT_MATCH };
+module.exports = { alertMatchingStudents, notifyEmployerOfApplicant, loadStudents, isDemoCompany, sendJobMessages, ALERT_MATCH };

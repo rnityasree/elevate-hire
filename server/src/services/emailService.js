@@ -1,5 +1,6 @@
 const axios = require("axios");
 const transporter = require("../config/mailConfig");
+const { isDemoEmail } = require("../utils/demoAccounts");
 
 // Brevo sends over normal HTTPS, which works on Render's free plan (Gmail SMTP is blocked there)
 const sendWithBrevo = async ({ from, to, subject, html, text }) => {
@@ -34,6 +35,12 @@ const sendEmail = async ({
     text = "",
     from = "ElevateHire"
 }) => {
+    // Demo accounts use made-up addresses, so there is nobody to deliver to
+    if (isDemoEmail(to)) {
+        console.log(`Email not sent (demo account): ${subject}`);
+        return { messageId: "demo" };
+    }
+
     try {
 
         const info = process.env.BREVO_API_KEY

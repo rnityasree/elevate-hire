@@ -98,7 +98,7 @@ const NavbarNotification = ({ tokenKey = "token" }) => {
 
   return (
     <Box>
-      <IconButton onClick={handleClick} aria-label="Notifications" sx={{ color: "#f3f4f6" }}>
+      <IconButton onClick={handleClick} aria-label="Notifications" sx={{ color: "text.primary" }}>
         <Badge badgeContent={unreadCount} color="error">
           <NotificationsIcon />
         </Badge>

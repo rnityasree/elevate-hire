@@ -4,7 +4,7 @@ const extractSkills = require("./skillExtractor");
 const calculateATS = require("./atsCalculator");
 
 // Raise this number after changing the rules: saved resumes are then re-read when the server starts
-const PARSER_VERSION = 2;
+const PARSER_VERSION = 3;
 
 const HEADINGS = {
     skills: /^(?:(?:technical|key|core|professional|soft|other|relevant|it|computer)\s+)*(?:skills?|skill\s*set|competenc(?:y|ies)|technologies|tech\s+stack|tools(?:\s+(?:and|&)\s+technologies)?)(?:\s*(?:and|&|\/)\s*(?:tools|technologies|expertise|interests|abilities|competencies|frameworks))?$/i,
@@ -122,7 +122,7 @@ function findProjects(lines, text) {
         const titleCase = wordsIn.filter((w) => /^[A-Z0-9]/.test(w)).length >= wordsIn.length * 0.7;
         if (prev && BULLET.test(prev) && !separated && !titleCase) return;
         const isSentence = /[.!?]$/.test(full) && !separated;
-        if (!isSentence && (prevEnded || (separated && titleCase)) && (separated || startsBlock || full.split(" ").length <= 6)) plain.push(name);
+        if (!isSentence && (prevEnded || (titleCase && (separated || (next && BULLET.test(next))))) && (separated || startsBlock || full.split(" ").length <= 6)) plain.push(name);
     });
 
     let names = plain.length ? plain : bulleted;

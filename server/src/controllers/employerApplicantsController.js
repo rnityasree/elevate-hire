@@ -8,7 +8,7 @@ const Notification = require("../models/Notification");
 const { norm, toSkillSet, matchJob } = require("../utils/skillMatch");
 const { getEmployer, ownJobs } = require("../utils/employerAccess");
 const { isJobOpen } = require("../utils/jobStatus");
-const { loadStudents, sendJobMessages } = require("../utils/jobAlerts");
+const { loadStudents, isDemoCompany, sendJobMessages } = require("../utils/jobAlerts");
 
 const fail = (label, res, err) => {
     console.error(`${label} Error:`, err);
@@ -262,7 +262,7 @@ const getSuggestedCandidates = async (req, res) => {
         if (!job) return res.status(404).json({ success: false, message: "Opportunity not found." });
 
         const [students, applications, invites] = await Promise.all([
-            loadStudents(),
+            isDemoCompany(job.employer).then((demoOnly) => loadStudents({ demoOnly })),
             Application.find({ job: job._id, status: { $ne: "Saved" } }).select("user").lean(),
             Notification.find({ type: "invite", link: `/jobs?job=${job._id}` }).select("user").lean(),
         ]);
