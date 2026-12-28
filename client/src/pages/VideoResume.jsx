@@ -183,7 +183,7 @@ const VideoResume = () => {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -193,7 +193,7 @@ const VideoResume = () => {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -203,7 +203,7 @@ const VideoResume = () => {
           Video Resume & AI Analysis
         </Typography>
 
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: "600px", mx: "auto" }}>
+        <Typography variant="body1" sx={{ color: "rgb(var(--eh-soft) / 0.8)", maxWidth: "600px", mx: "auto" }}>
           Record a 60-second pitch or upload your video resume to evaluate tone, eye contact, pace, and speech confidence.
         </Typography>
       </Box>
@@ -222,16 +222,16 @@ const VideoResume = () => {
             sx={{
               borderRadius: "20px",
               p: 3,
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               display: "flex",
               flexDirection: "column",
               gap: 2.5,
             }}
           >
             <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-              <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
+              <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                 Recording Studio
               </Typography>
               {recording && (
@@ -250,7 +250,7 @@ const VideoResume = () => {
                       },
                     }}
                   />
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#ef4444" }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "var(--eh-red-mid)" }}>
                     REC {formatTime(recordTime)}
                   </Typography>
                 </Stack>
@@ -270,7 +270,7 @@ const VideoResume = () => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
+                border: "1px solid rgb(var(--eh-line) / 0.1)",
               }}
             >
               {/* Active Stream / Playback */}
@@ -335,8 +335,8 @@ const VideoResume = () => {
                 sx={{
                   borderRadius: "12px",
                   fontWeight: 700,
-                  color: "#94a3b8",
-                  borderColor: "rgba(255, 255, 255, 0.15)",
+                  color: "var(--eh-grey)",
+                  borderColor: "rgb(var(--eh-line) / 0.15)",
                 }}
               >
                 Upload Video
@@ -367,21 +367,21 @@ const VideoResume = () => {
               borderRadius: "20px",
               p: 3,
               height: "100%",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               display: "flex",
               flexDirection: "column",
             }}
           >
-            <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", mb: 2 }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)", mb: 2 }}>
               AI Analysis Breakdown
             </Typography>
 
             {analyzing && (
               <Box sx={{ py: 6, textAlign: "center" }}>
                 <LinearProgress sx={{ borderRadius: 2, mb: 2 }} />
-                <Typography variant="body2" sx={{ color: "#60a5fa", fontWeight: 600 }}>
+                <Typography variant="body2" sx={{ color: "var(--eh-blue)", fontWeight: 600 }}>
                   Evaluating vocal tone, pitch stability, eye contact, and body posture...
                 </Typography>
               </Box>
@@ -389,8 +389,8 @@ const VideoResume = () => {
 
             {!analyzing && !analysisResult && (
               <Box sx={{ py: 8, textAlign: "center", my: "auto" }}>
-                <PsychologyIcon sx={{ fontSize: 60, color: "rgba(255,255,255,0.15)", mb: 1 }} />
-                <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.5)" }}>
+                <PsychologyIcon sx={{ fontSize: 60, color: "rgb(var(--eh-line) / 0.15)", mb: 1 }} />
+                <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>
                   Record or upload a video and click "Analyze Video" to generate real-time metrics.
                 </Typography>
               </Box>
@@ -411,10 +411,10 @@ const VideoResume = () => {
                   }}
                 >
                   <Box>
-                    <Typography variant="caption" sx={{ color: "#93c5fd", fontWeight: 700 }}>
+                    <Typography variant="caption" sx={{ color: "var(--eh-blue-soft)", fontWeight: 700 }}>
                       OVERALL IMPACT SCORE
                     </Typography>
-                    <Typography variant="h4" sx={{ fontWeight: 900, color: "#fff" }}>
+                    <Typography variant="h4" sx={{ fontWeight: 900, color: "var(--eh-ink)" }}>
                       {analysisResult.overallScore} / 100
                     </Typography>
                   </Box>
@@ -427,16 +427,16 @@ const VideoResume = () => {
                   <Box>
                     <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
                       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <SpeedIcon fontSize="small" sx={{ color: "#60a5fa" }} />
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
+                        <SpeedIcon fontSize="small" sx={{ color: "var(--eh-blue)" }} />
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "var(--eh-ink)" }}>
                           Pace & Vocal Clarity
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#60a5fa" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "var(--eh-blue)" }}>
                         {analysisResult.tone.score}%
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", display: "block" }}>
+                    <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)", display: "block" }}>
                       {analysisResult.tone.wpm} WPM • {analysisResult.tone.toneLabel}
                     </Typography>
                   </Box>
@@ -445,16 +445,16 @@ const VideoResume = () => {
                   <Box>
                     <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
                       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <FaceIcon fontSize="small" sx={{ color: "#34d399" }} />
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
+                        <FaceIcon fontSize="small" sx={{ color: "var(--eh-green)" }} />
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "var(--eh-ink)" }}>
                           Eye Contact & Posture
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#34d399" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "var(--eh-green)" }}>
                         {analysisResult.bodyLanguage.score}%
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", display: "block" }}>
+                    <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)", display: "block" }}>
                       {analysisResult.bodyLanguage.eyeContact} Eye Contact • {analysisResult.bodyLanguage.posture}
                     </Typography>
                   </Box>
@@ -463,26 +463,26 @@ const VideoResume = () => {
                   <Box>
                     <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5 }}>
                       <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                        <PsychologyIcon fontSize="small" sx={{ color: "#c084fc" }} />
-                        <Typography variant="body2" sx={{ fontWeight: 700, color: "#fff" }}>
+                        <PsychologyIcon fontSize="small" sx={{ color: "var(--eh-purple)" }} />
+                        <Typography variant="body2" sx={{ fontWeight: 700, color: "var(--eh-ink)" }}>
                           Confidence & Energy
                         </Typography>
                       </Stack>
-                      <Typography variant="body2" sx={{ fontWeight: 800, color: "#c084fc" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 800, color: "var(--eh-purple)" }}>
                         {analysisResult.confidence.score}%
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)", display: "block" }}>
+                    <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)", display: "block" }}>
                       Energy: {analysisResult.confidence.energyLevel} • Hesitations: {analysisResult.confidence.hesitationCount}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.08)" }} />
+                <Divider sx={{ borderColor: "rgb(var(--eh-line) / 0.08)" }} />
 
                 {/* Key Highlights */}
                 <Box>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "#fff", mb: 1 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "var(--eh-ink)", mb: 1 }}>
                     Timestamped Feedback
                   </Typography>
                   <Stack spacing={1}>
@@ -493,8 +493,8 @@ const VideoResume = () => {
                         sx={{
                           p: 1.2,
                           borderRadius: "10px",
-                          bgcolor: "rgba(255, 255, 255, 0.03)",
-                          border: "1px solid rgba(255, 255, 255, 0.06)",
+                          bgcolor: "rgb(var(--eh-line) / 0.03)",
+                          border: "1px solid rgb(var(--eh-line) / 0.06)",
                           display: "flex",
                           gap: 1.5,
                           alignItems: "flex-start",
@@ -508,10 +508,10 @@ const VideoResume = () => {
                             fontSize: "0.65rem",
                             fontWeight: 800,
                             bgcolor: "rgba(37, 99, 235, 0.2)",
-                            color: "#60a5fa",
+                            color: "var(--eh-blue)",
                           }}
                         />
-                        <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.85)", lineHeight: 1.4 }}>
+                        <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.85)", lineHeight: 1.4 }}>
                           {item.text}
                         </Typography>
                       </Paper>

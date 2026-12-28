@@ -42,6 +42,7 @@ import Jobs from "./pages/Jobs";
 import Applications from "./pages/Applications";
 import Profile from "./pages/Profile";
 import AbroadStudies from "./pages/AbroadStudies";
+import AuthTopBar from "./components/AuthTopBar";
 import NotFound from "./pages/NotFound";
 import SkillPassport from "./pages/SkillPassport";
 
@@ -97,13 +98,13 @@ function AppContent() {
               <Route path="/" element={<Home />} />
 
               {/* Public Auth Routes */}
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/reset-password/:token" element={<ResetPassword />} />
+              <Route path="/login" element={<AuthTopBar><Login /></AuthTopBar>} />
+              <Route path="/register" element={<AuthTopBar><Register /></AuthTopBar>} />
+              <Route path="/forgot-password" element={<AuthTopBar><ForgotPassword /></AuthTopBar>} />
+              <Route path="/reset-password/:token" element={<AuthTopBar><ResetPassword /></AuthTopBar>} />
 
-              <Route path="/employer/register" element={<EmployerRegister />} />
-              <Route path="/employer/login" element={<EmployerLogin />} />
+              <Route path="/employer/register" element={<AuthTopBar><EmployerRegister /></AuthTopBar>} />
+              <Route path="/employer/login" element={<AuthTopBar><EmployerLogin /></AuthTopBar>} />
 
               {/* Employer Nested Routes */}
               <Route path="/employer" element={<EmployerLayoutWrapper />}>

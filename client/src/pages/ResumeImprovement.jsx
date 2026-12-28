@@ -56,7 +56,7 @@ const ResumeImprovement = () => {
       <Box
         sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "70vh" }}
       >
-        <CircularProgress size={70} sx={{ color: "#60a5fa" }} />
+        <CircularProgress size={70} sx={{ color: "var(--eh-blue)" }} />
       </Box>
     );
   }
@@ -70,7 +70,7 @@ const ResumeImprovement = () => {
             borderRadius: "16px",
             bgcolor: "rgba(239, 68, 68, 0.12)",
             border: "1px solid rgba(239, 68, 68, 0.3)",
-            color: "#f87171",
+            color: "var(--eh-red)",
           }}
         >
           {error}
@@ -91,7 +91,7 @@ const ResumeImprovement = () => {
           color: "#fff",
           background: "linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(67, 56, 202, 0.9), rgba(124, 58, 237, 0.9))",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.15)",
+          border: "1px solid rgb(var(--eh-line) / 0.15)",
           boxShadow: "0 10px 30px rgba(37, 99, 235, 0.2)",
         }}
       >
@@ -110,17 +110,17 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
-              <TrendingUpIcon sx={{ fontSize: 42, color: "#34d399", mb: 1 }} />
-              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
+              <TrendingUpIcon sx={{ fontSize: 42, color: "var(--eh-green)", mb: 1 }} />
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                 {data?.atsScore ?? "-"}
               </Typography>
-              <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
+              <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)", fontWeight: 600, mt: 0.5 }}>
                 ATS Score
               </Typography>
             </CardContent>
@@ -131,17 +131,17 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
-              <PsychologyIcon sx={{ fontSize: 42, color: "#60a5fa", mb: 1 }} />
-              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
+              <PsychologyIcon sx={{ fontSize: 42, color: "var(--eh-blue)", mb: 1 }} />
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                 {data?.resumeScore ?? "-"}
               </Typography>
-              <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
+              <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)", fontWeight: 600, mt: 0.5 }}>
                 AI Resume Score
               </Typography>
             </CardContent>
@@ -152,17 +152,17 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
             <CardContent sx={{ textAlign: "center", p: 3 }}>
-              <DescriptionIcon sx={{ fontSize: 42, color: "#c084fc", mb: 1 }} />
-              <Typography variant="h3" sx={{ fontWeight: 800, color: "#ffffff" }}>
+              <DescriptionIcon sx={{ fontSize: 42, color: "var(--eh-purple)", mb: 1 }} />
+              <Typography variant="h3" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                 {data?.resumeLength ?? 0}
               </Typography>
-              <Typography sx={{ color: "rgba(203, 213, 225, 0.8)", fontWeight: 600, mt: 0.5 }}>
+              <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)", fontWeight: 600, mt: 0.5 }}>
                 Characters
               </Typography>
             </CardContent>
@@ -177,12 +177,12 @@ const ResumeImprovement = () => {
           p: 4,
           mb: 4,
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
         }}
       >
-        <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+        <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
           Overall Resume Quality
         </Typography>
 
@@ -193,7 +193,7 @@ const ResumeImprovement = () => {
             height: 12,
             borderRadius: 10,
             mt: 2,
-            bgcolor: "rgba(255, 255, 255, 0.08)",
+            bgcolor: "rgb(var(--eh-line) / 0.08)",
             "& .MuiLinearProgress-bar": {
               borderRadius: 10,
               background: "linear-gradient(90deg, #2563eb, #60a5fa, #34d399)",
@@ -209,13 +209,13 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 Professional Summary
               </Typography>
 
@@ -223,7 +223,7 @@ const ResumeImprovement = () => {
                 sx={{
                   mt: 2,
                   lineHeight: 1.9,
-                  color: "rgba(203, 213, 225, 0.9)",
+                  color: "rgb(var(--eh-soft) / 0.9)",
                   fontSize: "0.95rem",
                 }}
               >
@@ -238,14 +238,14 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               height: "100%",
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 Improved Experience
               </Typography>
 
@@ -257,11 +257,11 @@ const ResumeImprovement = () => {
                     sx={{
                       p: 2,
                       borderRadius: "12px",
-                      bgcolor: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      bgcolor: "rgb(var(--eh-line) / 0.03)",
+                      border: "1px solid rgb(var(--eh-line) / 0.08)",
                     }}
                   >
-                    <Typography sx={{ color: "#f3f4f6", lineHeight: 1.6, fontSize: "0.9rem" }}>
+                    <Typography sx={{ color: "var(--eh-ink-3)", lineHeight: 1.6, fontSize: "0.9rem" }}>
                       • {item}
                     </Typography>
                   </Paper>
@@ -276,14 +276,14 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               height: "100%",
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 Missing Skills
               </Typography>
 
@@ -294,7 +294,7 @@ const ResumeImprovement = () => {
                     label={skill}
                     sx={{
                       bgcolor: "rgba(239, 68, 68, 0.15)",
-                      color: "#f87171",
+                      color: "var(--eh-red)",
                       border: "1px solid rgba(239, 68, 68, 0.3)",
                       fontWeight: 600,
                       borderRadius: "10px",
@@ -311,13 +311,13 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
             <CardContent sx={{ p: 3.5 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 ATS Suggestions
               </Typography>
 
@@ -329,11 +329,11 @@ const ResumeImprovement = () => {
                     sx={{
                       p: 2,
                       borderRadius: "12px",
-                      bgcolor: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      bgcolor: "rgb(var(--eh-line) / 0.03)",
+                      border: "1px solid rgb(var(--eh-line) / 0.08)",
                     }}
                   >
-                    <Typography sx={{ color: "#f3f4f6", lineHeight: 1.6, fontSize: "0.9rem" }}>
+                    <Typography sx={{ color: "var(--eh-ink-3)", lineHeight: 1.6, fontSize: "0.9rem" }}>
                       • {item}
                     </Typography>
                   </Paper>
@@ -348,14 +348,14 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               height: "100%",
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 Recruiter Feedback
               </Typography>
 
@@ -367,11 +367,11 @@ const ResumeImprovement = () => {
                     sx={{
                       p: 2,
                       borderRadius: "12px",
-                      bgcolor: "rgba(255, 255, 255, 0.03)",
-                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                      bgcolor: "rgb(var(--eh-line) / 0.03)",
+                      border: "1px solid rgb(var(--eh-line) / 0.08)",
                     }}
                   >
-                    <Typography sx={{ color: "#f3f4f6", lineHeight: 1.6, fontSize: "0.9rem" }}>
+                    <Typography sx={{ color: "var(--eh-ink-3)", lineHeight: 1.6, fontSize: "0.9rem" }}>
                       • {item}
                     </Typography>
                   </Paper>
@@ -386,14 +386,14 @@ const ResumeImprovement = () => {
           <Card
             sx={{
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               height: "100%",
             }}
           >
             <CardContent sx={{ p: 3 }}>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: "#ffffff" }} gutterBottom>
+              <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-ink)" }} gutterBottom>
                 Suggested Keywords
               </Typography>
 
@@ -401,11 +401,11 @@ const ResumeImprovement = () => {
                 {data?.keywords?.map((item, index) => (
                   <Chip
                     key={index}
-                    icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "#60a5fa" }} />}
+                    icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "var(--eh-blue)" }} />}
                     label={item}
                     sx={{
                       bgcolor: "rgba(37, 99, 235, 0.15)",
-                      color: "#60a5fa",
+                      color: "var(--eh-blue)",
                       border: "1px solid rgba(37, 99, 235, 0.3)",
                       fontWeight: 600,
                       borderRadius: "10px",
@@ -430,14 +430,14 @@ const ResumeImprovement = () => {
             }}
           >
             <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-              <AutoAwesomeIcon sx={{ fontSize: 40, color: "#60a5fa" }} />
+              <AutoAwesomeIcon sx={{ fontSize: 40, color: "var(--eh-blue)" }} />
 
               <Box>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: "#60a5fa" }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: "var(--eh-blue)" }}>
                   AI Insight
                 </Typography>
 
-                <Typography sx={{ color: "rgba(203, 213, 225, 0.9)", mt: 1, fontSize: "0.95rem" }}>
+                <Typography sx={{ color: "rgb(var(--eh-soft) / 0.9)", mt: 1, fontSize: "0.95rem" }}>
                   Focus on incorporating the suggested keywords, strengthening your experience bullet points with measurable achievements, and following the ATS recommendations to improve your resume's visibility and recruiter appeal.
                 </Typography>
               </Box>

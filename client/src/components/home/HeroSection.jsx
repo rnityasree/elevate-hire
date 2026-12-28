@@ -29,11 +29,11 @@ const HeroSection = () => {
         >
           {/* Top AI Badge */}
           <Chip
-            icon={<AutoAwesomeIcon sx={{ fontSize: "16px !important", color: "#60a5fa" }} />}
+            icon={<AutoAwesomeIcon sx={{ fontSize: "16px !important", color: "var(--eh-blue)" }} />}
             label="Next-Gen AI-Powered Career Platform"
             sx={{
               bgcolor: "rgba(59, 130, 246, 0.1)",
-              color: "#93c5fd",
+              color: "var(--eh-blue-soft)",
               border: "1px solid rgba(59, 130, 246, 0.25)",
               px: 2,
               py: 0.8,
@@ -50,7 +50,7 @@ const HeroSection = () => {
               fontSize: { xs: "2.25rem", sm: "3.5rem", md: "4.25rem" },
               lineHeight: 1.15,
               letterSpacing: "-0.02em",
-              background: "linear-gradient(180deg, #ffffff 0%, #94a3b8 100%)",
+              background: "linear-gradient(180deg, var(--eh-head-1) 0%, var(--eh-head-4) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -62,7 +62,7 @@ const HeroSection = () => {
           <Typography
             variant="h6"
             sx={{
-              color: "#94a3b8",
+              color: "var(--eh-grey)",
               fontWeight: 400,
               fontSize: { xs: "1rem", sm: "1.2rem" },
               maxWidth: "700px",
@@ -108,7 +108,7 @@ const HeroSection = () => {
               onClick={() => navigate("/employer/login")}
               startIcon={<BusinessCenterIcon />}
               sx={{
-                color: "#93c5fd",
+                color: "var(--eh-blue-soft)",
                 borderColor: "rgba(59, 130, 246, 0.4)",
                 px: 3.5,
                 py: 1.75,
@@ -141,15 +141,15 @@ const HeroSection = () => {
                 key={index}
                 sx={{
                   flex: 1,
-                  bgcolor: "rgba(15, 23, 42, 0.6)",
+                  bgcolor: "rgb(var(--eh-panel) / 0.6)",
                   backdropFilter: "blur(12px)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  border: "1px solid rgb(var(--eh-line) / 0.08)",
                   p: 2.5,
                   borderRadius: "14px",
                   textAlign: "center",
                 }}
               >
-                <Typography variant="subtitle1" sx={{ fontWeight: 700 }} color="#f8fafc">
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }} color="var(--eh-ink-2)">
                   {stat.title}
                 </Typography>
                 <Typography variant="body2" color="#64748b" sx={{ mt: 0.5 }}>

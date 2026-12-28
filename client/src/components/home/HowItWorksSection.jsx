@@ -72,7 +72,7 @@ function HowItWorksSection() {
                 borderRadius: "18px",
                 p: { xs: 3, sm: 3.5 },
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
-                bgcolor: "rgba(15, 23, 42, 0.6)",
+                bgcolor: "rgb(var(--eh-panel) / 0.6)",
                 backdropFilter: "blur(12px)",
                 display: "flex",
                 flexDirection: "column",
@@ -85,7 +85,7 @@ function HowItWorksSection() {
                   transform: "translateY(-6px)",
                   borderColor: alpha(theme.palette.primary.main, 0.45),
                   boxShadow: "0 12px 30px rgba(37, 99, 235, 0.2)",
-                  bgcolor: "rgba(15, 23, 42, 0.8)",
+                  bgcolor: "rgb(var(--eh-panel) / 0.8)",
                 },
               }}
             >
@@ -112,14 +112,14 @@ function HowItWorksSection() {
               <Typography
                 variant="h6"
                 sx={{ fontWeight: 700, mb: 1, fontSize: "1.05rem" }}
-                color="#f8fafc"
+                color="var(--eh-ink-2)"
               >
                 {step.title}
               </Typography>
 
               <Typography
                 variant="body2"
-                sx={{ color: "#94a3b8", lineHeight: 1.6, fontSize: "0.9rem" }}
+                sx={{ color: "var(--eh-grey)", lineHeight: 1.6, fontSize: "0.9rem" }}
               >
                 {step.description}
               </Typography>

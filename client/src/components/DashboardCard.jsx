@@ -12,7 +12,7 @@ function DashboardCard({ title, value, color = "#3b82f6", icon }) {
                 height: "100%",
                 position: "relative",
                 overflow: "hidden",
-                bgcolor: "rgba(15, 23, 42, 0.6)",
+                bgcolor: "rgb(var(--eh-card) / 0.6)",
                 backdropFilter: "blur(12px)",
                 border: `1px solid ${alpha(color, 0.25)}`,
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -50,7 +50,7 @@ function DashboardCard({ title, value, color = "#3b82f6", icon }) {
                     <Typography
                         variant="body2"
                         sx={{
-                            color: "#94a3b8",
+                            color: "var(--eh-grey)",
                             fontWeight: 600,
                             fontSize: "0.875rem",
                             letterSpacing: "0.2px"
@@ -83,7 +83,7 @@ function DashboardCard({ title, value, color = "#3b82f6", icon }) {
                     variant="h4"
                     sx={{
                         fontWeight: 800,
-                        color: "#f8fafc",
+                        color: "var(--eh-ink)",
                         fontSize: { xs: "1.75rem", sm: "2rem" },
                         letterSpacing: "-0.5px"
                     }}

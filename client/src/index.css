@@ -1,3 +1,77 @@
+/* Site colours. Pages use these names, so each one has a dark and a light version.
+   Names with three numbers are used with transparency: rgb(var(--eh-card) / 0.65) */
+:root {
+  --eh-soft: 203 213 225;
+  --eh-soft-min: 0;
+  --eh-card: 17 24 39;
+  --eh-panel: 15 23 42;
+  --eh-raised: 30 41 59;
+  --eh-line: 255 255 255;
+  --eh-ink: #fff;
+  --eh-ink-2: #f8fafc;
+  --eh-ink-3: #f3f4f6;
+  --eh-head-1: #ffffff;
+  --eh-head-2: #93c5fd;
+  --eh-head-3: #60a5fa;
+  --eh-head-4: #94a3b8;
+  --eh-blue: #60a5fa;
+  --eh-blue-soft: #93c5fd;
+  --eh-blue-mid: #3b82f6;
+  --eh-green: #34d399;
+  --eh-green-mid: #10b981;
+  --eh-amber: #fbbf24;
+  --eh-amber-mid: #f59e0b;
+  --eh-purple: #c084fc;
+  --eh-purple-soft: #c4b5fd;
+  --eh-purple-soft2: #a78bfa;
+  --eh-purple-mid: #a855f7;
+  --eh-red: #f87171;
+  --eh-red-mid: #ef4444;
+  --eh-sky: #38bdf8;
+  --eh-grey: #94a3b8;
+  --eh-grey-soft: #cbd5e1;
+  --eh-grey-soft2: #e2e8f0;
+  --eh-page: #0a0e1a;
+  --eh-thumb: #1e293b;
+  --eh-thumb-hover: #334155;
+}
+
+:root[data-theme="light"] {
+  --eh-soft: 51 65 85;
+  --eh-soft-min: 0.8;
+  --eh-card: 255 255 255;
+  --eh-panel: 255 255 255;
+  --eh-raised: 241 245 249;
+  --eh-line: 15 23 42;
+  --eh-ink: #0f172a;
+  --eh-ink-2: #0f172a;
+  --eh-ink-3: #1e293b;
+  --eh-head-1: #0f172a;
+  --eh-head-2: #1d4ed8;
+  --eh-head-3: #2563eb;
+  --eh-head-4: #334155;
+  --eh-blue: #1d4ed8;
+  --eh-blue-soft: #1d4ed8;
+  --eh-blue-mid: #2563eb;
+  --eh-green: #047857;
+  --eh-green-mid: #047857;
+  --eh-amber: #b45309;
+  --eh-amber-mid: #b45309;
+  --eh-purple: #7e22ce;
+  --eh-purple-soft: #6d28d9;
+  --eh-purple-soft2: #6d28d9;
+  --eh-purple-mid: #7e22ce;
+  --eh-red: #b91c1c;
+  --eh-red-mid: #dc2626;
+  --eh-sky: #0369a1;
+  --eh-grey: #475569;
+  --eh-grey-soft: #334155;
+  --eh-grey-soft2: #1e293b;
+  --eh-page: #f5f7fb;
+  --eh-thumb: #cbd5e1;
+  --eh-thumb-hover: #94a3b8;
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -17,8 +91,8 @@
   font-family: var(--sans);
   letter-spacing: 0.18px;
   color-scheme: dark;
-  color: #ffffff;
-  background-color: #0a0e1a;
+  color: var(--eh-ink);
+  background-color: var(--eh-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -34,7 +108,7 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100vh;
-  background-color: #0a0e1a;
+  background-color: var(--eh-page);
   overflow-x: hidden;
 }
 
@@ -44,7 +118,7 @@ html, body {
   min-height: 100vh;
   margin: 0;
   padding: 0;
-  background-color: #0a0e1a;
+  background-color: var(--eh-page);
 }
 
 p {
@@ -72,14 +146,18 @@ code {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0e1a;
+  background: var(--eh-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--eh-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--eh-thumb-hover);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }

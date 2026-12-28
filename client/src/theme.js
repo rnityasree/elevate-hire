@@ -25,7 +25,8 @@ const getTheme = (mode = "dark") =>
             },
 
             warning: {
-                main: "#f59e0b",
+                // Amber text is too pale on a white page
+                main: mode === "dark" ? "#f59e0b" : "#b45309",
             },
 
             error: {

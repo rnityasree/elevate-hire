@@ -159,7 +159,7 @@ function ReviewsSection() {
               sx={{
                 p: 3,
                 borderRadius: "18px",
-                bgcolor: "rgba(15, 23, 42, 0.6)",
+                bgcolor: "rgb(var(--eh-panel) / 0.6)",
                 backdropFilter: "blur(12px)",
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
                 display: "flex",
@@ -180,12 +180,12 @@ function ReviewsSection() {
                   readOnly
                   precision={0.5}
                   size="small"
-                  sx={{ mb: 2, color: "#f59e0b" }}
+                  sx={{ mb: 2, color: "var(--eh-amber-mid)" }}
                 />
                 <Typography
                   variant="body2"
                   sx={{
-                    color: "#cbd5e1",
+                    color: "var(--eh-grey-soft)",
                     lineHeight: 1.6,
                     fontSize: "0.95rem",
                     mb: 3,
@@ -211,11 +211,11 @@ function ReviewsSection() {
                   <Typography
                     variant="subtitle2"
                     sx={{ fontWeight: 700 }}
-                    color="#f8fafc"
+                    color="var(--eh-ink-2)"
                   >
                     {rev.name}
                   </Typography>
-                  <Typography variant="caption" color="#94a3b8">
+                  <Typography variant="caption" color="var(--eh-grey)">
                     {rev.role} • {rev.date}
                   </Typography>
                 </Box>
@@ -233,8 +233,8 @@ function ReviewsSection() {
           slotProps={{ paper: {
             sx: {
               borderRadius: "20px",
-              bgcolor: "#0f172a",
-              color: "#f8fafc",
+              bgcolor: "rgb(var(--eh-panel) / 1)",
+              color: "var(--eh-ink-2)",
               border: `1px solid ${alpha(theme.palette.primary.main, 0.3)}`,
               p: 1,
             },
@@ -250,7 +250,7 @@ function ReviewsSection() {
               <Box>
                 <Typography
                   variant="caption"
-                  color="#94a3b8"
+                  color="var(--eh-grey)"
                   sx={{ mb: 0.5, display: "block" }}
                 >
                   Rating
@@ -259,7 +259,7 @@ function ReviewsSection() {
                   value={rating}
                   onChange={(e, newValue) => setRating(newValue || 5)}
                   size="large"
-                  sx={{ color: "#f59e0b" }}
+                  sx={{ color: "var(--eh-amber-mid)" }}
                 />
               </Box>
 
@@ -272,10 +272,10 @@ function ReviewsSection() {
                 variant="outlined"
                 size="small"
                 sx={{
-                  "& .MuiInputLabel-root": { color: "#94a3b8" },
+                  "& .MuiInputLabel-root": { color: "var(--eh-grey)" },
                   "& .MuiOutlinedInput-root": {
-                    color: "#fff",
-                    "& fieldset": { borderColor: "rgba(255,255,255,0.2)" },
+                    color: "var(--eh-ink)",
+                    "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.2)" },
                     "&:hover fieldset": { borderColor: "#2563eb" },
                   },
                 }}
@@ -290,10 +290,10 @@ function ReviewsSection() {
                 variant="outlined"
                 size="small"
                 sx={{
-                  "& .MuiInputLabel-root": { color: "#94a3b8" },
+                  "& .MuiInputLabel-root": { color: "var(--eh-grey)" },
                   "& .MuiOutlinedInput-root": {
-                    color: "#fff",
-                    "& fieldset": { borderColor: "rgba(255,255,255,0.2)" },
+                    color: "var(--eh-ink)",
+                    "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.2)" },
                     "&:hover fieldset": { borderColor: "#2563eb" },
                   },
                 }}
@@ -309,10 +309,10 @@ function ReviewsSection() {
                 fullWidth
                 variant="outlined"
                 sx={{
-                  "& .MuiInputLabel-root": { color: "#94a3b8" },
+                  "& .MuiInputLabel-root": { color: "var(--eh-grey)" },
                   "& .MuiOutlinedInput-root": {
-                    color: "#fff",
-                    "& fieldset": { borderColor: "rgba(255,255,255,0.2)" },
+                    color: "var(--eh-ink)",
+                    "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.2)" },
                     "&:hover fieldset": { borderColor: "#2563eb" },
                   },
                 }}
@@ -322,7 +322,7 @@ function ReviewsSection() {
             <DialogActions sx={{ px: 3, pb: 2 }}>
               <Button
                 onClick={handleClose}
-                sx={{ color: "#94a3b8", textTransform: "none" }}
+                sx={{ color: "var(--eh-grey)", textTransform: "none" }}
               >
                 Cancel
               </Button>

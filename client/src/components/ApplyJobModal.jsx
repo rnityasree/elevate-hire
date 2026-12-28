@@ -60,10 +60,10 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
       slotProps={{ paper: {
         sx: {
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.95)",
+          bgcolor: "rgb(var(--eh-card) / 0.95)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(255, 255, 255, 0.1)",
-          color: "#fff",
+          border: "1px solid rgb(var(--eh-line) / 0.1)",
+          color: "var(--eh-ink)",
           p: 1,
         },
       } }}
@@ -79,11 +79,11 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
           </Alert>
         )}
 
-        <Box sx={{ p: 2, borderRadius: "12px", bgcolor: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.08)" }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "#60a5fa" }}>
+        <Box sx={{ p: 2, borderRadius: "12px", bgcolor: "rgb(var(--eh-line) / 0.03)", border: "1px solid rgb(var(--eh-line) / 0.08)" }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "var(--eh-blue)" }}>
             {job?.company || "Company"}
           </Typography>
-          <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
+          <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>
             {job?.location || "Remote"} • {job?.type || "Full-Time"}
           </Typography>
         </Box>
@@ -97,17 +97,17 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
           onChange={(e) => setCoverNote(e.target.value)}
           placeholder="Briefly explain why you're a fit..."
           slotProps={{ input: {
-            style: { color: "#fff" },
+            style: { color: "var(--eh-ink)" },
             sx: {
               borderRadius: "12px",
-              bgcolor: "rgba(255, 255, 255, 0.03)",
-              "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
+              bgcolor: "rgb(var(--eh-line) / 0.03)",
+              "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.1)" },
             },
-          }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
+          }, inputLabel: { style: { color: "rgb(var(--eh-soft) / 0.7)" } } }}
         />
 
         <Box>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: "#f3f4f6" }}>
+          <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: "var(--eh-ink-3)" }}>
             Optional: Propose Preferred Interview Date
           </Typography>
           <TextField
@@ -116,11 +116,11 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
             value={interviewDate}
             onChange={(e) => setInterviewDate(e.target.value)}
             slotProps={{ input: {
-              style: { color: "#fff" },
+              style: { color: "var(--eh-ink)" },
               sx: {
                 borderRadius: "12px",
-                bgcolor: "rgba(255, 255, 255, 0.03)",
-                "& fieldset": { borderColor: "rgba(255, 255, 255, 0.1)" },
+                bgcolor: "rgb(var(--eh-line) / 0.03)",
+                "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.1)" },
               },
             }, inputLabel: { shrink: true } }}
           />
@@ -128,11 +128,11 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
 
         {interviewDate && (
           <Chip
-            icon={<CalendarMonthIcon sx={{ fontSize: "16px !important", color: "#60a5fa" }} />}
+            icon={<CalendarMonthIcon sx={{ fontSize: "16px !important", color: "var(--eh-blue)" }} />}
             label="Will launch Google Calendar Event Sync on submit"
             sx={{
               bgcolor: "rgba(37, 99, 235, 0.15)",
-              color: "#60a5fa",
+              color: "var(--eh-blue)",
               border: "1px solid rgba(37, 99, 235, 0.3)",
               fontWeight: 600,
             }}
@@ -141,7 +141,7 @@ const ApplyJobModal = ({ open, handleClose, job, onApplySuccess }) => {
       </DialogContent>
 
       <DialogActions sx={{ p: 2.5, pt: 0 }}>
-        <Button onClick={handleClose} sx={{ color: "rgba(203, 213, 225, 0.7)", textTransform: "none" }}>
+        <Button onClick={handleClose} sx={{ color: "rgb(var(--eh-soft) / 0.7)", textTransform: "none" }}>
           Cancel
         </Button>
         <Button

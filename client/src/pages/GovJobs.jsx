@@ -131,7 +131,7 @@ const GovJobs = () => {
         }}
       >
         <Chip
-          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "#60a5fa" }} />}
+          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "var(--eh-blue)" }} />}
           label="LIVE INDIAN OPPORTUNITIES HUB"
           size="small"
           sx={{
@@ -139,7 +139,7 @@ const GovJobs = () => {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -150,7 +150,7 @@ const GovJobs = () => {
         {/* Display Title */}
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -165,7 +165,7 @@ const GovJobs = () => {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "580px",
             fontSize: { xs: "0.9rem", sm: "1rem" },
             lineHeight: 1.6,
@@ -202,7 +202,7 @@ const GovJobs = () => {
             borderRadius: "16px",
             bgcolor: "rgba(239, 68, 68, 0.12)",
             border: "1px solid rgba(239, 68, 68, 0.3)",
-            color: "#f87171",
+            color: "var(--eh-red)",
           }}
           onClose={() => setError("")}
         >
@@ -216,9 +216,9 @@ const GovJobs = () => {
         sx={{
           p: { xs: 2.5, sm: 3 },
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
           display: "flex",
           flexDirection: { xs: "column", md: "row" },
           alignItems: "center",
@@ -232,10 +232,10 @@ const GovJobs = () => {
           exclusive
           onChange={(e, newSector) => newSector && setSectorFilter(newSector)}
           sx={{
-            bgcolor: "rgba(255, 255, 255, 0.03)",
+            bgcolor: "rgb(var(--eh-line) / 0.03)",
             p: 0.5,
             borderRadius: "14px",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             width: { xs: "100%", md: "auto" },
             display: "flex",
             justifyContent: "center",
@@ -250,7 +250,7 @@ const GovJobs = () => {
               py: 0.8,
               "&.Mui-selected": {
                 bgcolor: "rgba(37, 99, 235, 0.25)",
-                color: "#60a5fa",
+                color: "var(--eh-blue)",
                 border: "1px solid rgba(96, 165, 250, 0.3)",
               },
             },
@@ -277,8 +277,8 @@ const GovJobs = () => {
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "14px",
-                bgcolor: "rgba(255, 255, 255, 0.02)",
-                borderColor: "rgba(255, 255, 255, 0.12)",
+                bgcolor: "rgb(var(--eh-line) / 0.02)",
+                borderColor: "rgb(var(--eh-line) / 0.12)",
               },
             }}
             slotProps={{ input: {
@@ -304,9 +304,9 @@ const GovJobs = () => {
             textAlign: "center",
             p: 6,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
           }}
         >
           <WorkIcon sx={{ fontSize: 60, color: "text.secondary", mb: 2, opacity: 0.7 }} />
@@ -335,9 +335,9 @@ const GovJobs = () => {
                 sx={{
                   height: "100%",
                   borderRadius: "20px",
-                  bgcolor: "rgba(17, 24, 39, 0.65)",
+                  bgcolor: "rgb(var(--eh-card) / 0.65)",
                   backdropFilter: "blur(16px)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  border: "1px solid rgb(var(--eh-line) / 0.08)",
                   transition: "all 0.3s ease",
                   display: "flex",
                   flexDirection: "column",
@@ -364,7 +364,7 @@ const GovJobs = () => {
                       size="small"
                       sx={{
                         bgcolor: isPrivate ? "rgba(168, 85, 247, 0.15)" : "rgba(37, 99, 235, 0.15)",
-                        color: isPrivate ? "#c084fc" : "#60a5fa",
+                        color: isPrivate ? "var(--eh-purple)" : "var(--eh-blue)",
                         border: `1px solid ${isPrivate ? "rgba(168, 85, 247, 0.3)" : "rgba(37, 99, 235, 0.3)"}`,
                         fontWeight: 700,
                         borderRadius: "10px",
@@ -386,7 +386,7 @@ const GovJobs = () => {
                     </Stack>
 
                     <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
-                      <LocationOnIcon sx={{ fontSize: 18, color: "#ef4444" }} />
+                      <LocationOnIcon sx={{ fontSize: 18, color: "var(--eh-red-mid)" }} />
                       <Typography variant="body2">{job.location || "India"}</Typography>
                     </Stack>
                   </Stack>
@@ -403,7 +403,7 @@ const GovJobs = () => {
                     sx={{
                       borderRadius: "12px",
                       borderColor: "rgba(37, 99, 235, 0.4)",
-                      color: "#60a5fa",
+                      color: "var(--eh-blue)",
                       fontWeight: 700,
                       "&:hover": {
                         bgcolor: "rgba(37, 99, 235, 0.15)",

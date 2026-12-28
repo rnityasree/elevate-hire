@@ -13,20 +13,23 @@ import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import API from "../services/api";
 
 const PART_STYLE = {
-  resume: { icon: <DescriptionIcon sx={{ fontSize: 18 }} />, color: "#22c55e" },
-  proof: { icon: <VerifiedIcon sx={{ fontSize: 18 }} />, color: "#34d399" },
-  jobFit: { icon: <WorkIcon sx={{ fontSize: 18 }} />, color: "#60a5fa" },
-  activity: { icon: <TrendingUpIcon sx={{ fontSize: 18 }} />, color: "#f59e0b" },
+  resume: { icon: <DescriptionIcon sx={{ fontSize: 18 }} />, color: "var(--eh-green)" },
+  proof: { icon: <VerifiedIcon sx={{ fontSize: 18 }} />, color: "var(--eh-green)" },
+  jobFit: { icon: <WorkIcon sx={{ fontSize: 18 }} />, color: "var(--eh-blue)" },
+  activity: { icon: <TrendingUpIcon sx={{ fontSize: 18 }} />, color: "var(--eh-amber-mid)" },
 };
 
 const glass = {
-  bgcolor: "rgba(17, 24, 39, 0.65)",
+  bgcolor: "rgb(var(--eh-card) / 0.65)",
   backdropFilter: "blur(16px)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgb(var(--eh-line) / 0.08)",
   borderRadius: "20px",
 };
 
 // Ring drawn with SVG so the score animates smoothly
+// The server sends one colour per level; this is the readable text version for light mode too
+const LEVEL_TEXT = { "#34d399": "var(--eh-green)", "#60a5fa": "var(--eh-blue)", "#fbbf24": "var(--eh-amber)", "#f87171": "var(--eh-red)" };
+
 function ScoreRing({ score, color }) {
   const size = 168;
   const stroke = 14;
@@ -35,7 +38,7 @@ function ScoreRing({ score, color }) {
   return (
     <Box sx={{ position: "relative", width: size, height: size, flexShrink: 0 }}>
       <svg width={size} height={size} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,0.08)" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgb(var(--eh-line) / 0.08)" strokeWidth={stroke} fill="none" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -51,8 +54,8 @@ function ScoreRing({ score, color }) {
         />
       </svg>
       <Box sx={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-        <Typography sx={{ fontWeight: 900, fontSize: "2.8rem", color: "#fff", lineHeight: 1 }}>{score}</Typography>
-        <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.7)", fontWeight: 700 }}>out of 100</Typography>
+        <Typography sx={{ fontWeight: 900, fontSize: "2.8rem", color: "var(--eh-ink)", lineHeight: 1 }}>{score}</Typography>
+        <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)", fontWeight: 700 }}>out of 100</Typography>
       </Box>
     </Box>
   );
@@ -72,7 +75,7 @@ export default function ReadinessCard() {
   if (failed) return null;
 
   if (!data) {
-    return <Skeleton variant="rounded" height={230} sx={{ borderRadius: "20px", bgcolor: "rgba(255,255,255,0.05)" }} />;
+    return <Skeleton variant="rounded" height={230} sx={{ borderRadius: "20px", bgcolor: "rgb(var(--eh-line) / 0.05)" }} />;
   }
 
   return (
@@ -83,19 +86,19 @@ export default function ReadinessCard() {
           <ScoreRing score={data.score} color={data.level.color} />
           <Chip
             label={data.level.label}
-            sx={{ fontWeight: 800, color: data.level.color, bgcolor: "rgba(255,255,255,0.05)", border: `1px solid ${data.level.color}55` }}
+            sx={{ fontWeight: 800, color: LEVEL_TEXT[data.level.color] || data.level.color, bgcolor: "rgb(var(--eh-line) / 0.05)", border: `1px solid ${data.level.color}55` }}
           />
         </Stack>
 
         {/* Breakdown + next action */}
         <Box>
           <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
-            <RocketLaunchIcon sx={{ color: "#60a5fa" }} />
-            <Typography variant="h5" sx={{ fontWeight: 800, color: "#fff", letterSpacing: "-0.5px" }}>
+            <RocketLaunchIcon sx={{ color: "var(--eh-blue)" }} />
+            <Typography variant="h5" sx={{ fontWeight: 800, color: "var(--eh-ink)", letterSpacing: "-0.5px" }}>
               Career Readiness Score
             </Typography>
           </Stack>
-          <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.7)", mb: 2.5 }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.7)", mb: 2.5 }}>
             How ready you are for your target roles, based on your resume, proven skills, job matches and applications.
           </Typography>
 
@@ -104,15 +107,15 @@ export default function ReadinessCard() {
               const style = PART_STYLE[part.key];
               return (
                 <Tooltip key={part.key} title={`Counts for ${part.weight}% of your score`} placement="top">
-                  <Box sx={{ p: 1.6, borderRadius: "14px", bgcolor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                  <Box sx={{ p: 1.6, borderRadius: "14px", bgcolor: "rgb(var(--eh-line) / 0.03)", border: "1px solid rgb(var(--eh-line) / 0.06)" }}>
                     <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
                       <Stack direction="row" spacing={0.8} sx={{ alignItems: "center", color: style.color }}>
                         {style.icon}
-                        <Typography sx={{ fontWeight: 800, color: "#fff", fontSize: "0.92rem" }}>{part.label}</Typography>
+                        <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)", fontSize: "0.92rem" }}>{part.label}</Typography>
                       </Stack>
                       <Typography sx={{ fontWeight: 900, color: style.color }}>{part.value}</Typography>
                     </Stack>
-                    <Box sx={{ height: 6, borderRadius: 3, bgcolor: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+                    <Box sx={{ height: 6, borderRadius: 3, bgcolor: "rgb(var(--eh-line) / 0.08)", overflow: "hidden" }}>
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${part.value}%` }}
@@ -120,7 +123,7 @@ export default function ReadinessCard() {
                         style={{ height: "100%", background: style.color, borderRadius: 3 }}
                       />
                     </Box>
-                    <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.6)", mt: 0.8, display: "block" }}>
+                    <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.6)", mt: 0.8, display: "block" }}>
                       {part.hint}
                     </Typography>
                   </Box>
@@ -144,10 +147,10 @@ export default function ReadinessCard() {
             }}
           >
             <Box sx={{ minWidth: 0, flex: 1 }}>
-              <Typography variant="caption" sx={{ color: "#c4b5fd", fontWeight: 800, letterSpacing: "0.5px" }}>
+              <Typography variant="caption" sx={{ color: "var(--eh-purple-soft)", fontWeight: 800, letterSpacing: "0.5px" }}>
                 YOUR NEXT BEST STEP
               </Typography>
-              <Typography sx={{ color: "#fff", fontWeight: 600 }}>{data.nextAction.text}</Typography>
+              <Typography sx={{ color: "var(--eh-ink)", fontWeight: 600 }}>{data.nextAction.text}</Typography>
             </Box>
             <Button
               variant="contained"

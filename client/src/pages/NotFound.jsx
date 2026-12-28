@@ -63,15 +63,17 @@ function NotFound() {
                         color="inherit"
                         startIcon={<HomeIcon />}
                         size="large"
-                        onClick={() => navigate("/dashboard")}
+                        onClick={() => navigate("/")}
                         sx={{
-                            color: "primary.main",
+                            color: "#1d4ed8",
+                            bgcolor: "#fff",
+                            "&:hover": { bgcolor: "#e2e8f0" },
                             px: 5,
                             borderRadius: 3,
                             fontWeight: 700
                         }}
                     >
-                        Go to Dashboard
+                        Go to Home
                     </Button>
 
                     <Button
@@ -79,13 +81,13 @@ function NotFound() {
                         size="large"
                         onClick={() => navigate(-1)}
                         sx={{
-                            color: "#fff",
+                            color: "var(--eh-ink)",
                             borderColor: "#fff",
                             px: 5,
                             borderRadius: 3,
                             "&:hover": {
                                 borderColor: "#fff",
-                                backgroundColor: "rgba(255,255,255,0.12)"
+                                backgroundColor: "rgb(var(--eh-line) / 0.12)"
                             }
                         }}
                     >

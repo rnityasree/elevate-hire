@@ -138,7 +138,7 @@ const AbroadStudies = () => {
         }}
       >
         <Chip
-          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "#60a5fa" }} />}
+          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "var(--eh-blue)" }} />}
           label="GLOBAL EDUCATION ADVISOR"
           size="small"
           sx={{
@@ -146,7 +146,7 @@ const AbroadStudies = () => {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -156,7 +156,7 @@ const AbroadStudies = () => {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -171,7 +171,7 @@ const AbroadStudies = () => {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "580px",
             fontSize: { xs: "0.9rem", sm: "1rem" },
             lineHeight: 1.6,
@@ -192,7 +192,7 @@ const AbroadStudies = () => {
           sx={{
             borderRadius: "12px",
             borderColor: "rgba(168, 85, 247, 0.4)",
-            color: "#c084fc",
+            color: "var(--eh-purple)",
             fontWeight: 700,
             px: 3,
             "&:hover": {
@@ -212,7 +212,7 @@ const AbroadStudies = () => {
             borderRadius: "16px",
             bgcolor: "rgba(239, 68, 68, 0.12)",
             border: "1px solid rgba(239, 68, 68, 0.3)",
-            color: "#f87171",
+            color: "var(--eh-red)",
           }}
           onClose={() => setError("")}
         >
@@ -226,9 +226,9 @@ const AbroadStudies = () => {
         sx={{
           p: { xs: 2.5, sm: 3.5 },
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
           display: "flex",
           flexDirection: "column",
           gap: 2.5,
@@ -246,10 +246,10 @@ const AbroadStudies = () => {
           exclusive
           onChange={(e, newMode) => newMode && setSearchMode(newMode)}
           sx={{
-            bgcolor: "rgba(255, 255, 255, 0.03)",
+            bgcolor: "rgb(var(--eh-line) / 0.03)",
             p: 0.5,
             borderRadius: "14px",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             width: "fit-content",
             "& .MuiToggleButton-root": {
               border: "none",
@@ -260,7 +260,7 @@ const AbroadStudies = () => {
               py: 1,
               "&.Mui-selected": {
                 bgcolor: "rgba(37, 99, 235, 0.25)",
-                color: "#60a5fa",
+                color: "var(--eh-blue)",
                 border: "1px solid rgba(96, 165, 250, 0.3)",
               },
             },
@@ -293,8 +293,8 @@ const AbroadStudies = () => {
               sx={{
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "14px",
-                  bgcolor: "rgba(255, 255, 255, 0.02)",
-                  borderColor: "rgba(255, 255, 255, 0.12)",
+                  bgcolor: "rgb(var(--eh-line) / 0.02)",
+                  borderColor: "rgb(var(--eh-line) / 0.12)",
                 },
               }}
             >
@@ -314,8 +314,8 @@ const AbroadStudies = () => {
               sx={{
                 "& .MuiOutlinedInput-root": {
                   borderRadius: "14px",
-                  bgcolor: "rgba(255, 255, 255, 0.02)",
-                  borderColor: "rgba(255, 255, 255, 0.12)",
+                  bgcolor: "rgb(var(--eh-line) / 0.02)",
+                  borderColor: "rgb(var(--eh-line) / 0.12)",
                 },
               }}
             >
@@ -336,8 +336,8 @@ const AbroadStudies = () => {
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "14px",
-                bgcolor: "rgba(255, 255, 255, 0.02)",
-                borderColor: "rgba(255, 255, 255, 0.12)",
+                bgcolor: "rgb(var(--eh-line) / 0.02)",
+                borderColor: "rgb(var(--eh-line) / 0.12)",
               },
             }}
             slotProps={{ input: {
@@ -373,9 +373,9 @@ const AbroadStudies = () => {
             textAlign: "center",
             p: 6,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
           }}
         >
           <SchoolIcon sx={{ fontSize: 60, color: "text.secondary", mb: 2, opacity: 0.7 }} />
@@ -401,9 +401,9 @@ const AbroadStudies = () => {
               sx={{
                 height: "100%",
                 borderRadius: "20px",
-                bgcolor: "rgba(17, 24, 39, 0.65)",
+                bgcolor: "rgb(var(--eh-card) / 0.65)",
                 backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid rgb(var(--eh-line) / 0.08)",
                 transition: "all 0.3s ease",
                 display: "flex",
                 flexDirection: "column",
@@ -425,7 +425,7 @@ const AbroadStudies = () => {
                     icon={<PublicIcon sx={{ fontSize: "14px !important" }} />}
                     sx={{
                       bgcolor: "rgba(37, 99, 235, 0.15)",
-                      color: "#60a5fa",
+                      color: "var(--eh-blue)",
                       border: "1px solid rgba(37, 99, 235, 0.3)",
                       fontWeight: 700,
                       borderRadius: "10px",
@@ -437,7 +437,7 @@ const AbroadStudies = () => {
                       size="small"
                       sx={{
                         bgcolor: "rgba(168, 85, 247, 0.15)",
-                        color: "#c084fc",
+                        color: "var(--eh-purple)",
                         border: "1px solid rgba(168, 85, 247, 0.3)",
                         fontWeight: 700,
                         borderRadius: "10px",
@@ -458,8 +458,8 @@ const AbroadStudies = () => {
                 {/* Tuition & Visa Meta Row */}
                 <Stack direction="row" spacing={3} sx={{ flexWrap: "wrap", rowGap: 1.5, mb: 2.5 }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
-                    <MonetizationOnIcon fontSize="small" sx={{ color: "#34d399" }} />
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: "#34d399" }}>
+                    <MonetizationOnIcon fontSize="small" sx={{ color: "var(--eh-green)" }} />
+                    <Typography variant="body2" sx={{ fontWeight: 700, color: "var(--eh-green)" }}>
                       {program.tuitionFeeUSD === 0
                         ? "Tuition Free"
                         : `$${program.tuitionFeeUSD.toLocaleString()}/yr`}
@@ -467,7 +467,7 @@ const AbroadStudies = () => {
                   </Box>
 
                   <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
-                    <AccessTimeIcon fontSize="small" sx={{ color: "#fbbf24" }} />
+                    <AccessTimeIcon fontSize="small" sx={{ color: "var(--eh-amber)" }} />
                     <Typography variant="body2" sx={{ fontWeight: 600, color: "text.secondary" }}>
                       PSW Visa: {program.postStudyWorkVisaYears} yrs
                     </Typography>
@@ -480,9 +480,9 @@ const AbroadStudies = () => {
                     label={`IELTS: ${program.examsRequired?.ieltsScore || "N/A"}`}
                     size="small"
                     sx={{
-                      bgcolor: "rgba(255, 255, 255, 0.05)",
+                      bgcolor: "rgb(var(--eh-line) / 0.05)",
                       color: "text.primary",
-                      border: "1px solid rgba(255, 255, 255, 0.12)",
+                      border: "1px solid rgb(var(--eh-line) / 0.12)",
                       borderRadius: "8px",
                       fontWeight: 600,
                     }}
@@ -493,7 +493,7 @@ const AbroadStudies = () => {
                       size="small"
                       sx={{
                         bgcolor: "rgba(245, 158, 11, 0.15)",
-                        color: "#fbbf24",
+                        color: "var(--eh-amber)",
                         border: "1px solid rgba(245, 158, 11, 0.3)",
                         borderRadius: "8px",
                         fontWeight: 700,
@@ -515,7 +515,7 @@ const AbroadStudies = () => {
                   sx={{
                     borderRadius: "12px",
                     borderColor: "rgba(37, 99, 235, 0.4)",
-                    color: "#60a5fa",
+                    color: "var(--eh-blue)",
                     fontWeight: 700,
                     "&:hover": {
                       bgcolor: "rgba(37, 99, 235, 0.15)",

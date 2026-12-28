@@ -200,7 +200,7 @@ function Applications() {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -210,7 +210,7 @@ function Applications() {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -225,7 +225,7 @@ function Applications() {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "520px",
             fontSize: { xs: "0.9rem", sm: "1rem" },
             lineHeight: 1.6,
@@ -256,9 +256,9 @@ function Applications() {
               borderRadius: "20px",
               p: 3,
               textAlign: "center",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               transition: "all 0.3s ease",
               display: "flex",
               flexDirection: "column",
@@ -297,9 +297,9 @@ function Applications() {
             p: 6,
             textAlign: "center",
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
           }}
         >
           <Typography variant="h6" color="text.secondary">
@@ -317,12 +317,12 @@ function Applications() {
               width: "100%",
               borderRadius: "20px",
               p: { xs: 2.5, sm: 3.5 },
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               transition: "all 0.3s ease",
               "&:hover": {
-                borderColor: "rgba(255, 255, 255, 0.18)",
+                borderColor: "rgb(var(--eh-line) / 0.18)",
                 boxShadow: "0 12px 30px rgba(0, 0, 0, 0.4)",
               },
             }}
@@ -349,14 +349,14 @@ function Applications() {
                       : "rgba(59, 130, 246, 0.15)",
                   color:
                     app.status === "Offer"
-                      ? "#c084fc"
+                      ? "var(--eh-purple)"
                       : app.status === "Interview"
-                      ? "#fbbf24"
+                      ? "var(--eh-amber)"
                       : app.status === "Applied"
-                      ? "#34d399"
+                      ? "var(--eh-green)"
                       : app.status === "Rejected"
-                      ? "#f87171"
-                      : "#60a5fa",
+                      ? "var(--eh-red)"
+                      : "var(--eh-blue)",
                   border: "1px solid currentColor",
                   fontWeight: 700,
                   borderRadius: "10px",
@@ -373,12 +373,12 @@ function Applications() {
               </Stack>
 
               <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <LocationOn sx={{ fontSize: 18, color: "#ef4444" }} />
+                <LocationOn sx={{ fontSize: 18, color: "var(--eh-red-mid)" }} />
                 <Typography variant="body2">{app.job?.location || "N/A"}</Typography>
               </Stack>
 
               <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                <CalendarMonth sx={{ fontSize: 18, color: "#10b981" }} />
+                <CalendarMonth sx={{ fontSize: 18, color: "var(--eh-green-mid)" }} />
                 <Typography variant="body2">
                   {app.appliedDate ? new Date(app.appliedDate).toLocaleDateString() : "Recently"}
                 </Typography>
@@ -403,8 +403,8 @@ function Applications() {
                 }}
               >
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <RecordVoiceOver sx={{ color: "#fbbf24", fontSize: 20 }} />
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#f3f4f6" }}>
+                  <RecordVoiceOver sx={{ color: "var(--eh-amber)", fontSize: 20 }} />
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "var(--eh-ink-3)" }}>
                     Interview Stage Active
                   </Typography>
                 </Stack>
@@ -412,7 +412,7 @@ function Applications() {
                 <Button
                   size="small"
                   startIcon={<EventAvailable />}
-                  sx={{ color: "#fbbf24", fontWeight: 700, textTransform: "none" }}
+                  sx={{ color: "var(--eh-amber)", fontWeight: 700, textTransform: "none" }}
                   onClick={() => {
                     const title = encodeURIComponent(`Interview: ${app.job?.title} at ${app.job?.company}`);
                     window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}`, "_blank");
@@ -441,8 +441,8 @@ function Applications() {
                 }}
               >
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                  <Psychology sx={{ color: "#c084fc", fontSize: 20 }} />
-                  <Typography variant="body2" sx={{ fontWeight: 600, color: "#f3f4f6" }}>
+                  <Psychology sx={{ color: "var(--eh-purple)", fontSize: 20 }} />
+                  <Typography variant="body2" sx={{ fontWeight: 600, color: "var(--eh-ink-3)" }}>
                     Find out why, and get a 14-day comeback plan
                   </Typography>
                 </Stack>
@@ -473,7 +473,7 @@ function Applications() {
                 flexWrap: "wrap",
                 gap: 2,
                 pt: 2.5,
-                borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+                borderTop: "1px solid rgb(var(--eh-line) / 0.06)",
               }}
             >
               <FormControl size="small" sx={{ minWidth: 200 }}>
@@ -482,10 +482,10 @@ function Applications() {
                   onChange={(e) => handleStatusChange(app, e.target.value)}
                   sx={{
                     borderRadius: "12px",
-                    bgcolor: "rgba(255, 255, 255, 0.03)",
+                    bgcolor: "rgb(var(--eh-line) / 0.03)",
                     color: "text.primary",
                     "& .MuiOutlinedInput-notchedOutline": {
-                      borderColor: "rgba(255, 255, 255, 0.12)",
+                      borderColor: "rgb(var(--eh-line) / 0.12)",
                     },
                   }}
                 >
@@ -505,7 +505,7 @@ function Applications() {
                 sx={{
                   borderRadius: "12px",
                   borderColor: "rgba(239, 68, 68, 0.3)",
-                  color: "#f87171",
+                  color: "var(--eh-red)",
                   "&:hover": {
                     bgcolor: "rgba(239, 68, 68, 0.1)",
                     borderColor: "#ef4444",
@@ -533,10 +533,10 @@ function Applications() {
         slotProps={{ paper: {
           sx: {
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.95)",
+            bgcolor: "rgb(var(--eh-card) / 0.95)",
             backdropFilter: "blur(20px)",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            color: "#fff",
+            border: "1px solid rgb(var(--eh-line) / 0.1)",
+            color: "var(--eh-ink)",
             p: 1,
             width: "100%",
             maxWidth: 480,
@@ -545,7 +545,7 @@ function Applications() {
       >
         <DialogTitle sx={{ fontWeight: 800 }}>Schedule Interview</DialogTitle>
         <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
-          <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.8)" }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
             Select your interview date & time for <strong>{selectedApp?.job?.title}</strong> at{" "}
             <strong>{selectedApp?.job?.company}</strong>.
           </Typography>
@@ -556,11 +556,11 @@ function Applications() {
             value={interviewDate}
             onChange={(e) => setInterviewDate(e.target.value)}
             slotProps={{ input: {
-              style: { color: "#fff" },
+              style: { color: "var(--eh-ink)" },
               sx: {
                 borderRadius: "12px",
-                bgcolor: "rgba(255, 255, 255, 0.03)",
-                "& fieldset": { borderColor: "rgba(255, 255, 255, 0.12)" },
+                bgcolor: "rgb(var(--eh-line) / 0.03)",
+                "& fieldset": { borderColor: "rgb(var(--eh-line) / 0.12)" },
               },
             }, inputLabel: { shrink: true } }}
           />
@@ -569,7 +569,7 @@ function Applications() {
         <DialogActions sx={{ p: 2, pt: 0 }}>
           <Button
             onClick={() => setScheduleModalOpen(false)}
-            sx={{ color: "rgba(203, 213, 225, 0.7)", textTransform: "none" }}
+            sx={{ color: "rgb(var(--eh-soft) / 0.7)", textTransform: "none" }}
           >
             Cancel
           </Button>

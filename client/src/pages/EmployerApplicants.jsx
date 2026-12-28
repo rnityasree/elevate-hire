@@ -184,7 +184,7 @@ function EmployerApplicants() {
                     <Typography variant="h6" sx={{ fontWeight: 800 }}>{a.candidate.name}</Typography>
                     <Tooltip title={a.shortlisted ? "Remove from shortlist" : "Add to shortlist (only your company sees this)"}>
                       <IconButton size="small" aria-label="Shortlist" onClick={() => review(a.applicationId, { shortlisted: !a.shortlisted })}>
-                        {a.shortlisted ? <StarIcon sx={{ color: "#fbbf24" }} /> : <StarBorderIcon />}
+                        {a.shortlisted ? <StarIcon sx={{ color: "var(--eh-amber)" }} /> : <StarBorderIcon />}
                       </IconButton>
                     </Tooltip>
                     {a.verifiedMatchedCount > 0 && (

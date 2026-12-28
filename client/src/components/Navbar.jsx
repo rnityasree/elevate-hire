@@ -111,7 +111,8 @@ function Navbar({ onMenuClick }) {
     const logout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-        navigate("/login");
+        // "replace" so the Back button doesn't return to a page that needs a login
+        navigate("/", { replace: true });
     };
 
     return (

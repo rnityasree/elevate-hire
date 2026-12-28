@@ -1,7 +1,7 @@
 import React, {
     createContext,
     useContext,
-    useEffect,
+    useLayoutEffect,
     useMemo,
     useState
 } from "react";
@@ -18,9 +18,11 @@ export function ThemeProvider({ children }) {
 
     });
 
-    useEffect(() => {
+    // Before the screen is drawn, so the wrong colours never flash
+    useLayoutEffect(() => {
 
         localStorage.setItem("themeMode", mode);
+        document.documentElement.dataset.theme = mode;
 
     }, [mode]);
 

@@ -27,7 +27,7 @@ function StatsSection() {
             borderRadius: "20px",
             overflow: "hidden",
             border: `1px solid ${alpha(theme.palette.primary.main, 0.2)}`,
-            bgcolor: "rgba(15, 23, 42, 0.6)",
+            bgcolor: "rgb(var(--eh-panel) / 0.6)",
             backdropFilter: "blur(16px)",
             boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)",
           }}
@@ -87,7 +87,7 @@ function StatsSection() {
                     },
                     fontWeight: 800,
                     background:
-                      "linear-gradient(135deg, #60a5fa 0%, #a855f7 100%)",
+                      "linear-gradient(135deg, var(--eh-blue) 0%, var(--eh-purple-mid) 100%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                   }}
@@ -98,7 +98,7 @@ function StatsSection() {
                 <Typography
                   sx={{
                     mt: 0.8,
-                    color: "#94a3b8",
+                    color: "var(--eh-grey)",
                     fontSize: "0.9rem",
                     fontWeight: 500,
                   }}

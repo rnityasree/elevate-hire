@@ -96,7 +96,7 @@ const ResumeAnalysis = () => {
         }}
       >
         <Chip
-          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "#60a5fa" }} />}
+          icon={<AutoAwesomeIcon sx={{ fontSize: "14px !important", color: "var(--eh-blue)" }} />}
           label="AI ATS PARSER & INTELLIGENCE"
           size="small"
           sx={{
@@ -104,7 +104,7 @@ const ResumeAnalysis = () => {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -114,7 +114,7 @@ const ResumeAnalysis = () => {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -129,7 +129,7 @@ const ResumeAnalysis = () => {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "640px",
             fontSize: { xs: "0.9rem", sm: "1rem" },
             lineHeight: 1.6,
@@ -146,9 +146,9 @@ const ResumeAnalysis = () => {
         sx={{
           p: { xs: 3, sm: 4 },
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "260px 1fr" },
           gap: 4,
@@ -181,7 +181,7 @@ const ResumeAnalysis = () => {
               thickness={4}
               sx={{
                 position: "absolute",
-                color: "rgba(255, 255, 255, 0.05)",
+                color: "rgb(var(--eh-line) / 0.05)",
               }}
             />
             {/* Active Determinate Score Progress */}
@@ -224,7 +224,7 @@ const ResumeAnalysis = () => {
             sx={{
               height: 8,
               borderRadius: "10px",
-              bgcolor: "rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.08)",
               "& .MuiLinearProgress-bar": {
                 borderRadius: "10px",
                 background: "linear-gradient(90deg, #2563eb, #60a5fa)",
@@ -234,22 +234,22 @@ const ResumeAnalysis = () => {
 
           <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", rowGap: 1, mt: 3 }}>
             <Chip
-              icon={<CheckCircleIcon sx={{ fontSize: "16px !important", color: "#34d399" }} />}
+              icon={<CheckCircleIcon sx={{ fontSize: "16px !important", color: "var(--eh-green)" }} />}
               label="Resume Parsed"
               sx={{
                 bgcolor: "rgba(52, 211, 153, 0.12)",
-                color: "#34d399",
+                color: "var(--eh-green)",
                 border: "1px solid rgba(52, 211, 153, 0.3)",
                 fontWeight: 700,
                 borderRadius: "10px",
               }}
             />
             <Chip
-              icon={<PsychologyIcon sx={{ fontSize: "16px !important", color: "#60a5fa" }} />}
+              icon={<PsychologyIcon sx={{ fontSize: "16px !important", color: "var(--eh-blue)" }} />}
               label="AI Analyzed"
               sx={{
                 bgcolor: "rgba(37, 99, 235, 0.12)",
-                color: "#60a5fa",
+                color: "var(--eh-blue)",
                 border: "1px solid rgba(96, 165, 250, 0.3)",
                 fontWeight: 700,
                 borderRadius: "10px",
@@ -274,15 +274,15 @@ const ResumeAnalysis = () => {
           sx={{
             p: 3,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
           }}
         >
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 3 }}>
-            <PsychologyIcon sx={{ color: "#60a5fa", fontSize: 28 }} />
+            <PsychologyIcon sx={{ color: "var(--eh-blue)", fontSize: 28 }} />
             <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
               Skills
             </Typography>
@@ -300,7 +300,7 @@ const ResumeAnalysis = () => {
                   label={skill}
                   sx={{
                     bgcolor: "rgba(37, 99, 235, 0.15)",
-                    color: "#60a5fa",
+                    color: "var(--eh-blue)",
                     border: "1px solid rgba(37, 99, 235, 0.3)",
                     fontWeight: 600,
                     borderRadius: "10px",
@@ -317,15 +317,15 @@ const ResumeAnalysis = () => {
           sx={{
             p: 3,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
           }}
         >
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 3 }}>
-            <RocketLaunchIcon sx={{ color: "#c084fc", fontSize: 28 }} />
+            <RocketLaunchIcon sx={{ color: "var(--eh-purple)", fontSize: 28 }} />
             <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
               Projects
             </Typography>
@@ -344,8 +344,8 @@ const ResumeAnalysis = () => {
                   sx={{
                     p: 2,
                     borderRadius: "12px",
-                    bgcolor: "rgba(255, 255, 255, 0.02)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    bgcolor: "rgb(var(--eh-line) / 0.02)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                   }}
                 >
                   <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
@@ -363,15 +363,15 @@ const ResumeAnalysis = () => {
           sx={{
             p: 3,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
           }}
         >
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 3 }}>
-            <SchoolIcon sx={{ color: "#34d399", fontSize: 28 }} />
+            <SchoolIcon sx={{ color: "var(--eh-green)", fontSize: 28 }} />
             <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
               Education
             </Typography>
@@ -390,8 +390,8 @@ const ResumeAnalysis = () => {
                   sx={{
                     p: 2,
                     borderRadius: "12px",
-                    bgcolor: "rgba(255, 255, 255, 0.02)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    bgcolor: "rgb(var(--eh-line) / 0.02)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                   }}
                 >
                   <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
@@ -409,15 +409,15 @@ const ResumeAnalysis = () => {
           sx={{
             p: 3,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
           }}
         >
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 3 }}>
-            <WorkspacePremiumIcon sx={{ color: "#fbbf24", fontSize: 28 }} />
+            <WorkspacePremiumIcon sx={{ color: "var(--eh-amber)", fontSize: 28 }} />
             <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
               Certifications
             </Typography>
@@ -436,8 +436,8 @@ const ResumeAnalysis = () => {
                   sx={{
                     p: 2,
                     borderRadius: "12px",
-                    bgcolor: "rgba(255, 255, 255, 0.02)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    bgcolor: "rgb(var(--eh-line) / 0.02)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                   }}
                 >
                   <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
@@ -457,9 +457,9 @@ const ResumeAnalysis = () => {
           sx={{
             p: 3.5,
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
           }}
         >
           <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
@@ -496,13 +496,13 @@ const ResumeAnalysis = () => {
         sx={{
           p: 3.5,
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
         }}
       >
         <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 3 }}>
-          <WorkIcon sx={{ color: "#60a5fa", fontSize: 28 }} />
+          <WorkIcon sx={{ color: "var(--eh-blue)", fontSize: 28 }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
             Experience
           </Typography>
@@ -521,8 +521,8 @@ const ResumeAnalysis = () => {
                 sx={{
                   p: 2,
                   borderRadius: "12px",
-                  bgcolor: "rgba(255, 255, 255, 0.02)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  bgcolor: "rgb(var(--eh-line) / 0.02)",
+                  border: "1px solid rgb(var(--eh-line) / 0.08)",
                 }}
               >
                 <Typography variant="body2" sx={{ fontWeight: 600, color: "text.primary" }}>
@@ -540,9 +540,9 @@ const ResumeAnalysis = () => {
         sx={{
           p: { xs: 3, sm: 4 },
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
         }}
       >
         <Typography variant="h5" sx={{ fontWeight: 800, color: "text.primary", mb: 1 }}>
@@ -571,11 +571,11 @@ const ResumeAnalysis = () => {
               p: 2,
               textAlign: "center",
               borderRadius: "14px",
-              bgcolor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.02)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 800, color: "#60a5fa" }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--eh-blue)" }}>
               {skills.length}
             </Typography>
             <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
@@ -589,11 +589,11 @@ const ResumeAnalysis = () => {
               p: 2,
               textAlign: "center",
               borderRadius: "14px",
-              bgcolor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.02)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 800, color: "#c084fc" }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--eh-purple)" }}>
               {projects.length}
             </Typography>
             <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
@@ -607,11 +607,11 @@ const ResumeAnalysis = () => {
               p: 2,
               textAlign: "center",
               borderRadius: "14px",
-              bgcolor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.02)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 800, color: "#34d399" }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--eh-green)" }}>
               {education.length}
             </Typography>
             <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
@@ -625,11 +625,11 @@ const ResumeAnalysis = () => {
               p: 2,
               textAlign: "center",
               borderRadius: "14px",
-              bgcolor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.02)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 800, color: "#fbbf24" }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--eh-amber)" }}>
               {certifications.length}
             </Typography>
             <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
@@ -643,11 +643,11 @@ const ResumeAnalysis = () => {
               p: 2,
               textAlign: "center",
               borderRadius: "14px",
-              bgcolor: "rgba(255, 255, 255, 0.02)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              bgcolor: "rgb(var(--eh-line) / 0.02)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
             }}
           >
-            <Typography variant="h4" sx={{ fontWeight: 800, color: "#f87171" }}>
+            <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--eh-red)" }}>
               {experience.length}
             </Typography>
             <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>

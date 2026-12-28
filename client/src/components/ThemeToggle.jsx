@@ -31,7 +31,7 @@ function ThemeToggle() {
                             ? "rgba(255, 255, 255, 0.12)"
                             : "rgba(0, 0, 0, 0.08)"
                     }`,
-                    color: isDark ? "#fbbf24" : "#2563eb", // Warm amber in dark mode, vibrant blue in light mode
+                    color: isDark ? "var(--eh-amber)" : "#2563eb", // Warm amber in dark mode, vibrant blue in light mode
 
                     "&:hover": {
                         transform: "translateY(-2px)",

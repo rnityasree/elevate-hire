@@ -247,7 +247,7 @@ export default function CareerRoadmap() {
     try {
       const dataUrl = await toPng(roadmapRef.current, {
         cacheBust: true,
-        backgroundColor: "#0b0f19",
+        backgroundColor: document.documentElement.dataset.theme === "light" ? "#f5f7fb" : "#0b0f19",
       });
 
       const link = document.createElement("a");
@@ -285,7 +285,7 @@ export default function CareerRoadmap() {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -296,7 +296,7 @@ export default function CareerRoadmap() {
         <Typography
           variant="h3"
           sx={{ fontWeight: 900, background:
-              "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+              "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: {
@@ -313,7 +313,7 @@ export default function CareerRoadmap() {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "650px",
             mx: "auto",
           }}
@@ -329,9 +329,9 @@ export default function CareerRoadmap() {
         sx={{
           p: 3,
           borderRadius: "20px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
         }}
       >
         <Grid container spacing={2} sx={{ alignItems: "center" }}>
@@ -348,9 +348,9 @@ export default function CareerRoadmap() {
                 }
               }}
               slotProps={{ input: {
-                sx: { color: "#fff", borderRadius: "12px" },
+                sx: { color: "var(--eh-ink)", borderRadius: "12px" },
               }, inputLabel: {
-                sx: { color: "rgba(203, 213, 225, 0.7)" },
+                sx: { color: "rgb(var(--eh-soft) / 0.7)" },
               } }}
             />
           </Grid>
@@ -362,9 +362,9 @@ export default function CareerRoadmap() {
               value={timeframe}
               onChange={(e) => setTimeframe(e.target.value)}
               slotProps={{ input: {
-                sx: { color: "#fff", borderRadius: "12px" },
+                sx: { color: "var(--eh-ink)", borderRadius: "12px" },
               }, inputLabel: {
-                sx: { color: "rgba(203, 213, 225, 0.7)" },
+                sx: { color: "rgb(var(--eh-soft) / 0.7)" },
               } }}
             />
           </Grid>
@@ -397,7 +397,7 @@ export default function CareerRoadmap() {
 
         <Typography
           variant="body2"
-          sx={{ color: "rgba(203, 213, 225, 0.65)", mt: 2 }}
+          sx={{ color: "rgb(var(--eh-soft) / 0.65)", mt: 2 }}
         >
           Explore the learning roadmap for your chosen career, even if
           AI generation is temporarily unavailable.
@@ -414,7 +414,7 @@ export default function CareerRoadmap() {
             mt: 1,
             borderRadius: "12px",
             fontWeight: 700,
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             borderColor: "rgba(96, 165, 250, 0.5)",
             "&:hover": {
               borderColor: "#60a5fa",
@@ -446,10 +446,10 @@ export default function CareerRoadmap() {
           >
             <Typography
               variant="h5"
-              sx={{ fontWeight: 800, color: "#fff", overflowWrap: "anywhere" }}
+              sx={{ fontWeight: 800, color: "var(--eh-ink)", overflowWrap: "anywhere" }}
             >
               Personalized Pathway:{" "}
-              <span style={{ color: "#60a5fa" }}>
+              <span style={{ color: "var(--eh-blue)" }}>
                 {roadmap.role || targetRole}
               </span>
             </Typography>
@@ -469,7 +469,7 @@ export default function CareerRoadmap() {
                 sx={{
                   borderRadius: "12px",
                   fontWeight: 700,
-                  color: "#60a5fa",
+                  color: "var(--eh-blue)",
                   borderColor: "rgba(96, 165, 250, 0.5)",
                   "&:hover": {
                     borderColor: "#60a5fa",
@@ -494,7 +494,7 @@ export default function CareerRoadmap() {
                 sx={{
                   borderRadius: "12px",
                   fontWeight: 700,
-                  color: "#38bdf8",
+                  color: "var(--eh-sky)",
                   borderColor: "rgba(56, 189, 248, 0.4)",
                   "&:hover": {
                     borderColor: "#38bdf8",
@@ -532,7 +532,7 @@ export default function CareerRoadmap() {
               >
                 <Typography
                   variant="body2"
-                  sx={{ fontWeight: 800, color: "#34d399" }}
+                  sx={{ fontWeight: 800, color: "var(--eh-green)" }}
                 >
                   You already have:
                 </Typography>
@@ -544,10 +544,10 @@ export default function CareerRoadmap() {
                     label={skill}
                     sx={{
                       fontWeight: 700,
-                      color: "#34d399",
+                      color: "var(--eh-green)",
                       bgcolor: "rgba(16, 185, 129, 0.12)",
                       border: "1px solid rgba(52, 211, 153, 0.3)",
-                      "& .MuiChip-icon": { color: "#34d399" },
+                      "& .MuiChip-icon": { color: "var(--eh-green)" },
                     }}
                   />
                 ))}
@@ -562,9 +562,9 @@ export default function CareerRoadmap() {
                     p: 3,
                     borderRadius: "20px",
                     height: "100%",
-                    bgcolor: "rgba(17, 24, 39, 0.65)",
+                    bgcolor: "rgb(var(--eh-card) / 0.65)",
                     backdropFilter: "blur(16px)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                   }}
                 >
                   <Stack
@@ -572,10 +572,10 @@ export default function CareerRoadmap() {
                     spacing={1.5}
                     sx={{ alignItems: "center", mb: 2 }}
                   >
-                    <CodeIcon sx={{ color: "#60a5fa" }} />
+                    <CodeIcon sx={{ color: "var(--eh-blue)" }} />
                     <Typography
                       variant="h6"
-                      sx={{ fontWeight: 800, color: "#fff" }}
+                      sx={{ fontWeight: 800, color: "var(--eh-ink)" }}
                     >
                       Must-Have Technical Skills
                     </Typography>
@@ -584,7 +584,7 @@ export default function CareerRoadmap() {
                   <Divider
                     sx={{
                       mb: 2,
-                      borderColor: "rgba(255, 255, 255, 0.08)",
+                      borderColor: "rgb(var(--eh-line) / 0.08)",
                     }}
                   />
 
@@ -596,7 +596,7 @@ export default function CareerRoadmap() {
                         sx={{ py: 0.8 }}
                       >
                         <ListItemIcon
-                          sx={{ minWidth: 32, color: "#60a5fa" }}
+                          sx={{ minWidth: 32, color: "var(--eh-blue)" }}
                         >
                           <CheckCircleOutlinedIcon fontSize="small" />
                         </ListItemIcon>
@@ -605,7 +605,7 @@ export default function CareerRoadmap() {
                           primary={skill}
                           slotProps={{ primary: {
                             fontSize: "0.92rem",
-                            color: "rgba(203, 213, 225, 0.9)",
+                            color: "rgb(var(--eh-soft) / 0.9)",
                             fontWeight: 600,
                           } }}
                         />
@@ -622,9 +622,9 @@ export default function CareerRoadmap() {
                     p: 3,
                     borderRadius: "20px",
                     height: "100%",
-                    bgcolor: "rgba(17, 24, 39, 0.65)",
+                    bgcolor: "rgb(var(--eh-card) / 0.65)",
                     backdropFilter: "blur(16px)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -636,10 +636,10 @@ export default function CareerRoadmap() {
                       spacing={1.5}
                       sx={{ alignItems: "center", mb: 2 }}
                     >
-                      <WorkspacePremiumIcon sx={{ color: "#f59e0b" }} />
+                      <WorkspacePremiumIcon sx={{ color: "var(--eh-amber-mid)" }} />
                       <Typography
                         variant="h6"
-                        sx={{ fontWeight: 800, color: "#fff" }}
+                        sx={{ fontWeight: 800, color: "var(--eh-ink)" }}
                       >
                         Target Certifications
                       </Typography>
@@ -656,7 +656,7 @@ export default function CareerRoadmap() {
                           label={cert}
                           sx={{
                             bgcolor: "rgba(245, 158, 11, 0.12)",
-                            color: "#f59e0b",
+                            color: "var(--eh-amber-mid)",
                             border: "1px solid rgba(245, 158, 11, 0.3)",
                             fontWeight: 700,
                             fontSize: "0.78rem",
@@ -670,7 +670,7 @@ export default function CareerRoadmap() {
                     <Divider
                       sx={{
                         my: 2,
-                        borderColor: "rgba(255, 255, 255, 0.08)",
+                        borderColor: "rgb(var(--eh-line) / 0.08)",
                       }}
                     />
 
@@ -679,10 +679,10 @@ export default function CareerRoadmap() {
                       spacing={1.5}
                       sx={{ alignItems: "center", mb: 1.5 }}
                     >
-                      <MenuBookIcon sx={{ color: "#60a5fa" }} />
+                      <MenuBookIcon sx={{ color: "var(--eh-blue)" }} />
                       <Typography
                         variant="subtitle1"
-                        sx={{ fontWeight: 800, color: "#fff" }}
+                        sx={{ fontWeight: 800, color: "var(--eh-ink)" }}
                       >
                         Recommended Practice Platforms
                       </Typography>
@@ -693,14 +693,14 @@ export default function CareerRoadmap() {
                         <Box key={idx} sx={{ mb: 1 }}>
                           <Typography
                             variant="subtitle2"
-                            sx={{ fontWeight: 700, color: "#60a5fa" }}
+                            sx={{ fontWeight: 700, color: "var(--eh-blue)" }}
                           >
                             {platform.name}
                           </Typography>
 
                           <Typography
                             variant="caption"
-                            sx={{ color: "rgba(203, 213, 225, 0.7)" }}
+                            sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}
                           >
                             {platform.focus}
                           </Typography>
@@ -717,9 +717,9 @@ export default function CareerRoadmap() {
                   sx={{
                     p: 3,
                     borderRadius: "20px",
-                    bgcolor: "rgba(17, 24, 39, 0.65)",
+                    bgcolor: "rgb(var(--eh-card) / 0.65)",
                     backdropFilter: "blur(16px)",
-                    border: "1px solid rgba(255, 255, 255, 0.08)",
+                    border: "1px solid rgb(var(--eh-line) / 0.08)",
                   }}
                 >
                   <Stack
@@ -727,10 +727,10 @@ export default function CareerRoadmap() {
                     spacing={1.5}
                     sx={{ alignItems: "center", mb: 3 }}
                   >
-                    <TimelineIcon sx={{ color: "#60a5fa" }} />
+                    <TimelineIcon sx={{ color: "var(--eh-blue)" }} />
                     <Typography
                       variant="h6"
-                      sx={{ fontWeight: 800, color: "#fff" }}
+                      sx={{ fontWeight: 800, color: "var(--eh-ink)" }}
                     >
                       Execution Timeline
                     </Typography>
@@ -745,8 +745,8 @@ export default function CareerRoadmap() {
                             p: 2.5,
                             height: "100%",
                             borderRadius: "16px",
-                            bgcolor: "rgba(255, 255, 255, 0.03)",
-                            border: "1px solid rgba(255, 255, 255, 0.08)",
+                            bgcolor: "rgb(var(--eh-line) / 0.03)",
+                            border: "1px solid rgb(var(--eh-line) / 0.08)",
                             display: "flex",
                             flexDirection: "column",
                             justifyContent: "space-between",
@@ -761,13 +761,13 @@ export default function CareerRoadmap() {
                                 fontWeight: 800,
                                 fontSize: "0.68rem",
                                 bgcolor: "rgba(37, 99, 235, 0.2)",
-                                color: "#60a5fa",
+                                color: "var(--eh-blue)",
                               }}
                             />
 
                             <Typography
                               variant="subtitle2"
-                              sx={{ fontWeight: 800, color: "#fff", mb: 1 }}
+                              sx={{ fontWeight: 800, color: "var(--eh-ink)", mb: 1 }}
                             >
                               {step.phase}
                             </Typography>
@@ -775,7 +775,7 @@ export default function CareerRoadmap() {
                             <Typography
                               variant="body2"
                               sx={{
-                                color: "rgba(203, 213, 225, 0.7)",
+                                color: "rgb(var(--eh-soft) / 0.7)",
                                 fontSize: "0.82rem",
                               }}
                             >

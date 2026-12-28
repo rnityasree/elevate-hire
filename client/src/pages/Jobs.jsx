@@ -142,7 +142,7 @@ function Jobs() {
         }}
       >
         <Chip
-          icon={<AutoAwesome sx={{ fontSize: "14px !important", color: "#60a5fa" }} />}
+          icon={<AutoAwesome sx={{ fontSize: "14px !important", color: "var(--eh-blue)" }} />}
           label="AI RECOMMENDED OPPORTUNITIES"
           size="small"
           sx={{
@@ -150,7 +150,7 @@ function Jobs() {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -160,7 +160,7 @@ function Jobs() {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             letterSpacing: "-1px",
@@ -175,7 +175,7 @@ function Jobs() {
         <Typography
           variant="body1"
           sx={{
-            color: "rgba(203, 213, 225, 0.8)",
+            color: "rgb(var(--eh-soft) / 0.8)",
             maxWidth: "560px",
             fontSize: { xs: "0.9rem", sm: "1rem" },
             lineHeight: 1.6,
@@ -196,9 +196,9 @@ function Jobs() {
             sx={{
               "& .MuiOutlinedInput-root": {
                 borderRadius: "16px",
-                bgcolor: "rgba(17, 24, 39, 0.75)",
+                bgcolor: "rgb(var(--eh-card) / 0.75)",
                 backdropFilter: "blur(12px)",
-                borderColor: "rgba(255, 255, 255, 0.1)",
+                borderColor: "rgb(var(--eh-line) / 0.1)",
                 "&:hover fieldset": {
                   borderColor: "rgba(96, 165, 250, 0.4)",
                 },
@@ -229,9 +229,9 @@ function Jobs() {
             p: 6,
             borderRadius: "20px",
             textAlign: "center",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
           }}
         >
           <Typography variant="h6" color="text.secondary">
@@ -250,9 +250,9 @@ function Jobs() {
               width: "100%",
               p: { xs: 2.5, sm: 3.5 },
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               transition: "all 0.3s ease",
               display: "flex",
               flexDirection: "column",
@@ -287,12 +287,12 @@ function Jobs() {
                   </Stack>
 
                   <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
-                    <LocationOn sx={{ fontSize: 18, color: "#ef4444" }} />
+                    <LocationOn sx={{ fontSize: 18, color: "var(--eh-red-mid)" }} />
                     <Typography variant="body2">{job.location}</Typography>
                   </Stack>
 
                   <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
-                    <Work sx={{ fontSize: 18, color: "#10b981" }} />
+                    <Work sx={{ fontSize: 18, color: "var(--eh-green-mid)" }} />
                     <Typography variant="body2">
                       {job.employmentType || "Full Time"}
                     </Typography>
@@ -300,8 +300,8 @@ function Jobs() {
 
                   {job.salary && (
                     <Stack direction="row" spacing={0.8} sx={{ alignItems: "center" }}>
-                      <Paid sx={{ fontSize: 18, color: "#f59e0b" }} />
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#fbbf24" }}>
+                      <Paid sx={{ fontSize: 18, color: "var(--eh-amber-mid)" }} />
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: "var(--eh-amber)" }}>
                         {job.salary}
                       </Typography>
                     </Stack>
@@ -311,7 +311,7 @@ function Jobs() {
                 {job.description && (
                   <Typography
                     variant="body2"
-                    sx={{ color: "rgba(203, 213, 225, 0.8)", lineHeight: 1.6, mt: 2 }}
+                    sx={{ color: "rgb(var(--eh-soft) / 0.8)", lineHeight: 1.6, mt: 2 }}
                   >
                     {job.description}
                   </Typography>
@@ -326,11 +326,11 @@ function Jobs() {
               >
                 {job.matchPercentage > 0 && (
                   <Chip
-                    icon={<AutoAwesome sx={{ fontSize: "15px !important", color: "#34d399 !important" }} />}
+                    icon={<AutoAwesome sx={{ fontSize: "15px !important", color: "var(--eh-green) !important" }} />}
                     label={`ATS Match ${job.matchPercentage}%`}
                     sx={{
                       bgcolor: "rgba(16, 185, 129, 0.15)",
-                      color: "#34d399",
+                      color: "var(--eh-green)",
                       border: "1px solid rgba(16, 185, 129, 0.3)",
                       fontWeight: 800,
                       borderRadius: "10px",
@@ -343,7 +343,7 @@ function Jobs() {
                   label={`${job.requiredSkills?.length || 0} Skills`}
                   sx={{
                     bgcolor: "rgba(37, 99, 235, 0.15)",
-                    color: "#60a5fa",
+                    color: "var(--eh-blue)",
                     border: "1px solid rgba(37, 99, 235, 0.3)",
                     fontWeight: 700,
                     borderRadius: "10px",
@@ -370,9 +370,9 @@ function Jobs() {
                         label={skill}
                         size="small"
                         sx={{
-                          bgcolor: "rgba(255, 255, 255, 0.05)",
+                          bgcolor: "rgb(var(--eh-line) / 0.05)",
                           color: "text.primary",
-                          border: "1px solid rgba(255, 255, 255, 0.12)",
+                          border: "1px solid rgb(var(--eh-line) / 0.12)",
                           borderRadius: "8px",
                           fontWeight: 600,
                         }}
@@ -387,7 +387,7 @@ function Jobs() {
                 <Box>
                   <Typography
                     variant="caption"
-                    sx={{ fontWeight: 700, color: "#34d399", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
+                    sx={{ fontWeight: 700, color: "var(--eh-green)", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
                   >
                     MATCHED SKILLS
                   </Typography>
@@ -395,12 +395,12 @@ function Jobs() {
                     {job.matchedSkills.map((skill) => (
                       <Chip
                         key={skill}
-                        icon={<CheckCircle sx={{ fontSize: "14px !important", color: "#34d399 !important" }} />}
+                        icon={<CheckCircle sx={{ fontSize: "14px !important", color: "var(--eh-green) !important" }} />}
                         label={skill}
                         size="small"
                         sx={{
                           bgcolor: "rgba(16, 185, 129, 0.12)",
-                          color: "#34d399",
+                          color: "var(--eh-green)",
                           border: "1px solid rgba(16, 185, 129, 0.25)",
                           borderRadius: "8px",
                           fontWeight: 600,
@@ -416,7 +416,7 @@ function Jobs() {
                 <Box>
                   <Typography
                     variant="caption"
-                    sx={{ fontWeight: 700, color: "#fbbf24", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
+                    sx={{ fontWeight: 700, color: "var(--eh-amber)", letterSpacing: "0.5px", display: "block", mb: 0.8 }}
                   >
                     MISSING SKILLS
                   </Typography>
@@ -424,12 +424,12 @@ function Jobs() {
                     {job.missingSkills.map((skill) => (
                       <Chip
                         key={skill}
-                        icon={<Cancel sx={{ fontSize: "14px !important", color: "#f59e0b !important" }} />}
+                        icon={<Cancel sx={{ fontSize: "14px !important", color: "var(--eh-amber-mid) !important" }} />}
                         label={skill}
                         size="small"
                         sx={{
                           bgcolor: "rgba(245, 158, 11, 0.12)",
-                          color: "#fbbf24",
+                          color: "var(--eh-amber)",
                           border: "1px solid rgba(245, 158, 11, 0.25)",
                           borderRadius: "8px",
                           fontWeight: 600,
@@ -448,7 +448,7 @@ function Jobs() {
                 alignItems: "center",
                 justifyContent: "space-between",
                 pt: 2,
-                borderTop: "1px solid rgba(255, 255, 255, 0.06)",
+                borderTop: "1px solid rgb(var(--eh-line) / 0.06)",
               }}
             >
               <Button
@@ -474,7 +474,7 @@ function Jobs() {
                 sx={{
                   borderRadius: "12px",
                   borderColor: "rgba(37, 99, 235, 0.4)",
-                  color: "#60a5fa",
+                  color: "var(--eh-blue)",
                   px: 3,
                   "&:hover": {
                     bgcolor: "rgba(37, 99, 235, 0.15)",

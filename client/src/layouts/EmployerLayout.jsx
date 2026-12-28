@@ -22,6 +22,7 @@ import {
     Logout
 } from "@mui/icons-material";
 
+import ThemeToggle from "../components/ThemeToggle";
 import NavbarNotification from "../components/NavbarNotification";
 
 const drawerWidth = 250;
@@ -65,7 +66,7 @@ function EmployerLayout() {
         localStorage.removeItem("employerToken");
         localStorage.removeItem("employer");
         localStorage.removeItem("employerUser");
-        navigate("/employer/login");
+        navigate("/", { replace: true });
     };
 
     return (
@@ -86,6 +87,8 @@ function EmployerLayout() {
                     >
                         ElevateHire Employer Portal
                     </Typography>
+
+                    <ThemeToggle />
 
                     <NavbarNotification tokenKey="employerToken" />
 

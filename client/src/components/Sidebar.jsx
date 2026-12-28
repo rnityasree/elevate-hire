@@ -89,10 +89,10 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
           top: 76,
           right: isCollapsed ? 16 : 12,
           zIndex: 10,
-          bgcolor: "rgba(255, 255, 255, 0.08)",
+          bgcolor: "rgb(var(--eh-line) / 0.08)",
           color: "text.primary",
-          border: "1px solid rgba(255, 255, 255, 0.12)",
-          "&:hover": { bgcolor: "rgba(255, 255, 255, 0.16)" },
+          border: "1px solid rgb(var(--eh-line) / 0.12)",
+          "&:hover": { bgcolor: "rgb(var(--eh-line) / 0.16)" },
         }}
         size="small"
       >
@@ -146,7 +146,7 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
                 fontSize: "0.68rem",
                 fontWeight: 700,
                 letterSpacing: "0.5px",
-                color: "#60a5fa",
+                color: "var(--eh-blue)",
                 bgcolor: "rgba(37, 99, 235, 0.15)",
                 border: "1px solid rgba(96, 165, 250, 0.3)",
               }}
@@ -155,7 +155,7 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
         )}
       </Box>
 
-      <Divider sx={{ my: 1, borderColor: "rgba(255, 255, 255, 0.08)" }} />
+      <Divider sx={{ my: 1, borderColor: "rgb(var(--eh-line) / 0.08)" }} />
 
       <List sx={{ px: 1.5, py: 1, flexGrow: 1, overflowY: "auto" }}>
         {menu.map((item) => {
@@ -178,14 +178,14 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
                 border: active ? "1px solid rgba(96, 165, 250, 0.4)" : "1px solid transparent",
                 boxShadow: active ? "0 4px 12px rgba(37, 99, 235, 0.3)" : "none",
                 "&:hover": {
-                  bgcolor: active ? "rgba(37, 99, 235, 0.95)" : "rgba(255, 255, 255, 0.05)",
+                  bgcolor: active ? "rgba(37, 99, 235, 0.95)" : "rgb(var(--eh-line) / 0.05)",
                   color: "#ffffff",
                 },
               }}
             >
               <ListItemIcon
                 sx={{
-                  color: active ? "#ffffff" : "#60a5fa",
+                  color: active ? "#ffffff" : "var(--eh-blue)",
                   minWidth: isCollapsed ? 0 : 38,
                   justifyContent: "center",
                 }}
@@ -247,8 +247,8 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
           "& .MuiDrawer-paper": {
             width: drawerWidth,
             boxSizing: "border-box",
-            borderRight: "1px solid rgba(255, 255, 255, 0.08)",
-            bgcolor: "rgba(17, 24, 39, 0.95)",
+            borderRight: "1px solid rgb(var(--eh-line) / 0.08)",
+            bgcolor: "rgb(var(--eh-card) / 0.95)",
             backdropFilter: "blur(16px)",
           },
         }}
@@ -264,8 +264,8 @@ function Sidebar({ mobileOpen, onClose, drawerWidth = 280 }) {
           "& .MuiDrawer-paper": {
             width: currentDesktopWidth,
             boxSizing: "border-box",
-            borderRight: "1px solid rgba(255, 255, 255, 0.08)",
-            bgcolor: "rgba(17, 24, 39, 0.85)",
+            borderRight: "1px solid rgb(var(--eh-line) / 0.08)",
+            bgcolor: "rgb(var(--eh-card) / 0.85)",
             backdropFilter: "blur(16px)",
             overflowX: "hidden",
             transition: (theme) =>

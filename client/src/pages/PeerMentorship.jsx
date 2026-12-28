@@ -135,7 +135,7 @@ export default function PeerMentorship() {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -145,7 +145,7 @@ export default function PeerMentorship() {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -155,7 +155,7 @@ export default function PeerMentorship() {
           Verified Peer Mentorship
         </Typography>
 
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: "650px", mx: "auto" }}>
+        <Typography variant="body1" sx={{ color: "rgb(var(--eh-soft) / 0.8)", maxWidth: "650px", mx: "auto" }}>
           Connect 1-on-1 with verified alumni and senior students with 2+ years of verified domain experience.
         </Typography>
       </Box>
@@ -166,9 +166,9 @@ export default function PeerMentorship() {
         sx={{
           p: 2.5,
           borderRadius: "16px",
-          bgcolor: "rgba(17, 24, 39, 0.65)",
+          bgcolor: "rgb(var(--eh-card) / 0.65)",
           backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
+          border: "1px solid rgb(var(--eh-line) / 0.08)",
           display: "flex",
           flexDirection: { xs: "column", sm: "row" },
           alignItems: "center",
@@ -177,14 +177,14 @@ export default function PeerMentorship() {
         }}
       >
         <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-          <Avatar sx={{ bgcolor: "rgba(37, 99, 235, 0.2)", color: "#60a5fa" }}>
+          <Avatar sx={{ bgcolor: "rgba(37, 99, 235, 0.2)", color: "var(--eh-blue)" }}>
             <WorkHistoryIcon />
           </Avatar>
           <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
               Want to Become a Verified Mentor?
             </Typography>
-            <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
+            <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>
               Requires at least 2+ years of verified industry or leadership experience.
             </Typography>
           </Box>
@@ -218,8 +218,8 @@ export default function PeerMentorship() {
           value={activeDomain}
           onChange={(e, val) => setActiveDomain(val)}
           sx={{
-            "& .MuiTab-root": { color: "rgba(203, 213, 225, 0.7)", fontWeight: 700, textTransform: "none" },
-            "& .Mui-selected": { color: "#60a5fa" },
+            "& .MuiTab-root": { color: "rgb(var(--eh-soft) / 0.7)", fontWeight: 700, textTransform: "none" },
+            "& .Mui-selected": { color: "var(--eh-blue)" },
           }}
         >
           {domains.map((dom) => (
@@ -235,10 +235,10 @@ export default function PeerMentorship() {
           slotProps={{ input: {
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "rgba(255,255,255,0.4)" }} />
+                <SearchIcon sx={{ color: "rgb(var(--eh-line) / 0.4)" }} />
               </InputAdornment>
             ),
-            sx: { borderRadius: "12px", bgcolor: "rgba(255,255,255,0.03)", color: "#fff", width: 280 },
+            sx: { borderRadius: "12px", bgcolor: "rgb(var(--eh-line) / 0.03)", color: "var(--eh-ink)", width: 280 },
           } }}
         />
       </Stack>
@@ -252,9 +252,9 @@ export default function PeerMentorship() {
                 borderRadius: "20px",
                 p: 3,
                 height: "100%",
-                bgcolor: "rgba(17, 24, 39, 0.65)",
+                bgcolor: "rgb(var(--eh-card) / 0.65)",
                 backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid rgb(var(--eh-line) / 0.08)",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -272,24 +272,24 @@ export default function PeerMentorship() {
                   </Avatar>
                   <Box sx={{ overflow: "hidden" }}>
                     <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
-                      <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", fontSize: "1.1rem" }} noWrap>
+                      <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)", fontSize: "1.1rem" }} noWrap>
                         {mentor.name}
                       </Typography>
-                      <CheckCircleIcon sx={{ fontSize: 18, color: "#60a5fa" }} />
+                      <CheckCircleIcon sx={{ fontSize: 18, color: "var(--eh-blue)" }} />
                     </Stack>
-                    <Typography variant="caption" sx={{ display: "block", color: "#93c5fd", fontWeight: 700 }} noWrap>
+                    <Typography variant="caption" sx={{ display: "block", color: "var(--eh-blue-soft)", fontWeight: 700 }} noWrap>
                       {mentor.title}
                     </Typography>
                   </Box>
                 </Stack>
 
-                <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.75)", mb: 2.5, minHeight: 40 }}>
+                <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)", mb: 2.5, minHeight: 40 }}>
                   {mentor.bio}
                 </Typography>
 
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
                   <Rating value={mentor.rating} precision={0.05} size="small" readOnly />
-                  <Typography variant="caption" sx={{ fontWeight: 800, color: "#f59e0b" }}>
+                  <Typography variant="caption" sx={{ fontWeight: 800, color: "var(--eh-amber-mid)" }}>
                     {mentor.rating} ({mentor.sessionsCount} sessions)
                   </Typography>
                 </Stack>
@@ -298,18 +298,18 @@ export default function PeerMentorship() {
                   <Chip
                     label={`${mentor.experienceYears}+ Yrs Exp`}
                     size="small"
-                    sx={{ fontWeight: 700, bgcolor: "rgba(37, 99, 235, 0.15)", color: "#60a5fa" }}
+                    sx={{ fontWeight: 700, bgcolor: "rgba(37, 99, 235, 0.15)", color: "var(--eh-blue)" }}
                   />
                   <Chip
                     label={mentor.domain}
                     size="small"
-                    sx={{ fontWeight: 700, bgcolor: "rgba(255,255,255,0.05)", color: "rgba(203, 213, 225, 0.8)" }}
+                    sx={{ fontWeight: 700, bgcolor: "rgb(var(--eh-line) / 0.05)", color: "rgb(var(--eh-soft) / 0.8)" }}
                   />
                 </Stack>
               </Box>
 
               <Box sx={{ pt: 2 }}>
-                <Divider sx={{ my: 1.5, borderColor: "rgba(255, 255, 255, 0.08)" }} />
+                <Divider sx={{ my: 1.5, borderColor: "rgb(var(--eh-line) / 0.08)" }} />
                 <Button
                   fullWidth
                   variant="contained"
@@ -330,14 +330,14 @@ export default function PeerMentorship() {
         open={gatekeeperModalOpen}
         onClose={() => setGatekeeperModalOpen(false)}
         slotProps={{ paper: {
-          sx: { borderRadius: "20px", p: 2, bgcolor: "#111827", color: "#fff", maxWidth: 450, width: "100%" },
+          sx: { borderRadius: "20px", p: 2, bgcolor: "rgb(var(--eh-card) / 1)", color: "var(--eh-ink)", maxWidth: 450, width: "100%" },
         } }}
       >
         <DialogTitle fontWeight={800} sx={{ px: 0 }}>
           Mentor Eligibility Verification
         </DialogTitle>
         <DialogContent sx={{ px: 0, pt: 1, display: "flex", flexDirection: "column", gap: 2 }}>
-          <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.8)" }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
             To ensure high mentoring quality, ElevateHire requires mentors to have a minimum of 2 years of domain experience.
           </Typography>
 
@@ -348,7 +348,7 @@ export default function PeerMentorship() {
             onChange={(e) => setUserExpYears(Number(e.target.value))}
             fullWidth
             slotProps={{ input: {
-              sx: { color: "#fff", borderRadius: "12px" },
+              sx: { color: "var(--eh-ink)", borderRadius: "12px" },
             } }}
           />
 
@@ -363,7 +363,7 @@ export default function PeerMentorship() {
           )}
         </DialogContent>
         <DialogActions sx={{ px: 0, pb: 1 }}>
-          <Button onClick={() => setGatekeeperModalOpen(false)} sx={{ color: "rgba(255,255,255,0.6)" }}>
+          <Button onClick={() => setGatekeeperModalOpen(false)} sx={{ color: "rgb(var(--eh-line) / 0.6)" }}>
             Close
           </Button>
           <Button
@@ -385,23 +385,23 @@ export default function PeerMentorship() {
         open={Boolean(selectedMentor)}
         onClose={() => setSelectedMentor(null)}
         slotProps={{ paper: {
-          sx: { borderRadius: "20px", p: 2, bgcolor: "#111827", color: "#fff", maxWidth: 450, width: "100%" },
+          sx: { borderRadius: "20px", p: 2, bgcolor: "rgb(var(--eh-card) / 1)", color: "var(--eh-ink)", maxWidth: 450, width: "100%" },
         } }}
       >
         <DialogTitle fontWeight={800} sx={{ px: 0 }}>
           Schedule Session with {selectedMentor?.name}
         </DialogTitle>
         <DialogContent sx={{ px: 0, pt: 1, display: "flex", flexDirection: "column", gap: 2 }}>
-          <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.8)" }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
             Select an available time slot from their calendar:
           </Typography>
 
           <FormControl fullWidth>
-            <InputLabel sx={{ color: "rgba(255,255,255,0.6)" }}>Available Slot</InputLabel>
+            <InputLabel sx={{ color: "rgb(var(--eh-line) / 0.6)" }}>Available Slot</InputLabel>
             <Select
               value={selectedSlot}
               onChange={(e) => setSelectedSlot(e.target.value)}
-              sx={{ color: "#fff", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.2)" }}
+              sx={{ color: "var(--eh-ink)", borderRadius: "12px", border: "1px solid rgb(var(--eh-line) / 0.2)" }}
             >
               {selectedMentor?.availableSlots.map((slot, idx) => (
                 <MenuItem key={idx} value={slot}>
@@ -412,7 +412,7 @@ export default function PeerMentorship() {
           </FormControl>
         </DialogContent>
         <DialogActions sx={{ px: 0, pb: 1 }}>
-          <Button onClick={() => setSelectedMentor(null)} sx={{ color: "rgba(255,255,255,0.6)" }}>
+          <Button onClick={() => setSelectedMentor(null)} sx={{ color: "rgb(var(--eh-line) / 0.6)" }}>
             Cancel
           </Button>
           <Button

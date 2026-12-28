@@ -139,7 +139,7 @@ const ResumeBuilder = () => {
             fontWeight: 800,
             fontSize: "0.7rem",
             letterSpacing: "1.2px",
-            color: "#60a5fa",
+            color: "var(--eh-blue)",
             bgcolor: "rgba(37, 99, 235, 0.12)",
             border: "1px solid rgba(96, 165, 250, 0.3)",
             borderRadius: "20px",
@@ -149,7 +149,7 @@ const ResumeBuilder = () => {
 
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -159,14 +159,14 @@ const ResumeBuilder = () => {
           AI Resume Builder
         </Typography>
 
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: "560px", mx: "auto" }}>
+        <Typography variant="body1" sx={{ color: "rgb(var(--eh-soft) / 0.8)", maxWidth: "560px", mx: "auto" }}>
           Edit your sections live, refine your content with one-click AI prompts, and export to PDF instantly.
         </Typography>
       </Box>
 
       {/* Top Action Bar */}
       <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-        <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
+        <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
           Live Interactive Canvas
         </Typography>
         <Button
@@ -217,9 +217,9 @@ const ResumeBuilder = () => {
             sx={{
               borderRadius: "20px",
               p: 3,
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               display: "flex",
               flexDirection: "column",
               gap: 3,
@@ -228,8 +228,8 @@ const ResumeBuilder = () => {
             {/* Personal Details Section */}
             <Box>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
-                <PersonIcon sx={{ color: "#60a5fa" }} />
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
+                <PersonIcon sx={{ color: "var(--eh-blue)" }} />
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                   Personal Information
                 </Typography>
               </Stack>
@@ -243,9 +243,9 @@ const ResumeBuilder = () => {
                     value={resumeData.fullName}
                     onChange={(e) => setResumeData({ ...resumeData, fullName: e.target.value })}
                     slotProps={{ input: {
-                      style: { color: "#fff" },
-                      sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
+                      style: { color: "var(--eh-ink)" },
+                      sx: { borderRadius: "10px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
+                    }, inputLabel: { style: { color: "rgb(var(--eh-soft) / 0.7)" } } }}
                   />
                 </Grid>
                 <Grid size={{ xs: 6 }}>
@@ -256,9 +256,9 @@ const ResumeBuilder = () => {
                     value={resumeData.email}
                     onChange={(e) => setResumeData({ ...resumeData, email: e.target.value })}
                     slotProps={{ input: {
-                      style: { color: "#fff" },
-                      sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
+                      style: { color: "var(--eh-ink)" },
+                      sx: { borderRadius: "10px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
+                    }, inputLabel: { style: { color: "rgb(var(--eh-soft) / 0.7)" } } }}
                   />
                 </Grid>
                 <Grid size={{ xs: 6 }}>
@@ -269,20 +269,20 @@ const ResumeBuilder = () => {
                     value={resumeData.phone}
                     onChange={(e) => setResumeData({ ...resumeData, phone: e.target.value })}
                     slotProps={{ input: {
-                      style: { color: "#fff" },
-                      sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
-                    }, inputLabel: { style: { color: "rgba(203, 213, 225, 0.7)" } } }}
+                      style: { color: "var(--eh-ink)" },
+                      sx: { borderRadius: "10px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
+                    }, inputLabel: { style: { color: "rgb(var(--eh-soft) / 0.7)" } } }}
                   />
                 </Grid>
               </Grid>
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.08)" }} />
+            <Divider sx={{ borderColor: "rgb(var(--eh-line) / 0.08)" }} />
 
             {/* AI Summary Section */}
             <Box>
               <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                   Professional Summary
                 </Typography>
 
@@ -291,7 +291,7 @@ const ResumeBuilder = () => {
                   startIcon={<AutoAwesomeIcon />}
                   onClick={handlePolishSummary}
                   sx={{
-                    color: "#c084fc",
+                    color: "var(--eh-purple)",
                     bgcolor: "rgba(192, 132, 252, 0.1)",
                     fontWeight: 700,
                     textTransform: "none",
@@ -310,19 +310,19 @@ const ResumeBuilder = () => {
                 value={resumeData.summary}
                 onChange={(e) => setResumeData({ ...resumeData, summary: e.target.value })}
                 slotProps={{ input: {
-                  style: { color: "#fff" },
-                  sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
+                  style: { color: "var(--eh-ink)" },
+                  sx: { borderRadius: "10px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
                 } }}
               />
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(255, 255, 255, 0.08)" }} />
+            <Divider sx={{ borderColor: "rgb(var(--eh-line) / 0.08)" }} />
 
             {/* Skills Input */}
             <Box>
               <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
-                <CodeIcon sx={{ color: "#34d399" }} />
-                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#fff" }}>
+                <CodeIcon sx={{ color: "var(--eh-green)" }} />
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
                   Skills & Expertise
                 </Typography>
               </Stack>
@@ -336,15 +336,15 @@ const ResumeBuilder = () => {
                   onChange={(e) => setNewSkill(e.target.value)}
                   onKeyPress={(e) => e.key === "Enter" && handleAddSkill()}
                   slotProps={{ input: {
-                    style: { color: "#fff" },
-                    sx: { borderRadius: "10px", bgcolor: "rgba(255, 255, 255, 0.03)" },
+                    style: { color: "var(--eh-ink)" },
+                    sx: { borderRadius: "10px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
                   } }}
                 />
                 <Button
                   variant="outlined"
                   startIcon={<AddCircleOutlinedIcon />}
                   onClick={handleAddSkill}
-                  sx={{ borderRadius: "10px", color: "#34d399", borderColor: "rgba(52, 211, 153, 0.3)" }}
+                  sx={{ borderRadius: "10px", color: "var(--eh-green)", borderColor: "rgba(52, 211, 153, 0.3)" }}
                 >
                   Add
                 </Button>
@@ -358,10 +358,10 @@ const ResumeBuilder = () => {
                     onDelete={() => handleDeleteSkill(skill)}
                     sx={{
                       bgcolor: "rgba(52, 211, 153, 0.15)",
-                      color: "#34d399",
+                      color: "var(--eh-green)",
                       fontWeight: 700,
                       borderRadius: "8px",
-                      "& .MuiChip-deleteIcon": { color: "#34d399" },
+                      "& .MuiChip-deleteIcon": { color: "var(--eh-green)" },
                     }}
                   />
                 ))}

@@ -9,6 +9,7 @@ import {
   useTheme,
   Link as MuiLink,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 
 function FooterSection() {
@@ -23,7 +24,7 @@ function FooterSection() {
         pb: 4,
         borderTop: `1px solid ${alpha(theme.palette.primary.main, 0.15)}`,
         background:
-          "linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.8) 100%)",
+          "linear-gradient(180deg, rgb(var(--eh-panel) / 0) 0%, rgb(var(--eh-panel) / 0.8) 100%)",
       }}
     >
       <Container maxWidth="lg">
@@ -62,7 +63,7 @@ function FooterSection() {
               </Box>
               <Typography
                 variant="h6"
-                sx={{ fontWeight: 800, color: "#f8fafc",
+                sx={{ fontWeight: 800, color: "var(--eh-ink-2)",
                   letterSpacing: "-0.5px",
                 }}
               >
@@ -72,7 +73,7 @@ function FooterSection() {
 
             <Typography
               variant="body2"
-              sx={{ color: "#94a3b8", lineHeight: 1.7, fontSize: "0.9rem" }}
+              sx={{ color: "var(--eh-grey)", lineHeight: 1.7, fontSize: "0.9rem" }}
             >
               AI-powered career platform helping students and professionals build
               stronger resumes, prepare for interviews, and land better career
@@ -85,22 +86,24 @@ function FooterSection() {
             <Typography
               variant="subtitle1"
               sx={{ fontWeight: 700, mb: 2.5 }}
-              color="#f8fafc"
+              color="var(--eh-ink-2)"
             >
               Quick Links
             </Typography>
             <Stack spacing={1.5}>
-              {["Home", "Login", "Register", "Employer Portal"].map((item) => (
+              {[["Home", "/"], ["Login", "/login"], ["Register", "/register"], ["Employer Portal", "/employer/login"]].map(([item, to]) => (
                 <MuiLink
                   key={item}
-                  href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
+                  component={Link}
+                  to={to}
+                  onClick={() => to === "/" && window.scrollTo({ top: 0, behavior: "smooth" })}
                   underline="none"
                   sx={{
-                    color: "#94a3b8",
+                    color: "var(--eh-grey)",
                     fontSize: "0.9rem",
                     transition: "all 0.2s ease",
                     "&:hover": {
-                      color: "#60a5fa",
+                      color: "var(--eh-blue)",
                       transform: "translateX(3px)",
                     },
                   }}
@@ -116,18 +119,18 @@ function FooterSection() {
             <Typography
               variant="subtitle1"
               sx={{ fontWeight: 700, mb: 2.5 }}
-              color="#f8fafc"
+              color="var(--eh-ink-2)"
             >
               Contact
             </Typography>
             <Stack spacing={1.5}>
-              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
+              <Typography variant="body2" color="var(--eh-grey)" sx={{ fontSize: "0.9rem" }}>
                 support@elevatehire.com
               </Typography>
-              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
+              <Typography variant="body2" color="var(--eh-grey)" sx={{ fontSize: "0.9rem" }}>
                 Bengaluru, India
               </Typography>
-              <Typography variant="body2" color="#94a3b8" sx={{ fontSize: "0.9rem" }}>
+              <Typography variant="body2" color="var(--eh-grey)" sx={{ fontSize: "0.9rem" }}>
                 AI Career Platform
               </Typography>
             </Stack>
@@ -168,7 +171,7 @@ function FooterSection() {
                     fontSize: "0.85rem",
                     transition: "color 0.2s ease",
                     "&:hover": {
-                      color: "#94a3b8",
+                      color: "var(--eh-grey)",
                     },
                   }}
                 >

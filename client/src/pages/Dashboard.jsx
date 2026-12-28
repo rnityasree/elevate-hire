@@ -86,7 +86,7 @@ function Dashboard() {
           background:
             "linear-gradient(135deg, rgba(37, 99, 235, 0.9) 0%, rgba(67, 56, 202, 0.9) 50%, rgba(124, 58, 237, 0.9) 100%)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(255, 255, 255, 0.15)",
+          border: "1px solid rgb(var(--eh-line) / 0.15)",
           color: "#fff",
           position: "relative",
           overflow: "hidden",
@@ -164,7 +164,7 @@ function Dashboard() {
               onClick={() => navigate("/resume-analysis")}
               sx={{
                 borderRadius: "14px",
-                color: "#ffffff",
+                color: "#fff",
                 borderColor: "rgba(255, 255, 255, 0.4)",
                 fontWeight: 700,
                 px: 3.5,
@@ -251,9 +251,9 @@ function Dashboard() {
             sx={{
               p: 3,
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               cursor: "pointer",
               transition: "all 0.3s ease",
               display: "flex",
@@ -267,7 +267,7 @@ function Dashboard() {
             }}
             onClick={() => navigate("/resume-improvement")}
           >
-            <AutoAwesome sx={{ fontSize: 38, color: "#60a5fa" }} />
+            <AutoAwesome sx={{ fontSize: 38, color: "var(--eh-blue)" }} />
             <Box>
               <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 AI Resume Review
@@ -283,9 +283,9 @@ function Dashboard() {
             sx={{
               p: 3,
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               cursor: "pointer",
               transition: "all 0.3s ease",
               display: "flex",
@@ -299,7 +299,7 @@ function Dashboard() {
             }}
             onClick={() => navigate("/job-match")}
           >
-            <Work sx={{ fontSize: 38, color: "#34d399" }} />
+            <Work sx={{ fontSize: 38, color: "var(--eh-green)" }} />
             <Box>
               <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 AI Job Match
@@ -315,9 +315,9 @@ function Dashboard() {
             sx={{
               p: 3,
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               cursor: "pointer",
               transition: "all 0.3s ease",
               display: "flex",
@@ -331,7 +331,7 @@ function Dashboard() {
             }}
             onClick={() => navigate("/interview-prep")}
           >
-            <Psychology sx={{ fontSize: 38, color: "#c084fc" }} />
+            <Psychology sx={{ fontSize: 38, color: "var(--eh-purple)" }} />
             <Box>
               <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 Interview Prep
@@ -347,9 +347,9 @@ function Dashboard() {
             sx={{
               p: 3,
               borderRadius: "20px",
-              bgcolor: "rgba(17, 24, 39, 0.65)",
+              bgcolor: "rgb(var(--eh-card) / 0.65)",
               backdropFilter: "blur(16px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid rgb(var(--eh-line) / 0.08)",
               cursor: "pointer",
               transition: "all 0.3s ease",
               display: "flex",
@@ -363,7 +363,7 @@ function Dashboard() {
             }}
             onClick={() => navigate("/mock-interview")}
           >
-            <EmojiEvents sx={{ fontSize: 38, color: "#fbbf24" }} />
+            <EmojiEvents sx={{ fontSize: 38, color: "var(--eh-amber)" }} />
             <Box>
               <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary", mb: 0.5 }}>
                 Mock Interview
@@ -390,9 +390,9 @@ function Dashboard() {
           sx={{
             p: { xs: 3, sm: 4 },
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
@@ -429,7 +429,7 @@ function Dashboard() {
               sx={{
                 borderRadius: "12px",
                 borderColor: "rgba(16, 185, 129, 0.4)",
-                color: "#34d399",
+                color: "var(--eh-green)",
                 px: 3,
                 fontWeight: 700,
                 "&:hover": {
@@ -448,9 +448,9 @@ function Dashboard() {
           sx={{
             p: { xs: 3, sm: 4 },
             borderRadius: "20px",
-            bgcolor: "rgba(17, 24, 39, 0.65)",
+            bgcolor: "rgb(var(--eh-card) / 0.65)",
             backdropFilter: "blur(16px)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid rgb(var(--eh-line) / 0.08)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",

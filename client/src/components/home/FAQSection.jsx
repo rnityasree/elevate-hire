@@ -75,7 +75,7 @@ function FAQSection() {
             sx={{
               fontWeight: 800,
               fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" },
-              color: "#f8fafc",
+              color: "var(--eh-ink-2)",
               letterSpacing: "-0.5px",
               mb: 2,
             }}
@@ -85,7 +85,7 @@ function FAQSection() {
 
           <Typography
             sx={{
-              color: "#94a3b8",
+              color: "var(--eh-grey)",
               maxWidth: 640,
               lineHeight: 1.7,
               fontSize: "1.05rem",
@@ -106,10 +106,10 @@ function FAQSection() {
                 mb: 2,
                 borderRadius: "16px !important",
                 overflow: "hidden",
-                bgcolor: "rgba(15, 23, 42, 0.6)",
+                bgcolor: "rgb(var(--eh-panel) / 0.6)",
                 backdropFilter: "blur(12px)",
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
-                color: "#f8fafc",
+                color: "var(--eh-ink-2)",
                 transition: "all 0.3s ease",
 
                 "&:before": {
@@ -121,7 +121,7 @@ function FAQSection() {
               }}
             >
               <AccordionSummary
-                expandIcon={<ExpandMoreIcon sx={{ color: "#94a3b8" }} />}
+                expandIcon={<ExpandMoreIcon sx={{ color: "var(--eh-grey)" }} />}
                 sx={{
                   px: 3,
                   py: 1,
@@ -142,7 +142,7 @@ function FAQSection() {
                   pt: 0,
                 }}
               >
-                <Typography color="#94a3b8" sx={{ lineHeight: 1.8 }}>
+                <Typography color="var(--eh-grey)" sx={{ lineHeight: 1.8 }}>
                   {faq.answer}
                 </Typography>
               </AccordionDetails>

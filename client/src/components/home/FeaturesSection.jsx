@@ -124,7 +124,7 @@ function FeaturesSection() {
                 flexDirection: "column",
                 alignItems: "flex-start",
                 position: "relative",
-                bgcolor: "rgba(15, 23, 42, 0.6)",
+                bgcolor: "rgb(var(--eh-panel) / 0.6)",
                 backdropFilter: "blur(12px)",
                 border: `1px solid ${alpha(theme.palette.primary.main, 0.18)}`,
                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -134,7 +134,7 @@ function FeaturesSection() {
                   transform: "translateY(-6px)",
                   borderColor: alpha(theme.palette.primary.main, 0.45),
                   boxShadow: "0 12px 30px rgba(37, 99, 235, 0.2)",
-                  bgcolor: "rgba(15, 23, 42, 0.8)",
+                  bgcolor: "rgb(var(--eh-panel) / 0.8)",
                 },
               }}
             >
@@ -161,7 +161,7 @@ function FeaturesSection() {
                 sx={{
                   fontWeight: 700,
                   mb: 1,
-                  color: "#f8fafc",
+                  color: "var(--eh-ink-2)",
                   fontSize: "1.1rem",
                 }}
               >
@@ -180,7 +180,7 @@ function FeaturesSection() {
                     fontSize: "0.65rem",
                     fontWeight: 800,
                     letterSpacing: "0.8px",
-                    color: "#34d399",
+                    color: "var(--eh-green)",
                     bgcolor: "rgba(16, 185, 129, 0.12)",
                     border: "1px solid rgba(52, 211, 153, 0.35)",
                   }}
@@ -190,7 +190,7 @@ function FeaturesSection() {
               <Typography
                 variant="body2"
                 sx={{
-                  color: "#94a3b8",
+                  color: "var(--eh-grey)",
                   lineHeight: 1.6,
                   fontSize: "0.925rem",
                 }}

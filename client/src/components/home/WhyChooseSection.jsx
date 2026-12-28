@@ -75,7 +75,7 @@ function WhyChooseSection() {
               p: { xs: 3, sm: 4 },
               borderRadius: "20px",
               height: "100%",
-              bgcolor: "rgba(15, 23, 42, 0.5)",
+              bgcolor: "rgb(var(--eh-panel) / 0.5)",
               backdropFilter: "blur(12px)",
               border: `1px solid ${alpha(theme.palette.error.main, 0.25)}`,
               boxSizing: "border-box",
@@ -84,7 +84,7 @@ function WhyChooseSection() {
             <Typography
               variant="h5"
               sx={{ fontWeight: 700, mb: 3, textAlign: "center" }}
-              color="#f87171"
+              color="var(--eh-red)"
             >
               Traditional Process
             </Typography>
@@ -106,14 +106,14 @@ function WhyChooseSection() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#ef4444",
+                      color: "var(--eh-red-mid)",
                     }}
                   >
                     <CloseIcon sx={{ fontSize: 18 }} />
                   </Box>
                   <Typography
                     variant="body1"
-                    sx={{ color: "#94a3b8", fontWeight: 500 }}
+                    sx={{ color: "var(--eh-grey)", fontWeight: 500 }}
                   >
                     {item.traditional}
                   </Typography>
@@ -139,7 +139,7 @@ function WhyChooseSection() {
           >
             <Typography
               variant="h5"
-              sx={{ fontWeight: 800, mb: 3, textAlign: "center", background: "linear-gradient(135deg, #60a5fa 0%, #c084fc 100%)",
+              sx={{ fontWeight: 800, mb: 3, textAlign: "center", background: "linear-gradient(135deg, var(--eh-blue) 0%, var(--eh-purple) 100%)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -171,7 +171,7 @@ function WhyChooseSection() {
                   </Box>
                   <Typography
                     variant="body1"
-                    sx={{ color: "#f8fafc", fontWeight: 600 }}
+                    sx={{ color: "var(--eh-ink-2)", fontWeight: 600 }}
                   >
                     {item.elevate}
                   </Typography>

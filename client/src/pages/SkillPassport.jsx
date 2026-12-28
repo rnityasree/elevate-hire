@@ -34,16 +34,16 @@ import ShieldIcon from "@mui/icons-material/Shield";
 import API from "../services/api";
 
 const glass = {
-  bgcolor: "rgba(17, 24, 39, 0.65)",
+  bgcolor: "rgb(var(--eh-card) / 0.65)",
   backdropFilter: "blur(16px)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgb(var(--eh-line) / 0.08)",
   borderRadius: "20px",
 };
 
 const inputSx = {
-  "& .MuiInputBase-root": { color: "#fff", borderRadius: "12px", bgcolor: "rgba(255,255,255,0.03)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.12)" },
-  "& .MuiInputLabel-root": { color: "rgba(203, 213, 225, 0.7)" },
+  "& .MuiInputBase-root": { color: "var(--eh-ink)", borderRadius: "12px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
+  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgb(var(--eh-line) / 0.12)" },
+  "& .MuiInputLabel-root": { color: "rgb(var(--eh-soft) / 0.7)" },
 };
 
 function formatTime(sec) {
@@ -216,11 +216,11 @@ export default function SkillPassport() {
         <Chip
           label="PROOF, NOT CLAIMS"
           size="small"
-          sx={{ mb: 2, fontWeight: 800, fontSize: "0.7rem", letterSpacing: "1.2px", color: "#60a5fa", bgcolor: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(96, 165, 250, 0.3)", borderRadius: "20px", px: 1 }}
+          sx={{ mb: 2, fontWeight: 800, fontSize: "0.7rem", letterSpacing: "1.2px", color: "var(--eh-blue)", bgcolor: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(96, 165, 250, 0.3)", borderRadius: "20px", px: 1 }}
         />
         <Typography
           variant="h3"
-          sx={{ fontWeight: 900, background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+          sx={{ fontWeight: 900, background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -229,7 +229,7 @@ export default function SkillPassport() {
         >
           Verified Skill Passport
         </Typography>
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: 640, mx: "auto" }}>
+        <Typography variant="body1" sx={{ color: "rgb(var(--eh-soft) / 0.8)", maxWidth: 640, mx: "auto" }}>
           Anyone can list skills. Prove yours with a 5-minute AI challenge or your GitHub code, and recruiters see a verified badge.
         </Typography>
       </Box>
@@ -240,21 +240,21 @@ export default function SkillPassport() {
       <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 2fr" }, gap: 3 }}>
         <Card sx={{ ...glass, p: 3, display: "flex", alignItems: "center", gap: 3 }}>
           <Box sx={{ position: "relative", display: "inline-flex" }}>
-            <CircularProgress variant="determinate" value={100} size={110} thickness={5} sx={{ color: "rgba(255,255,255,0.08)", position: "absolute" }} />
-            <CircularProgress variant="determinate" value={trust} size={110} thickness={5} sx={{ color: "#34d399" }} />
+            <CircularProgress variant="determinate" value={100} size={110} thickness={5} sx={{ color: "rgb(var(--eh-line) / 0.08)", position: "absolute" }} />
+            <CircularProgress variant="determinate" value={trust} size={110} thickness={5} sx={{ color: "var(--eh-green)" }} />
             <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column" }}>
-              <Typography variant="h5" sx={{ fontWeight: 900, color: "#fff" }}>{trust}%</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 900, color: "var(--eh-ink)" }}>{trust}%</Typography>
             </Box>
           </Box>
           <Box>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-              <ShieldIcon sx={{ color: "#34d399" }} />
-              <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>Trust Score</Typography>
+              <ShieldIcon sx={{ color: "var(--eh-green)" }} />
+              <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>Trust Score</Typography>
             </Stack>
-            <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.8)", mt: 0.5 }}>
+            <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.8)", mt: 0.5 }}>
               {passport?.verifiedCount || 0} of {skills.length} skills verified
             </Typography>
-            <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.6)" }}>
+            <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.6)" }}>
               Verified skills rank you higher with employers.
             </Typography>
           </Box>
@@ -262,10 +262,10 @@ export default function SkillPassport() {
 
         <Card sx={{ ...glass, p: 3 }}>
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1 }}>
-            <GitHubIcon sx={{ color: "#fff" }} />
-            <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>Verify with your code</Typography>
+            <GitHubIcon sx={{ color: "var(--eh-ink)" }} />
+            <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>Verify with your code</Typography>
           </Stack>
-          <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.75)", mb: 2 }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)", mb: 2 }}>
             We read your public repositories and verify skills that your projects actually use.
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
@@ -298,12 +298,12 @@ export default function SkillPassport() {
               </Alert>
               {githubResult.discovered?.length > 0 && (
                 <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", rowGap: 1, alignItems: "center" }}>
-                  <Typography variant="caption" sx={{ color: "rgba(203, 213, 225, 0.7)" }}>
+                  <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>
                     Also found in your code:
                   </Typography>
                   {githubResult.discovered.map((d) => (
                     <Tooltip key={d.skill} title={d.evidence || ""}>
-                      <Chip size="small" label={d.skill} onClick={() => openChallenge(d.skill)} sx={{ color: "#93c5fd", bgcolor: "rgba(37,99,235,0.15)" }} />
+                      <Chip size="small" label={d.skill} onClick={() => openChallenge(d.skill)} sx={{ color: "var(--eh-blue-soft)", bgcolor: "rgba(37,99,235,0.15)" }} />
                     </Tooltip>
                   ))}
                 </Stack>
@@ -316,7 +316,7 @@ export default function SkillPassport() {
       {/* Add a skill */}
       <Card sx={{ ...glass, p: 2.5 }}>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" } }}>
-          <Typography sx={{ fontWeight: 800, color: "#fff", whiteSpace: "nowrap" }}>Verify any skill:</Typography>
+          <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)", whiteSpace: "nowrap" }}>Verify any skill:</Typography>
           <TextField
             fullWidth
             size="small"
@@ -331,7 +331,7 @@ export default function SkillPassport() {
             startIcon={<AddIcon />}
             disabled={!newSkill.trim()}
             onClick={() => openChallenge(newSkill.trim())}
-            sx={{ borderRadius: "12px", fontWeight: 800, whiteSpace: "nowrap", color: "#34d399", borderColor: "rgba(52,211,153,0.4)" }}
+            sx={{ borderRadius: "12px", fontWeight: 800, whiteSpace: "nowrap", color: "var(--eh-green)", borderColor: "rgba(52,211,153,0.4)" }}
           >
             Take challenge
           </Button>
@@ -358,12 +358,12 @@ export default function SkillPassport() {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   gap: 1.5,
-                  borderColor: s.verified ? "rgba(52, 211, 153, 0.45)" : "rgba(255,255,255,0.08)",
+                  borderColor: s.verified ? "rgba(52, 211, 153, 0.45)" : "rgb(var(--eh-line) / 0.08)",
                   boxShadow: s.verified ? "0 0 24px rgba(52, 211, 153, 0.12)" : "none",
                 }}
               >
                 <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "flex-start" }} spacing={1}>
-                  <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", wordBreak: "break-word" }}>
+                  <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)", wordBreak: "break-word" }}>
                     {s.name}
                   </Typography>
                   {s.verified ? (
@@ -371,14 +371,14 @@ export default function SkillPassport() {
                       icon={s.method === "github" ? <GitHubIcon sx={{ fontSize: "16px !important" }} /> : <VerifiedIcon sx={{ fontSize: "16px !important" }} />}
                       label="Verified"
                       size="small"
-                      sx={{ fontWeight: 800, color: "#34d399", bgcolor: "rgba(16,185,129,0.15)", border: "1px solid rgba(52,211,153,0.4)", "& .MuiChip-icon": { color: "#34d399" } }}
+                      sx={{ fontWeight: 800, color: "var(--eh-green)", bgcolor: "rgba(16,185,129,0.15)", border: "1px solid rgba(52,211,153,0.4)", "& .MuiChip-icon": { color: "var(--eh-green)" } }}
                     />
                   ) : (
-                    <Chip label="Claimed" size="small" sx={{ fontWeight: 700, color: "rgba(203,213,225,0.7)", bgcolor: "rgba(255,255,255,0.05)" }} />
+                    <Chip label="Claimed" size="small" sx={{ fontWeight: 700, color: "rgb(var(--eh-soft) / 0.7)", bgcolor: "rgb(var(--eh-line) / 0.05)" }} />
                   )}
                 </Stack>
 
-                <Typography variant="body2" sx={{ color: "rgba(203, 213, 225, 0.7)", minHeight: 20 }}>
+                <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.7)", minHeight: 20 }}>
                   {s.verified ? s.evidence : "Listed on your resume, not yet proven."}
                 </Typography>
 
@@ -393,7 +393,7 @@ export default function SkillPassport() {
                     Verify now
                   </Button>
                 ) : (
-                  <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.5)" }}>
+                  <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / max(0.5, var(--eh-soft-min)))" }}>
                     {s.method === "quiz" ? `Score ${s.score}%` : "Code evidence"} · {s.verifiedAt ? new Date(s.verifiedAt).toLocaleDateString() : ""}
                   </Typography>
                 )}
@@ -409,7 +409,7 @@ export default function SkillPassport() {
         onClose={challenge && !result ? undefined : closeChallenge}
         fullWidth
         maxWidth="sm"
-        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgba(15, 23, 42, 0.97)", backgroundImage: "none", color: "#fff" } } }}
+        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgb(var(--eh-panel) / 0.97)", backgroundImage: "none", color: "var(--eh-ink)" } } }}
       >
         <DialogContent sx={{ p: { xs: 2.5, sm: 4 } }}>
           <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 2 }}>
@@ -421,11 +421,11 @@ export default function SkillPassport() {
                 <Chip
                   icon={<TimerIcon sx={{ fontSize: "18px !important" }} />}
                   label={formatTime(timeLeft)}
-                  sx={{ fontWeight: 800, color: timeLeft < 60 ? "#f87171" : "#fbbf24", bgcolor: "rgba(255,255,255,0.06)", "& .MuiChip-icon": { color: "inherit" } }}
+                  sx={{ fontWeight: 800, color: timeLeft < 60 ? "var(--eh-red)" : "var(--eh-amber)", bgcolor: "rgb(var(--eh-line) / 0.06)", "& .MuiChip-icon": { color: "inherit" } }}
                 />
               )}
               <Tooltip title={challenge && !result ? "Quit without submitting" : "Close"}>
-                <IconButton onClick={closeChallenge} sx={{ color: "rgba(255,255,255,0.7)" }}><CloseIcon /></IconButton>
+                <IconButton onClick={closeChallenge} sx={{ color: "rgb(var(--eh-line) / 0.7)" }}><CloseIcon /></IconButton>
               </Tooltip>
             </Stack>
           </Stack>
@@ -435,16 +435,16 @@ export default function SkillPassport() {
           {/* Step 1: intro */}
           {!challenge && !result && (
             <Box>
-              <Typography sx={{ color: "rgba(203,213,225,0.85)", mb: 2 }}>
+              <Typography sx={{ color: "rgb(var(--eh-soft) / 0.85)", mb: 2 }}>
                 5 practical questions · 5 minutes · score 4/5 to earn a verified badge. Questions are generated fresh by AI every time.
               </Typography>
-              <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.6)" }}>Difficulty</Typography>
+              <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.6)" }}>Difficulty</Typography>
               <Select
                 fullWidth
                 size="small"
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value)}
-                sx={{ mt: 0.5, mb: 3, color: "#fff", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.15)" } }}
+                sx={{ mt: 0.5, mb: 3, color: "var(--eh-ink)", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgb(var(--eh-line) / 0.15)" } }}
               >
                 <MenuItem value="beginner">Beginner</MenuItem>
                 <MenuItem value="intermediate">Intermediate</MenuItem>
@@ -470,9 +470,9 @@ export default function SkillPassport() {
                 <LinearProgress
                   variant="determinate"
                   value={((current + 1) / challenge.questions.length) * 100}
-                  sx={{ mb: 2, height: 6, borderRadius: 3, bgcolor: "rgba(255,255,255,0.08)", "& .MuiLinearProgress-bar": { bgcolor: "#34d399" } }}
+                  sx={{ mb: 2, height: 6, borderRadius: 3, bgcolor: "rgb(var(--eh-line) / 0.08)", "& .MuiLinearProgress-bar": { bgcolor: "#34d399" } }}
                 />
-                <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.6)" }}>
+                <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.6)" }}>
                   Question {current + 1} of {challenge.questions.length}
                 </Typography>
                 <Typography
@@ -499,8 +499,8 @@ export default function SkillPassport() {
                           borderRadius: "12px",
                           cursor: "pointer",
                           whiteSpace: "pre-wrap",
-                          border: `1px solid ${selected ? "#34d399" : "rgba(255,255,255,0.12)"}`,
-                          bgcolor: selected ? "rgba(16,185,129,0.15)" : "rgba(255,255,255,0.03)",
+                          border: `1px solid ${selected ? "#34d399" : "rgb(var(--eh-line) / 0.12)"}`,
+                          bgcolor: selected ? "rgba(16,185,129,0.15)" : "rgb(var(--eh-line) / 0.03)",
                           transition: "all 0.15s",
                           "&:hover": { borderColor: "#34d399" },
                         }}
@@ -513,7 +513,7 @@ export default function SkillPassport() {
                   })}
                 </Stack>
                 <Stack direction="row" sx={{ justifyContent: "space-between", mt: 3 }}>
-                  <Button disabled={current === 0} onClick={() => setCurrent((c) => c - 1)} sx={{ color: "rgba(203,213,225,0.8)" }}>
+                  <Button disabled={current === 0} onClick={() => setCurrent((c) => c - 1)} sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
                     Back
                   </Button>
                   {current < challenge.questions.length - 1 ? (
@@ -541,14 +541,14 @@ export default function SkillPassport() {
               <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 200, damping: 12 }}>
                 <Box sx={{ textAlign: "center", mb: 3 }}>
                   {result.passed ? (
-                    <EmojiEventsIcon sx={{ fontSize: 72, color: "#fbbf24" }} />
+                    <EmojiEventsIcon sx={{ fontSize: 72, color: "var(--eh-amber)" }} />
                   ) : (
-                    <QuizIcon sx={{ fontSize: 64, color: "#60a5fa" }} />
+                    <QuizIcon sx={{ fontSize: 64, color: "var(--eh-blue)" }} />
                   )}
                   <Typography variant="h5" sx={{ fontWeight: 900, mt: 1 }}>
                     {result.passed ? `${result.skill} verified!` : result.timedOut ? "Time's up" : "Almost there"}
                   </Typography>
-                  <Typography sx={{ color: "rgba(203,213,225,0.8)" }}>
+                  <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
                     You scored {result.score}/{result.total}.{" "}
                     {result.passed ? "The badge is now on your passport and visible to employers." : "Review the answers below and try again with fresh questions."}
                   </Typography>
@@ -557,15 +557,15 @@ export default function SkillPassport() {
 
               <Stack spacing={1.5} sx={{ maxHeight: 300, overflowY: "auto", pr: 1 }}>
                 {result.review.map((r, i) => (
-                  <Box key={i} sx={{ p: 1.5, borderRadius: "12px", bgcolor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                  <Box key={i} sx={{ p: 1.5, borderRadius: "12px", bgcolor: "rgb(var(--eh-line) / 0.04)", border: "1px solid rgb(var(--eh-line) / 0.08)" }}>
                     <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-                      {r.correct ? <CheckCircleIcon sx={{ color: "#34d399", fontSize: 20, mt: 0.2 }} /> : <CancelIcon sx={{ color: "#f87171", fontSize: 20, mt: 0.2 }} />}
+                      {r.correct ? <CheckCircleIcon sx={{ color: "var(--eh-green)", fontSize: 20, mt: 0.2 }} /> : <CancelIcon sx={{ color: "var(--eh-red)", fontSize: 20, mt: 0.2 }} />}
                       <Box>
                         <Typography variant="body2" sx={{ fontWeight: 700, whiteSpace: "pre-wrap" }}>{r.question}</Typography>
-                        <Typography variant="caption" sx={{ color: "#34d399", display: "block" }}>
+                        <Typography variant="caption" sx={{ color: "var(--eh-green)", display: "block" }}>
                           Answer: {r.options[r.correctAnswer]}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.7)" }}>{r.explanation}</Typography>
+                        <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>{r.explanation}</Typography>
                       </Box>
                     </Stack>
                   </Box>

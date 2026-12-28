@@ -192,16 +192,16 @@ const STARTING_TOKENS = 120;
 const STORE_KEY = "elevate-marketplace";
 
 const glass = {
-  bgcolor: "rgba(17, 24, 39, 0.65)",
+  bgcolor: "rgb(var(--eh-card) / 0.65)",
   backdropFilter: "blur(16px)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
+  border: "1px solid rgb(var(--eh-line) / 0.08)",
   borderRadius: "20px",
 };
 
 const inputSx = {
-  "& .MuiInputBase-root": { color: "#fff", borderRadius: "12px", bgcolor: "rgba(255,255,255,0.03)" },
-  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.12)" },
-  "& .MuiInputLabel-root": { color: "rgba(203, 213, 225, 0.7)" },
+  "& .MuiInputBase-root": { color: "var(--eh-ink)", borderRadius: "12px", bgcolor: "rgb(var(--eh-line) / 0.03)" },
+  "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgb(var(--eh-line) / 0.12)" },
+  "& .MuiInputLabel-root": { color: "rgb(var(--eh-soft) / 0.7)" },
 };
 
 const norm = (s) => String(s || "").toLowerCase().replace(/[\s._-]/g, "");
@@ -408,7 +408,7 @@ export default function Marketplace() {
           gap: 1.6,
           position: "relative",
           transition: "all 0.25s ease",
-          borderColor: s.mine ? "rgba(96,165,250,0.45)" : gaps.length ? "rgba(52,211,153,0.35)" : "rgba(255,255,255,0.08)",
+          borderColor: s.mine ? "rgba(96,165,250,0.45)" : gaps.length ? "rgba(52,211,153,0.35)" : "rgb(var(--eh-line) / 0.08)",
           "&:hover": { transform: "translateY(-4px)", boxShadow: `0 14px 34px -10px ${s.color}66` },
         }}
       >
@@ -419,22 +419,22 @@ export default function Marketplace() {
           </Avatar>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
-              <Typography sx={{ fontWeight: 800, color: "#fff" }} noWrap>
+              <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)" }} noWrap>
                 {s.sellerName}
               </Typography>
               {s.verified?.length > 0 && (
                 <Tooltip title={`Verified on Skill Passport: ${s.verified.join(", ")}`}>
-                  <VerifiedIcon sx={{ fontSize: 18, color: "#34d399" }} />
+                  <VerifiedIcon sx={{ fontSize: 18, color: "var(--eh-green)" }} />
                 </Tooltip>
               )}
             </Stack>
-            <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.7)", display: "block" }} noWrap>
+            <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)", display: "block" }} noWrap>
               {s.role}
             </Typography>
           </Box>
           {s.mine && (
             <Tooltip title="Remove listing">
-              <IconButton size="small" onClick={() => removeListing(s.id)} sx={{ color: "rgba(255,255,255,0.6)" }}>
+              <IconButton size="small" onClick={() => removeListing(s.id)} sx={{ color: "rgb(var(--eh-line) / 0.6)" }}>
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -442,7 +442,7 @@ export default function Marketplace() {
         </Stack>
 
         {/* Title */}
-        <Typography sx={{ fontWeight: 800, color: "#fff", fontSize: compact ? "1rem" : "1.05rem", lineHeight: 1.35, minHeight: compact ? 0 : 48 }}>
+        <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)", fontSize: compact ? "1rem" : "1.05rem", lineHeight: 1.35, minHeight: compact ? 0 : 48 }}>
           {s.title}
         </Typography>
 
@@ -460,7 +460,7 @@ export default function Marketplace() {
                 sx={{
                   fontWeight: 700,
                   fontSize: "0.72rem",
-                  color: isGap ? "#34d399" : "#93c5fd",
+                  color: isGap ? "var(--eh-green)" : "var(--eh-blue-soft)",
                   bgcolor: isGap ? "rgba(16,185,129,0.14)" : "rgba(37,99,235,0.14)",
                   border: `1px solid ${isGap ? "rgba(52,211,153,0.35)" : "rgba(96,165,250,0.25)"}`,
                   "& .MuiChip-icon": { color: "inherit", fontSize: 14 },
@@ -471,13 +471,13 @@ export default function Marketplace() {
         </Stack>
 
         {gaps.length > 0 && !compact && (
-          <Typography variant="caption" sx={{ color: "#34d399", fontWeight: 700, display: "flex", alignItems: "center", gap: 0.5 }}>
+          <Typography variant="caption" sx={{ color: "var(--eh-green)", fontWeight: 700, display: "flex", alignItems: "center", gap: 0.5 }}>
             <TrendingUpIcon sx={{ fontSize: 16 }} /> Teaches {gaps.join(", ")}, missing from your job matches
           </Typography>
         )}
 
         {/* Meta */}
-        <Stack direction="row" spacing={2} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5, color: "rgba(203,213,225,0.75)" }}>
+        <Stack direction="row" spacing={2} sx={{ alignItems: "center", flexWrap: "wrap", rowGap: 0.5, color: "rgb(var(--eh-soft) / 0.75)" }}>
           {s.reviewsCount > 0 ? (
             <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
               <Rating value={s.rating} precision={0.1} readOnly size="small" />
@@ -486,7 +486,7 @@ export default function Marketplace() {
               </Typography>
             </Stack>
           ) : (
-            <Chip size="small" label="New" sx={{ fontWeight: 800, color: "#60a5fa", bgcolor: "rgba(37,99,235,0.15)" }} />
+            <Chip size="small" label="New" sx={{ fontWeight: 800, color: "var(--eh-blue)", bgcolor: "rgba(37,99,235,0.15)" }} />
           )}
           <Typography variant="caption" sx={{ display: "flex", alignItems: "center", gap: 0.4 }}>
             <ScheduleIcon sx={{ fontSize: 14 }} /> {s.duration} min
@@ -497,17 +497,17 @@ export default function Marketplace() {
         </Stack>
 
         {/* Price + action */}
-        <Box sx={{ mt: "auto", pt: 1.5, borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+        <Box sx={{ mt: "auto", pt: 1.5, borderTop: "1px solid rgb(var(--eh-line) / 0.06)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1 }}>
           <Box>
-            <Typography sx={{ fontWeight: 900, color: "#fbbf24", fontSize: "1.25rem", display: "flex", alignItems: "center", gap: 0.5 }}>
+            <Typography sx={{ fontWeight: 900, color: "var(--eh-amber)", fontSize: "1.25rem", display: "flex", alignItems: "center", gap: 0.5 }}>
               <TollIcon sx={{ fontSize: 20 }} /> {s.price}
             </Typography>
-            <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.55)" }}>
+            <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / max(0.55, var(--eh-soft-min)))" }}>
               {s.sessions > 0 ? `${s.sessions} sessions done` : "tokens / session"}
             </Typography>
           </Box>
           {s.mine ? (
-            <Chip label="Live" size="small" sx={{ fontWeight: 800, color: "#34d399", bgcolor: "rgba(16,185,129,0.15)" }} />
+            <Chip label="Live" size="small" sx={{ fontWeight: 800, color: "var(--eh-green)", bgcolor: "rgba(16,185,129,0.15)" }} />
           ) : (
             <Button
               variant="contained"
@@ -530,16 +530,16 @@ export default function Marketplace() {
       {/* Header */}
       <Box sx={{ textAlign: "center", pt: 1 }}>
         <Chip
-          icon={<GroupsIcon sx={{ fontSize: "16px !important", color: "#60a5fa !important" }} />}
+          icon={<GroupsIcon sx={{ fontSize: "16px !important", color: "var(--eh-blue) !important" }} />}
           label="LEARN FROM STUDENTS WHO JUST DID IT"
           size="small"
-          sx={{ mb: 2, fontWeight: 800, fontSize: "0.7rem", letterSpacing: "1.2px", color: "#60a5fa", bgcolor: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(96, 165, 250, 0.3)", borderRadius: "20px", px: 1 }}
+          sx={{ mb: 2, fontWeight: 800, fontSize: "0.7rem", letterSpacing: "1.2px", color: "var(--eh-blue)", bgcolor: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(96, 165, 250, 0.3)", borderRadius: "20px", px: 1 }}
         />
         <Typography
           variant="h3"
           sx={{
             fontWeight: 900,
-            background: "linear-gradient(135deg, #FFFFFF 20%, #93C5FD 60%, #60A5FA 100%)",
+            background: "linear-gradient(135deg, var(--eh-head-1) 20%, var(--eh-head-2) 60%, var(--eh-head-3) 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             fontSize: { xs: "2rem", sm: "2.75rem", md: "3.25rem" },
@@ -548,7 +548,7 @@ export default function Marketplace() {
         >
           Peer Marketplace
         </Typography>
-        <Typography variant="body1" sx={{ color: "rgba(203, 213, 225, 0.8)", maxWidth: 660, mx: "auto" }}>
+        <Typography variant="body1" sx={{ color: "rgb(var(--eh-soft) / 0.8)", maxWidth: 660, mx: "auto" }}>
           Book 1-on-1 sessions with seniors who cracked the interview, the internship or the admit you're aiming for. Pay in tokens, earn them back by teaching what you know.
         </Typography>
       </Box>
@@ -568,17 +568,17 @@ export default function Marketplace() {
           }}
         >
           <Box>
-            <Typography variant="caption" sx={{ color: "rgba(226,232,240,0.85)", fontWeight: 700 }}>
+            <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.85)", fontWeight: 700 }}>
               Your token wallet
             </Typography>
             <AnimatePresence mode="wait">
               <motion.div key={tokens} initial={{ y: -8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 8, opacity: 0 }}>
-                <Typography sx={{ fontWeight: 900, fontSize: "2.6rem", color: "#fff", display: "flex", alignItems: "center", gap: 1, lineHeight: 1.2 }}>
-                  <TollIcon sx={{ fontSize: 36, color: "#fbbf24" }} /> {tokens}
+                <Typography sx={{ fontWeight: 900, fontSize: "2.6rem", color: "var(--eh-ink)", display: "flex", alignItems: "center", gap: 1, lineHeight: 1.2 }}>
+                  <TollIcon sx={{ fontSize: 36, color: "var(--eh-amber)" }} /> {tokens}
                 </Typography>
               </motion.div>
             </AnimatePresence>
-            <Typography variant="body2" sx={{ color: "rgba(226,232,240,0.8)" }}>
+            <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.8)" }}>
               {bookings.length} upcoming session{bookings.length === 1 ? "" : "s"} · {myListings.length} listing{myListings.length === 1 ? "" : "s"}
             </Typography>
           </Box>
@@ -593,19 +593,19 @@ export default function Marketplace() {
         </Card>
 
         <Card sx={{ ...glass, p: 3 }}>
-          <Typography sx={{ fontWeight: 800, color: "#fff", mb: 2 }}>How it works</Typography>
+          <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)", mb: 2 }}>How it works</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 2 }}>
             {[
               { icon: <SearchIcon />, title: "Find a senior", text: "Filter by what you need: code review, mock interviews, DSA or study abroad." },
               { icon: <EventAvailableIcon />, title: "Book with tokens", text: "Pick a slot. Tokens are refunded if you cancel." },
               { icon: <TollIcon />, title: "Teach to earn", text: "List what you're good at and earn tokens when juniors book you." },
             ].map((step, i) => (
-              <Box key={step.title} sx={{ p: 2, borderRadius: "14px", bgcolor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <Box key={step.title} sx={{ p: 2, borderRadius: "14px", bgcolor: "rgb(var(--eh-line) / 0.03)", border: "1px solid rgb(var(--eh-line) / 0.06)" }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.8 }}>
-                  <Avatar sx={{ width: 28, height: 28, fontSize: 14, fontWeight: 800, bgcolor: "rgba(37,99,235,0.25)", color: "#93c5fd" }}>{i + 1}</Avatar>
-                  <Typography sx={{ fontWeight: 800, color: "#fff", fontSize: "0.95rem" }}>{step.title}</Typography>
+                  <Avatar sx={{ width: 28, height: 28, fontSize: 14, fontWeight: 800, bgcolor: "rgba(37,99,235,0.25)", color: "var(--eh-blue-soft)" }}>{i + 1}</Avatar>
+                  <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)", fontSize: "0.95rem" }}>{step.title}</Typography>
                 </Stack>
-                <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.75)" }}>
+                <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)" }}>
                   {step.text}
                 </Typography>
               </Box>
@@ -618,12 +618,12 @@ export default function Marketplace() {
       {recommended.length > 0 && (
         <Box>
           <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
-            <AutoAwesomeIcon sx={{ color: "#34d399" }} />
-            <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
+            <AutoAwesomeIcon sx={{ color: "var(--eh-green)" }} />
+            <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
               Picked for your skill gaps
             </Typography>
           </Stack>
-          <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.7)", mb: 2 }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.7)", mb: 2 }}>
             Based on skills missing from your job matches: {skillGaps.join(", ")}.
           </Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2.5 }}>
@@ -638,8 +638,8 @@ export default function Marketplace() {
       {bookings.length > 0 && (
         <Card sx={{ ...glass, p: 3 }}>
           <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2 }}>
-            <ScheduleIcon sx={{ color: "#fbbf24" }} />
-            <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff" }}>
+            <ScheduleIcon sx={{ color: "var(--eh-amber)" }} />
+            <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>
               My upcoming sessions
             </Typography>
           </Stack>
@@ -647,17 +647,17 @@ export default function Marketplace() {
             {bookings.map((b) => (
               <Box
                 key={b.id}
-                sx={{ p: 1.8, borderRadius: "14px", bgcolor: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}
+                sx={{ p: 1.8, borderRadius: "14px", bgcolor: "rgb(var(--eh-line) / 0.03)", border: "1px solid rgb(var(--eh-line) / 0.06)", display: "flex", alignItems: "center", gap: 2, flexWrap: "wrap" }}
               >
                 <Avatar sx={{ fontWeight: 800, background: `linear-gradient(135deg, ${b.color}, ${b.color}99)` }}>{initials(b.sellerName)}</Avatar>
                 <Box sx={{ flex: 1, minWidth: 200 }}>
-                  <Typography sx={{ fontWeight: 800, color: "#fff" }}>{b.title}</Typography>
-                  <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.75)" }}>
+                  <Typography sx={{ fontWeight: 800, color: "var(--eh-ink)" }}>{b.title}</Typography>
+                  <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.75)" }}>
                     with {b.sellerName} · {b.slot} · {b.duration} min
                   </Typography>
                 </Box>
-                <Chip label={`${b.price} tokens`} size="small" sx={{ fontWeight: 800, color: "#fbbf24", bgcolor: "rgba(245,158,11,0.12)" }} />
-                <Button size="small" onClick={() => cancelBooking(b)} sx={{ color: "#f87171", fontWeight: 700, textTransform: "none" }}>
+                <Chip label={`${b.price} tokens`} size="small" sx={{ fontWeight: 800, color: "var(--eh-amber)", bgcolor: "rgba(245,158,11,0.12)" }} />
+                <Button size="small" onClick={() => cancelBooking(b)} sx={{ color: "var(--eh-red)", fontWeight: 700, textTransform: "none" }}>
                   Cancel &amp; refund
                 </Button>
               </Box>
@@ -676,13 +676,13 @@ export default function Marketplace() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             sx={inputSx}
-            slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "rgba(203,213,225,0.6)" }} /></InputAdornment> } }}
+            slotProps={{ input: { startAdornment: <InputAdornment position="start"><SearchIcon sx={{ color: "rgb(var(--eh-soft) / 0.6)" }} /></InputAdornment> } }}
           />
           <Select
             size="small"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            sx={{ minWidth: 230, flexShrink: 0, color: "#fff", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.12)" } }}
+            sx={{ minWidth: 230, flexShrink: 0, color: "var(--eh-ink)", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgb(var(--eh-line) / 0.12)" } }}
           >
             <MenuItem value="recommended">Sort: Recommended</MenuItem>
             <MenuItem value="rating">Sort: Top rated</MenuItem>
@@ -702,11 +702,11 @@ export default function Marketplace() {
                   flexShrink: 0,
                   fontWeight: 700,
                   px: 0.5,
-                  color: active ? "#fff" : "rgba(203,213,225,0.85)",
-                  bgcolor: active ? "#2563eb" : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${active ? "#2563eb" : "rgba(255,255,255,0.1)"}`,
+                  color: active ? "#fff" : "rgb(var(--eh-soft) / 0.85)",
+                  bgcolor: active ? "#2563eb" : "rgb(var(--eh-line) / 0.04)",
+                  border: `1px solid ${active ? "#2563eb" : "rgb(var(--eh-line) / 0.1)"}`,
                   "& .MuiChip-icon": { color: "inherit", fontSize: 18 },
-                  "&:hover": { bgcolor: active ? "#1d4ed8" : "rgba(255,255,255,0.08)" },
+                  "&:hover": { bgcolor: active ? "#1d4ed8" : "rgb(var(--eh-line) / 0.08)" },
                 }}
               />
             );
@@ -716,13 +716,13 @@ export default function Marketplace() {
 
       {/* Grid */}
       <Box>
-        <Typography variant="h6" sx={{ fontWeight: 800, color: "#fff", mb: 2 }}>
-          {category === "All" ? "All sessions" : category} <Typography component="span" sx={{ color: "rgba(203,213,225,0.6)", fontWeight: 600 }}>· {visible.length}</Typography>
+        <Typography variant="h6" sx={{ fontWeight: 800, color: "var(--eh-ink)", mb: 2 }}>
+          {category === "All" ? "All sessions" : category} <Typography component="span" sx={{ color: "rgb(var(--eh-soft) / 0.6)", fontWeight: 600 }}>· {visible.length}</Typography>
         </Typography>
         {visible.length === 0 ? (
           <Card sx={{ ...glass, p: 5, textAlign: "center" }}>
-            <StorefrontIcon sx={{ fontSize: 48, color: "rgba(203,213,225,0.4)", mb: 1 }} />
-            <Typography sx={{ color: "rgba(203,213,225,0.8)", mb: 2 }}>No sessions match that yet. Why not be the first to offer one?</Typography>
+            <StorefrontIcon sx={{ fontSize: 48, color: "rgb(var(--eh-soft) / max(0.4, var(--eh-soft-min)))", mb: 1 }} />
+            <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)", mb: 2 }}>No sessions match that yet. Why not be the first to offer one?</Typography>
             <Button variant="outlined" startIcon={<AddIcon />} onClick={() => setOfferOpen(true)} sx={{ borderRadius: "12px", fontWeight: 800 }}>
               Offer a session
             </Button>
@@ -743,7 +743,7 @@ export default function Marketplace() {
             ))}
           </Box>
         )}
-        <Typography variant="caption" sx={{ display: "block", mt: 2, color: "rgba(203,213,225,0.45)", textAlign: "center" }}>
+        <Typography variant="caption" sx={{ display: "block", mt: 2, color: "rgb(var(--eh-soft) / max(0.45, var(--eh-soft-min)))", textAlign: "center" }}>
           Sample mentors shown for demo. Bookings and tokens are saved in this browser.
         </Typography>
       </Box>
@@ -754,7 +754,7 @@ export default function Marketplace() {
         onClose={() => setBookingService(null)}
         fullWidth
         maxWidth="sm"
-        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgba(15, 23, 42, 0.97)", backgroundImage: "none", color: "#fff" } } }}
+        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgb(var(--eh-panel) / 0.97)", backgroundImage: "none", color: "var(--eh-ink)" } } }}
       >
         {bookingService && (
           <DialogContent sx={{ p: { xs: 2.5, sm: 4 } }}>
@@ -765,16 +765,16 @@ export default function Marketplace() {
                 </Avatar>
                 <Box>
                   <Typography sx={{ fontWeight: 900 }}>{bookingService.sellerName}</Typography>
-                  <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.7)" }}>{bookingService.role}</Typography>
+                  <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.7)" }}>{bookingService.role}</Typography>
                 </Box>
               </Stack>
-              <IconButton onClick={() => setBookingService(null)} sx={{ color: "rgba(255,255,255,0.7)" }}><CloseIcon /></IconButton>
+              <IconButton onClick={() => setBookingService(null)} sx={{ color: "rgb(var(--eh-line) / 0.7)" }}><CloseIcon /></IconButton>
             </Stack>
 
             {!bookingDone ? (
               <>
                 <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }}>{bookingService.title}</Typography>
-                <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.75)", mb: 3 }}>
+                <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)", mb: 3 }}>
                   {bookingService.duration} min · {bookingService.price} tokens · free cancellation
                 </Typography>
 
@@ -782,7 +782,7 @@ export default function Marketplace() {
                 <Stack spacing={1.5} sx={{ mb: 3 }}>
                   {slots.map((d) => (
                     <Box key={d.label}>
-                      <Typography variant="caption" sx={{ color: "rgba(203,213,225,0.6)", fontWeight: 700 }}>{d.label}</Typography>
+                      <Typography variant="caption" sx={{ color: "rgb(var(--eh-soft) / 0.6)", fontWeight: 700 }}>{d.label}</Typography>
                       <Stack direction="row" spacing={1} sx={{ mt: 0.5, flexWrap: "wrap", rowGap: 1 }}>
                         {d.times.map((t) => {
                           const value = `${d.label}, ${t}`;
@@ -794,10 +794,10 @@ export default function Marketplace() {
                               onClick={() => setSlot(value)}
                               sx={{
                                 fontWeight: 700,
-                                color: active ? "#fff" : "rgba(203,213,225,0.85)",
-                                bgcolor: active ? "#2563eb" : "rgba(255,255,255,0.04)",
-                                border: `1px solid ${active ? "#2563eb" : "rgba(255,255,255,0.12)"}`,
-                                "&:hover": { bgcolor: active ? "#1d4ed8" : "rgba(255,255,255,0.08)" },
+                                color: active ? "#fff" : "rgb(var(--eh-soft) / 0.85)",
+                                bgcolor: active ? "#2563eb" : "rgb(var(--eh-line) / 0.04)",
+                                border: `1px solid ${active ? "#2563eb" : "rgb(var(--eh-line) / 0.12)"}`,
+                                "&:hover": { bgcolor: active ? "#1d4ed8" : "rgb(var(--eh-line) / 0.08)" },
                               }}
                             />
                           );
@@ -824,8 +824,8 @@ export default function Marketplace() {
                 )}
 
                 <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-                  <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.75)" }}>
-                    Balance after: <strong style={{ color: "#fbbf24" }}>{Math.max(tokens - bookingService.price, 0)}</strong> tokens
+                  <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)" }}>
+                    Balance after: <strong style={{ color: "var(--eh-amber)" }}>{Math.max(tokens - bookingService.price, 0)}</strong> tokens
                   </Typography>
                   <Button
                     variant="contained"
@@ -840,12 +840,12 @@ export default function Marketplace() {
             ) : (
               <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 220, damping: 14 }}>
                 <Box sx={{ textAlign: "center", py: 3 }}>
-                  <CheckCircleIcon sx={{ fontSize: 72, color: "#34d399" }} />
+                  <CheckCircleIcon sx={{ fontSize: 72, color: "var(--eh-green)" }} />
                   <Typography variant="h5" sx={{ fontWeight: 900, mt: 1 }}>You're booked!</Typography>
-                  <Typography sx={{ color: "rgba(203,213,225,0.8)", mt: 1 }}>
+                  <Typography sx={{ color: "rgb(var(--eh-soft) / 0.8)", mt: 1 }}>
                     {bookingService.sellerName} · {slot}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.6)", mt: 0.5, mb: 3 }}>
+                  <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.6)", mt: 0.5, mb: 3 }}>
                     {bookingService.price} tokens used. It's in "My upcoming sessions".
                   </Typography>
                   <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ justifyContent: "center" }}>
@@ -871,14 +871,14 @@ export default function Marketplace() {
         onClose={() => setOfferOpen(false)}
         fullWidth
         maxWidth="sm"
-        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgba(15, 23, 42, 0.97)", backgroundImage: "none", color: "#fff" } } }}
+        slotProps={{ paper: { sx: { ...glass, bgcolor: "rgb(var(--eh-panel) / 0.97)", backgroundImage: "none", color: "var(--eh-ink)" } } }}
       >
         <DialogContent sx={{ p: { xs: 2.5, sm: 4 } }}>
           <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
             <Typography variant="h6" sx={{ fontWeight: 900 }}>Offer a session</Typography>
-            <IconButton onClick={() => setOfferOpen(false)} sx={{ color: "rgba(255,255,255,0.7)" }}><CloseIcon /></IconButton>
+            <IconButton onClick={() => setOfferOpen(false)} sx={{ color: "rgb(var(--eh-line) / 0.7)" }}><CloseIcon /></IconButton>
           </Stack>
-          <Typography variant="body2" sx={{ color: "rgba(203,213,225,0.75)", mb: 3 }}>
+          <Typography variant="body2" sx={{ color: "rgb(var(--eh-soft) / 0.75)", mb: 3 }}>
             Teach what you're good at. Verified skills on your Skill Passport show a green badge on your listing.
           </Typography>
 
@@ -895,7 +895,7 @@ export default function Marketplace() {
               fullWidth
               value={offer.category}
               onChange={(e) => setOffer({ ...offer, category: e.target.value })}
-              sx={{ color: "#fff", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgba(255,255,255,0.12)" } }}
+              sx={{ color: "var(--eh-ink)", borderRadius: "12px", "& .MuiOutlinedInput-notchedOutline": { borderColor: "rgb(var(--eh-line) / 0.12)" } }}
             >
               {CATEGORIES.filter((c) => c.name !== "All").map((c) => (
                 <MenuItem key={c.name} value={c.name}>{c.name}</MenuItem>
@@ -911,7 +911,7 @@ export default function Marketplace() {
             />
             <Box>
               <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.5 }}>
-                Price: <span style={{ color: "#fbbf24" }}>{offer.price} tokens</span>
+                Price: <span style={{ color: "var(--eh-amber)" }}>{offer.price} tokens</span>
               </Typography>
               <Slider value={offer.price} min={10} max={100} step={5} onChange={(_, v) => setOffer({ ...offer, price: v })} />
             </Box>
@@ -932,7 +932,7 @@ export default function Marketplace() {
           >
             Publish listing
           </Button>
-          <Button fullWidth onClick={() => navigate("/skill-passport")} sx={{ mt: 1, textTransform: "none", color: "#34d399", fontWeight: 700 }}>
+          <Button fullWidth onClick={() => navigate("/skill-passport")} sx={{ mt: 1, textTransform: "none", color: "var(--eh-green)", fontWeight: 700 }}>
             Verify your skills first for a badge →
           </Button>
         </DialogContent>
