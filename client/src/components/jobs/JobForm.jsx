@@ -15,6 +15,16 @@ import {
 import JobBasicInfo from "./JobBasicInfo";
 import JobDetails from "./JobDetails";
 
+// Date -> the format a date-time box needs, in the user's own time zone
+const toLocalInput = (value) => {
+    if (!value) return "";
+    const d = new Date(value);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+};
+
+const alertedText = (n) =>
+    n ? ` ${n} matching student${n > 1 ? "s were" : " was"} alerted.` : "";
+
 function JobForm({ mode = "create" }) {
 
     const navigate = useNavigate();
@@ -44,6 +54,9 @@ function JobForm({ mode = "create" }) {
         vacancies: 1,
 
         applicationDeadline: "",
+        interviewTimestamp: "",
+        applyLink: "",
+        status: "Open",
 
         skills: "",
 
@@ -111,6 +124,12 @@ function JobForm({ mode = "create" }) {
                     ? job.applicationDeadline.substring(0, 10)
                     : "",
 
+                interviewTimestamp: toLocalInput(job.interviewTimestamp),
+
+                applyLink: job.applyLink || "",
+
+                status: job.status || "Open",
+
                 skills: Array.isArray(job.skills)
                     ? job.skills.join(", ")
                     : "",
@@ -164,6 +183,10 @@ function JobForm({ mode = "create" }) {
 
                 ...formData,
 
+                interviewTimestamp: formData.interviewTimestamp
+                    ? new Date(formData.interviewTimestamp).toISOString()
+                    : "",
+
                 skills: formData.skills
                     .split(",")
                     .map(skill => skill.trim())
@@ -173,7 +196,7 @@ function JobForm({ mode = "create" }) {
 
             if (mode === "create") {
 
-                await API.post(
+                const res = await API.post(
 
                     "/employer/jobs",
 
@@ -191,7 +214,11 @@ function JobForm({ mode = "create" }) {
 
                 );
 
-                setSuccess("Opportunity posted successfully.");
+                setSuccess(
+                    formData.status === "Open"
+                        ? `Opportunity posted.${alertedText(res.data.alerted)}`
+                        : "Saved. Students can't see it until you set it to Open."
+                );
 
                 setFormData({
 
@@ -210,6 +237,9 @@ function JobForm({ mode = "create" }) {
                     vacancies: 1,
 
                     applicationDeadline: "",
+        interviewTimestamp: "",
+        applyLink: "",
+        status: "Open",
 
                     skills: "",
 
@@ -223,7 +253,7 @@ function JobForm({ mode = "create" }) {
 
             } else {
 
-                await API.put(
+                const res = await API.put(
 
                     `/employer/jobs/${id}`,
 
@@ -241,13 +271,13 @@ function JobForm({ mode = "create" }) {
 
                 );
 
-                setSuccess("Opportunity updated successfully.");
+                setSuccess(`Opportunity updated.${alertedText(res.data.alerted)}`);
 
                 setTimeout(() => {
 
                     navigate("/employer/jobs");
 
-                }, 1000);
+                }, 1500);
 
             }
 

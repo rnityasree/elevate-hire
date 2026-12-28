@@ -94,7 +94,12 @@ function Jobs() {
           },
         }
       );
-      window.open(job.applyLink || job.applyUrl, "_blank");
+      const link = job.applyLink || job.applyUrl;
+      if (/^https?:\/\//i.test(link || "")) {
+        window.open(link, "_blank", "noopener");
+      } else {
+        alert("Application sent. The company can now see your profile.");
+      }
     } catch (err) {
       console.error(err);
       alert(err.response?.data?.message || "Unable to apply.");

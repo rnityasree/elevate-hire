@@ -2,7 +2,8 @@ const express = require("express");
 const router = express.Router();
 
 const { protect } = require("../middleware/authMiddleware");
-const { getRecommendedJobs, createJob } = require("../controllers/jobController");
+const { getRecommendedJobs } = require("../controllers/jobController");
+const { createJob } = require("../controllers/employerJobController");
 
 // @route   GET /api/jobs
 // @desc    Get skill-matched job recommendations for students

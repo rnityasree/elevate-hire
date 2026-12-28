@@ -2,6 +2,7 @@ const Job = require("../models/Job");
 const Application = require("../models/Application");
 const { askGeminiJSON } = require("../utils/gemini");
 const { getStudentSkills, matchJob, computeSkillGaps } = require("../utils/skillMatch");
+const { openJobs } = require("../utils/jobStatus");
 
 // Pages the Copilot is allowed to send the student to
 const PAGES = {
@@ -29,7 +30,7 @@ async function buildContext(userId) {
     const student = await getStudentSkills(userId);
 
     const [jobs, applications] = await Promise.all([
-        Job.find({ isActive: true }).select("title company location skills employmentType opportunityType").lean(),
+        Job.find(openJobs()).select("title company location skills employmentType opportunityType").lean(),
         Application.find({ user: userId }).populate("job", "title company").sort({ updatedAt: -1 }).lean(),
     ]);
 

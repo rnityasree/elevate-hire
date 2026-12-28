@@ -1,38 +1,12 @@
-const Employer = require("../models/Employer");
+const { getEmployer } = require("../utils/employerAccess");
 
 // ===============================
 // Get Company Profile
 // ===============================
 const getCompanyProfile = async (req, res) => {
     try {
-        console.log("=================================");
-        console.log("Logged in User ID:", req.user.id);
-
-        const employers = await Employer.find();
-
-        console.log("All Employer Records:");
-
-        employers.forEach((emp) => {
-            console.log({
-                employerId: emp._id.toString(),
-                user: emp.user ? emp.user.toString() : null,
-                companyName: emp.companyName,
-            });
-        });
-
-        const employer = await Employer.findOne({
-            user: req.user.id,
-        });
-
-        console.log("Employer Found:", employer);
-        console.log("=================================");
-
-        if (!employer) {
-            return res.status(404).json({
-                success: false,
-                message: "Employer profile not found",
-            });
-        }
+        const employer = await getEmployer(req, res);
+        if (!employer) return;
 
         res.status(200).json({
             success: true,
@@ -53,16 +27,8 @@ const getCompanyProfile = async (req, res) => {
 // ===============================
 const updateCompanyProfile = async (req, res) => {
     try {
-        const employer = await Employer.findOne({
-            user: req.user.id,
-        });
-
-        if (!employer) {
-            return res.status(404).json({
-                success: false,
-                message: "Employer profile not found",
-            });
-        }
+        const employer = await getEmployer(req, res);
+        if (!employer) return;
 
         const {
             companyName,

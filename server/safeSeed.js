@@ -38,6 +38,14 @@ async function runSafeSeed() {
       console.log(" Recruiter account already exists. Kept intact.");
     }
 
+    // The company profile that owns the demo jobs (needed for the employer dashboard)
+    await db.collection("employers").updateOne(
+      { user: recruiter._id },
+      { $setOnInsert: { user: recruiter._id, companyName: "ElevateHire AI", companyEmail: recruiterEmail, companySize: "11-50", createdAt: new Date(), updatedAt: new Date() } },
+      { upsert: true }
+    );
+    const employer = await db.collection("employers").findOne({ user: recruiter._id });
+
     // 2. Add realistic active jobs with <=48h urgent triggers
     const now = new Date();
     const urgentDate = new Date(now.getTime() + 24 * 60 * 60 * 1000); // 24h away (triggers urgent alert)
@@ -48,16 +56,17 @@ async function runSafeSeed() {
         title: "Senior Full Stack Engineer",
         company: "ElevateHire AI",
         location: "Bengaluru, India (Hybrid)",
-        employmentType: "Full-time",
+        employmentType: "Full Time",
         salary: "₹8,50,000 - ₹12,00,000 / year",
-        experienceLevel: "Entry-level",
+        experienceLevel: "Entry Level",
         skills: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "JavaScript"],
         interviewDate: "Tomorrow at 10:30 AM",
-        interviewTimestamp: urgentDate.toISOString(),
-        applyLink: "/jobs",
+        interviewTimestamp: urgentDate,
+        applyLink: "",
         description: "Urgent recruitment drive for full-stack developers. Rapid 48h technical screening.",
         isActive: true,
-        employer: recruiter._id,
+        status: "Open",
+        employer: employer._id,
         createdBy: recruiter._id,
         updatedAt: new Date()
       },
@@ -67,14 +76,15 @@ async function runSafeSeed() {
         location: "Remote",
         employmentType: "Internship",
         salary: "₹35,000 / month",
-        experienceLevel: "Entry-level",
+        experienceLevel: "Entry Level",
         skills: ["React", "JavaScript", "Tailwind CSS", "HTML5", "CSS3"],
         interviewDate: "Tomorrow at 3:00 PM",
-        interviewTimestamp: urgentDate.toISOString(),
-        applyLink: "/jobs",
+        interviewTimestamp: urgentDate,
+        applyLink: "",
         description: "Fast-track technical round for responsive UI components and interactive layouts.",
         isActive: true,
-        employer: recruiter._id,
+        status: "Open",
+        employer: employer._id,
         createdBy: recruiter._id,
         updatedAt: new Date()
       },
@@ -82,16 +92,17 @@ async function runSafeSeed() {
         title: "Backend Platform Engineer",
         company: "CloudScale Systems",
         location: "Bengaluru, India",
-        employmentType: "Full-time",
+        employmentType: "Full Time",
         salary: "₹9,00,000 - ₹14,00,000 / year",
-        experienceLevel: "Mid-level",
+        experienceLevel: "Mid Level",
         skills: ["Node.js", "Express", "MongoDB", "Redis", "Docker"],
         interviewDate: "Next Week Wednesday",
-        interviewTimestamp: laterDate.toISOString(),
-        applyLink: "/jobs",
+        interviewTimestamp: laterDate,
+        applyLink: "",
         description: "Scale distributed microservices, REST APIs, and database query throughput.",
         isActive: true,
-        employer: recruiter._id,
+        status: "Open",
+        employer: employer._id,
         createdBy: recruiter._id,
         updatedAt: new Date()
       }

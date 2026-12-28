@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const University = require("../models/University");
+const { protect } = require("../middleware/authMiddleware");
 
 const samplePrograms = [
   {
@@ -84,7 +85,7 @@ router.get("/", async (req, res) => {
 });
 
 // POST /api/abroad/seed
-router.post("/seed", async (req, res) => {
+router.post("/seed", protect, async (req, res) => {
   try {
     await University.deleteMany({});
     const seeded = await University.insertMany(samplePrograms);

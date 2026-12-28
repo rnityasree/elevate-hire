@@ -37,6 +37,18 @@ const applicationSchema = new mongoose.Schema(
             default: null
         },
 
+        // Private to the company: the student never sees these
+        shortlisted: {
+            type: Boolean,
+            default: false
+        },
+
+        employerNotes: {
+            type: String,
+            default: "",
+            maxlength: 2000
+        },
+
         appliedDate: {
             type: Date,
             default: Date.now

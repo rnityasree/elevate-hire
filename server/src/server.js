@@ -26,10 +26,12 @@ const copilotRoutes = require("./routes/copilotRoutes");
 const employerApplicantsRoutes = require("./routes/employerApplicantsRoutes");
 const readinessRoutes = require("./routes/readinessRoutes");
 
+const { refreshOldResumes } = require("./controllers/resumeController");
+
 const app = express();
 
 // Connect MongoDB
-connectDB();
+connectDB().then(refreshOldResumes);
 
 // Allowed Origins for Local Development & Vercel Production
 const allowedOrigins = [

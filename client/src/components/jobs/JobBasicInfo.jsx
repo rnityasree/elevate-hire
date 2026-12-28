@@ -116,6 +116,56 @@ function JobBasicInfo({ formData, handleChange }) {
                 />
             </Grid>
 
+            <Grid size={{ xs: 12, md: 6 }}>
+
+                <TextField
+                    fullWidth
+                    type="datetime-local"
+                    label="Interview Date (optional)"
+                    name="interviewTimestamp"
+                    value={formData.interviewTimestamp}
+                    onChange={handleChange}
+                    helperText="Shown in the job alert students receive"
+                    slotProps={{ inputLabel: {
+                        shrink: true
+                    } }}
+                />
+
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 6 }}>
+
+                <TextField
+                    select
+                    fullWidth
+                    label="Visibility"
+                    name="status"
+                    value={formData.status}
+                    onChange={handleChange}
+                    helperText="Only Open opportunities are shown to students"
+                >
+
+                    <MenuItem value="Open">Open</MenuItem>
+                    <MenuItem value="Draft">Draft</MenuItem>
+                    <MenuItem value="Closed">Closed</MenuItem>
+
+                </TextField>
+
+            </Grid>
+
+            <Grid size={{ xs: 12 }}>
+
+                <TextField
+                    fullWidth
+                    label="External Application Link (optional)"
+                    name="applyLink"
+                    value={formData.applyLink}
+                    onChange={handleChange}
+                    placeholder="Leave empty to receive applications here on ElevateHire"
+                />
+
+            </Grid>
+
         </Grid>
 
     );

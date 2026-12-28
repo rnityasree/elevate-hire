@@ -1,5 +1,7 @@
 const Application = require("../models/Application");
 const Job = require("../models/Job");
+const { isJobOpen } = require("../utils/jobStatus");
+const { notifyEmployerOfApplicant } = require("../utils/jobAlerts");
 
 exports.saveJob = async (req, res) => {
     try {
@@ -63,6 +65,14 @@ exports.applyJob = async (req, res) => {
 
         }
 
+        if (!isJobOpen(job)) {
+
+            return res.status(400).json({
+                message: "This job is closed and no longer accepts applications."
+            });
+
+        }
+
         let application = await Application.findOne({
             user: req.user.id,
             job: jobId
@@ -70,10 +80,14 @@ exports.applyJob = async (req, res) => {
 
         if (application) {
 
+            const isNew = application.status === "Saved";
+
             application.status = "Applied";
             application.appliedDate = new Date();
 
             await application.save();
+
+            if (isNew) notifyEmployerOfApplicant(job, req.user.id);
 
             return res.json(application);
 
@@ -85,6 +99,8 @@ exports.applyJob = async (req, res) => {
             status: "Applied",
             appliedDate: new Date()
         });
+
+        notifyEmployerOfApplicant(job, req.user.id);
 
         res.status(201).json(application);
 

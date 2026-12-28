@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import API from "../services/api";
+import { readScannedPdf } from "../services/scannedPdf";
 
 import {
     Box,
@@ -31,6 +32,9 @@ function ResumeUpload() {
     const [error, setError] = useState("");
     const [resumeData, setResumeData] = useState(null);
 
+    // Progress while a scanned PDF is being read in the browser
+    const [scan, setScan] = useState(null);
+
     const handleFileChange = (event) => {
         const selectedFile = event.target.files[0];
 
@@ -40,7 +44,7 @@ function ResumeUpload() {
 
         if (!selectedFile) return;
 
-        if (selectedFile.type !== "application/pdf") {
+        if (selectedFile.type !== "application/pdf" && !/\.pdf$/i.test(selectedFile.name)) {
             setError("Please select a PDF file only.");
             setFile(null);
             return;
@@ -71,14 +75,44 @@ function ResumeUpload() {
                 return;
             }
 
-            const formData = new FormData();
-            formData.append("resume", file);
+            const send = (ocrText) => {
+                const formData = new FormData();
+                formData.append("resume", file);
+                if (ocrText) formData.append("ocrText", ocrText);
 
-            const response = await API.post("/resume/upload", formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data"
+                return API.post("/resume/upload", formData, {
+                    headers: {
+                        "Content-Type": "multipart/form-data"
+                    }
+                });
+            };
+
+            let response;
+
+            try {
+                response = await send();
+            } catch (err) {
+                // The PDF is a scan: read the page images here, then send the text along
+                if (err.response?.data?.code !== "NEEDS_OCR") throw err;
+
+                setScan({ page: 1, pages: 1, percent: 0 });
+
+                let text = "";
+                try {
+                    text = await readScannedPdf(file, setScan);
+                } catch (scanError) {
+                    console.error(scanError);
+                    setError("This scanned PDF couldn't be read. Please try a clearer scan or a PDF exported from Word or Google Docs.");
+                    return;
                 }
-            });
+
+                if (!text.trim()) {
+                    setError("No text was found in this PDF. Please upload a clearer scan.");
+                    return;
+                }
+
+                response = await send(text);
+            }
 
             setMessage(response.data.message);
             setResumeData(response.data.resume);
@@ -91,6 +125,7 @@ function ResumeUpload() {
             );
         } finally {
             setLoading(false);
+            setScan(null);
         }
     };
 
@@ -154,7 +189,7 @@ function ResumeUpload() {
                     color="text.secondary"
                     sx={{ mb: 4 }}
                 >
-                    Supported format: PDF only
+                    PDF only, up to 10 MB. Scanned PDFs work too.
                 </Typography>
 
                 <Button
@@ -206,13 +241,18 @@ function ResumeUpload() {
 
                 {loading && (
                     <Box sx={{ mt: 4 }}>
-                        <LinearProgress />
+                        <LinearProgress
+                            variant={scan ? "determinate" : "indeterminate"}
+                            value={scan?.percent || 0}
+                        />
                         <Typography
                             variant="body2"
                             color="text.secondary"
                             sx={{ mt: 1 }}
                         >
-                            Uploading and analyzing your resume...
+                            {scan
+                                ? `Scanned PDF found. Reading page ${scan.page} of ${scan.pages} (${scan.percent}%)...`
+                                : "Uploading and analyzing your resume..."}
                         </Typography>
                     </Box>
                 )}

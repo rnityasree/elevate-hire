@@ -96,6 +96,18 @@ const jobSchema = new mongoose.Schema(
             type: Date
         },
 
+        // Optional. Interviews within 48 hours also trigger a WhatsApp alert (if Twilio is set up)
+        interviewTimestamp: {
+            type: Date
+        },
+
+        // Students already told about this job, so nobody gets the same alert twice
+        alertedUsers: {
+            type: [mongoose.Schema.Types.ObjectId],
+            default: [],
+            select: false
+        },
+
         applyLink: {
             type: String,
             default: ""

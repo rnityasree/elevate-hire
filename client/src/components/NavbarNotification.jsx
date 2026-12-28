@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Box,
   IconButton,
@@ -16,54 +17,79 @@ import NotificationsIcon from "@mui/icons-material/Notifications";
 import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
 import WorkIcon from "@mui/icons-material/Work";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import PersonIcon from "@mui/icons-material/Person";
 
-const NavbarNotification = () => {
+import API from "../services/api";
+
+const REFRESH_MS = 60000;
+
+function timeAgo(date) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(date)) / 60000));
+  if (mins < 1) return "Just now";
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1440) return `${Math.floor(mins / 60)}h ago`;
+  return `${Math.floor(mins / 1440)}d ago`;
+}
+
+// tokenKey: "token" for students, "employerToken" for companies
+const NavbarNotification = ({ tokenKey = "token" }) => {
+  const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState(null);
   const open = Boolean(anchorEl);
 
-  // Sample notifications data (Connects to backend /api/notifications)
-  const [notifications, setNotifications] = useState([
-    {
-      id: 1,
-      type: "interview",
-      title: "Interview Scheduled",
-      message: "Frontend Lead at TechCorp on July 30, 10:00 AM.",
-      time: "10m ago",
-      read: false,
-    },
-    {
-      id: 2,
-      type: "career_summary",
-      title: "Weekly Career Summary Ready",
-      message: "Your resume ATS score improved by +12% this week!",
-      time: "2h ago",
-      read: false,
-    },
-    {
-      id: 3,
-      type: "job_alert",
-      title: "New Job Match: Senior React Developer",
-      message: "95% match with your profile skills.",
-      time: "1d ago",
-      read: true,
-    },
-  ]);
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
 
-  const unreadCount = notifications.filter((n) => !n.read).length;
+  const auth = useCallback(
+    () => ({ headers: { Authorization: `Bearer ${localStorage.getItem(tokenKey)}` } }),
+    [tokenKey]
+  );
 
-  const handleClick = (event) => setAnchorEl(event.currentTarget);
+  const load = useCallback(() => {
+    if (!localStorage.getItem(tokenKey) || document.hidden) return;
+    API.get("/notifications", auth())
+      .then((res) => {
+        setNotifications(res.data.notifications || []);
+        setUnreadCount(res.data.unread || 0);
+      })
+      .catch(() => {}); // the bell simply keeps what it had
+  }, [auth, tokenKey]);
+
+  useEffect(() => {
+    load();
+    const timer = setInterval(load, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [load]);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+    load();
+  };
   const handleClose = () => setAnchorEl(null);
 
   const handleMarkAllRead = () => {
-    setNotifications(notifications.map((n) => ({ ...n, read: true })));
+    setNotifications((list) => list.map((n) => ({ ...n, read: true })));
+    setUnreadCount(0);
+    API.put("/notifications/read", {}, auth()).catch(() => {});
+  };
+
+  const openItem = (item) => {
+    handleClose();
+    if (!item.read) {
+      setNotifications((list) => list.map((n) => (n._id === item._id ? { ...n, read: true } : n)));
+      setUnreadCount((n) => Math.max(0, n - 1));
+      API.put("/notifications/read", { id: item._id }, auth()).catch(() => {});
+    }
+    if (item.link) navigate(item.link);
   };
 
   const getIcon = (type) => {
     switch (type) {
       case "interview":
         return <CalendarMonthIcon sx={{ color: "#60a5fa", fontSize: 20 }} />;
-      case "career_summary":
+      case "applicant":
+        return <PersonIcon sx={{ color: "#60a5fa", fontSize: 20 }} />;
+      case "invite":
         return <AutoAwesomeIcon sx={{ color: "#c084fc", fontSize: 20 }} />;
       default:
         return <WorkIcon sx={{ color: "#34d399", fontSize: 20 }} />;
@@ -72,7 +98,7 @@ const NavbarNotification = () => {
 
   return (
     <Box>
-      <IconButton onClick={handleClick} sx={{ color: "#f3f4f6" }}>
+      <IconButton onClick={handleClick} aria-label="Notifications" sx={{ color: "#f3f4f6" }}>
         <Badge badgeContent={unreadCount} color="error">
           <NotificationsIcon />
         </Badge>
@@ -136,8 +162,8 @@ const NavbarNotification = () => {
         ) : (
           notifications.map((item) => (
             <MenuItem
-              key={item.id}
-              onClick={handleClose}
+              key={item._id}
+              onClick={() => openItem(item)}
               sx={{
                 p: 2,
                 whiteSpace: "normal",
@@ -171,7 +197,7 @@ const NavbarNotification = () => {
                     variant="caption"
                     sx={{ color: "rgba(203, 213, 225, 0.4)", fontSize: "0.65rem", mt: 0.5, display: "block" }}
                   >
-                    {item.time}
+                    {timeAgo(item.createdAt)}
                   </Typography>
                 </Box>
               </Stack>

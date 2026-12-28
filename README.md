@@ -47,7 +47,8 @@ ElevateHire is an end-to-end career platform that bridges the gap between gradua
 
 **For students**
 * **Smart Job Matching:** every job shows a match %, matched skills and missing skills (understands spelling variants like *NodeJS = Node.js*, *HTML5 = HTML*).
-* **Resume Upload, Analysis & ATS Score:** PDF parsing, skill extraction, ATS scoring and AI improvement suggestions.
+* **Resume Upload, Analysis & ATS Score:** reads normal and scanned (image) PDFs, finds skills, projects and experience, and shows where every ATS point came from.
+* **Job alerts:** a bell notification and an email when a company posts a job that matches the student's skills.
 * **AI Resume Builder, Cover Letter, Job Match:** Gemini-powered writing and comparison tools.
 * **AI Interview Prep & Mock Interview:** role-specific questions and a conversational mock interview.
 * **Personal Career Roadmap:** AI roadmap built around the skills the student already has, linked to the matching detailed roadmap on [roadmap.sh](https://roadmap.sh).
@@ -55,11 +56,13 @@ ElevateHire is an end-to-end career platform that bridges the gap between gradua
 * **Government Jobs, Study Abroad, Video Resume** modules.
 
 **For employers**
-* Post, edit and manage opportunities; company profile.
-* Applicants ranked by verified skills, with match % and status management.
+* Live dashboard; post, edit, publish, close and reopen opportunities; company profile.
+* Applicants ranked by verified skills, match, resume score or date, with the reasons behind each match.
+* Open and download each applicant's resume, shortlist them and keep private notes.
+* Find matching students who haven't applied yet and invite them.
 
 **Notifications**
-* **Standard window:** HTML job-match digests via Nodemailer (Gmail SMTP).
+* **Standard window:** HTML job-match emails through the Brevo API, or Gmail SMTP when no Brevo key is set.
 * **48-hour urgent window:** WhatsApp alerts via the Twilio Messaging API for short-notice interview drives.
 
 ---
@@ -109,14 +112,19 @@ ElevateHire is an end-to-end career platform that bridges the gap between gradua
 
 ---
 
-## 📊 Evaluation & Benchmarks (N = 100 Test Set)
+## 📊 Evaluation & Benchmarks
 
-| Metric | Measured Value | Evaluation Context |
+Measured with `cd server && npm run eval` (no internet, database or AI key needed). The test set is 12 hand-labelled, synthetic resumes that were never used to tune the rules, matched against 17 jobs (204 pairs).
+
+| What is measured | Precision | Recall | F1-Score |
+| --- | --- | --- | --- |
+| **Finding skills in a resume** | **98.6%** | **88.3%** | **93.2%** |
+| **Finding project titles** | **88.9%** | **94.1%** | **91.4%** |
+
+Before the reader was rebuilt, the same test gave an F1 of 46.5% for skills. Student-to-job fit was right on all 204 pairs, but only 4 of them are true matches, so that number needs a larger test set before it means much.
+
+| Metric | Value | Context |
 | --- | --- | --- |
-| **Accuracy** | **88.00%** | Overall correct qualification classification rate |
-| **Precision** | **89.36%** | Correctly qualified candidates among total matches |
-| **Recall (Sensitivity)** | **85.71%** | Qualified applicants successfully identified from pool |
-| **F1-Score** | **87.50%** | Harmonic mean balancing precision and discovery |
 | **DB Query Latency** | **32 ms** | Candidate filtering across array indices |
 | **WhatsApp Dispatch Latency** | **420 ms** | Average transit time via Twilio Gateway |
 | **API Response Time** | **45 ms** | Non-blocking execution on Node.js event loop (non-AI endpoints) |
@@ -185,6 +193,9 @@ All endpoints except auth require `Authorization: Bearer <token>`.
 | `GET` | `/api/jobs` | Recommended jobs with match %, matched and missing skills |
 | `GET` | `/api/employer/applicants` | Employer view: applicants ranked by verified skills |
 | `PUT` | `/api/employer/applicants/:id/status` | Employer updates an applicant's status |
+| `GET` | `/api/employer/applicants/:id/resume/file` | The applicant's resume PDF (only for the company they applied to) |
+| `GET` | `/api/employer/applicants/candidates/:jobId` | Matching students who haven't applied |
+| `GET` | `/api/notifications` | The logged-in user's notifications |
 
 ---
 
@@ -202,6 +213,12 @@ JWT_SECRET=your_jwt_secret_key
 # Nodemailer
 EMAIL_USER=your_email@gmail.com
 EMAIL_PASS=your_gmail_app_password
+
+# Email on Render: free services block Gmail SMTP, so use a free Brevo key there
+BREVO_API_KEY=
+EMAIL_FROM=the_sender_address_you_verified_in_brevo
+# Website address used in email links (optional)
+CLIENT_URL=
 
 # Twilio
 TWILIO_ACCOUNT_SID=your_twilio_account_sid
@@ -260,6 +277,5 @@ node test-trigger.js
 ## 🗺️ Roadmap
 
 * Connect the Peer Marketplace and Mentorship modules to the backend (real listings, bookings and token ledger)
-* Persistent cloud storage for uploaded resumes
 * Rate limiting and role-based access control on all employer endpoints
-* Automated tests for the matching engine and readiness score
+* A larger, real-world test set for the matching engine

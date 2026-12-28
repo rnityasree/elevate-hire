@@ -58,6 +58,28 @@ const resumeSchema = new mongoose.Schema(
             default: 0
         },
 
+        // Where the ATS points came from, with a tip for each part
+        atsBreakdown: [
+            {
+                _id: false,
+                label: String,
+                points: Number,
+                max: Number,
+                tip: String
+            }
+        ],
+
+        // True when the text was read from a scanned (image) PDF
+        scanned: {
+            type: Boolean,
+            default: false
+        },
+
+        parserVersion: {
+            type: Number,
+            default: 0
+        },
+
         analysisCompleted: {
             type: Boolean,
             default: false

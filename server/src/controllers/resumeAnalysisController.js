@@ -17,6 +17,10 @@ const getResumeAnalysis = async (req, res) => {
 
             atsScore: resume.atsScore,
 
+            atsBreakdown: resume.atsBreakdown || [],
+
+            scanned: Boolean(resume.scanned),
+
             skills: resume.skills,
 
             projects: resume.projects,

@@ -1,14 +1,10 @@
-const nodemailer = require("nodemailer");
 const twilio = require("twilio");
 
-// Initialize Nodemailer Transporter with Gmail App Password
-const transporter = nodemailer.createTransport({
-  service: "gmail",
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
+const { sendEmail } = require("../services/emailService");
+const CLIENT_URL = require("../config/clientUrl");
+
+// Company names and titles are typed by people, so make them safe to put inside an HTML email
+const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Initialize Twilio Client conditionally
 let twilioClient = null;
@@ -24,7 +20,7 @@ async function sendJobEmailNotification(studentEmail, studentName, jobDetails) {
     const isUrgent = jobDetails.isUrgent || false;
 
     const mailOptions = {
-      from: `"ElevateHire Alert Engine" <${process.env.EMAIL_USER}>`,
+      from: "ElevateHire Job Alerts",
       to: studentEmail,
       subject: `${isUrgent ? "🚨 URGENT INTERVIEW ALERT: " : "💼 New Job Match: "}${jobDetails.title} at ${jobDetails.company}`,
       html: `
@@ -32,30 +28,29 @@ async function sendJobEmailNotification(studentEmail, studentName, jobDetails) {
           <h2 style="color: #60a5fa; margin-top: 0;">
             ${isUrgent ? "🔥 Urgent 48-Hour Interview Alert" : "🎯 New Skill-Matched Job Opportunity"}
           </h2>
-          <p style="font-size: 16px;">Hi <strong>${studentName}</strong>,</p>
+          <p style="font-size: 16px;">Hi <strong>${esc(studentName)}</strong>,</p>
           <p style="font-size: 15px; color: #cbd5e1;">A new position matching your technical skills has been posted on ElevateHire!</p>
           
           <div style="background-color: rgba(255, 255, 255, 0.05); padding: 18px; border-radius: 10px; margin: 20px 0; border: 1px solid rgba(255, 255, 255, 0.1);">
-            <p style="margin: 6px 0; font-size: 15px;"><strong>Role:</strong> <span style="color: #60a5fa;">${jobDetails.title}</span></p>
-            <p style="margin: 6px 0; font-size: 15px;"><strong>Company:</strong> ${jobDetails.company}</p>
-            <p style="margin: 6px 0; font-size: 15px;"><strong>Interview Date:</strong> <span style="color: ${isUrgent ? "#f59e0b" : "#60a5fa"}; font-weight: bold;">${jobDetails.interviewDate || "To be scheduled"}</span></p>
-            <p style="margin: 6px 0; font-size: 15px;"><strong>Matching Skills:</strong> ${jobDetails.skills ? jobDetails.skills.join(", ") : "N/A"}</p>
+            <p style="margin: 6px 0; font-size: 15px;"><strong>Role:</strong> <span style="color: #60a5fa;">${esc(jobDetails.title)}</span></p>
+            <p style="margin: 6px 0; font-size: 15px;"><strong>Company:</strong> ${esc(jobDetails.company)}</p>
+            <p style="margin: 6px 0; font-size: 15px;"><strong>Interview Date:</strong> <span style="color: ${isUrgent ? "#f59e0b" : "#60a5fa"}; font-weight: bold;">${esc(jobDetails.interviewDate || "To be scheduled")}</span></p>
+            <p style="margin: 6px 0; font-size: 15px;"><strong>Matching Skills:</strong> ${esc(jobDetails.skills?.length ? jobDetails.skills.join(", ") : "N/A")}</p>
           </div>
 
           <p style="font-size: 14px; color: #94a3b8;">Log in to your ElevateHire portal to review the job requirements and apply.</p>
           
           <div style="text-align: center; margin-top: 25px;">
-            <a href="http://localhost:5173/jobs" style="background-color: #2563eb; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; display: inline-block;">View Opportunity</a>
+            <a href="${CLIENT_URL}/jobs" style="background-color: #2563eb; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; display: inline-block;">View Opportunity</a>
           </div>
         </div>
       `,
     };
 
-    const info = await transporter.sendMail(mailOptions);
+    const info = await sendEmail(mailOptions);
     console.log("✅ Opportunity Email Dispatched:", info.messageId);
     return { success: true, messageId: info.messageId };
   } catch (error) {
-    console.error("❌ Email Alert Failed:", error);
     return { success: false, error: error.message };
   }
 }
@@ -70,7 +65,10 @@ async function sendJobSMSNotification(phone, studentName, jobDetails) {
   }
 
   try {
-    const recipientFormatted = phone.startsWith("whatsapp:") ? phone : `whatsapp:${phone}`;
+    // Indian numbers are often saved without the country code
+    const digits = phone.replace(/[^\d+]/g, "");
+    const number = /^\d{10}$/.test(digits) ? `+91${digits}` : digits;
+    const recipientFormatted = `whatsapp:${number}`;
     const senderFormatted = `whatsapp:${process.env.TWILIO_PHONE_NUMBER}`;
     const contentSid = process.env.TWILIO_CONTENT_SID;
 

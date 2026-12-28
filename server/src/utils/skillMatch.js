@@ -1,19 +1,47 @@
 // Shared skill-matching helpers for the Copilot, Debrief and employer views.
 const Resume = require("../models/Resume");
 const User = require("../models/User");
+const { SKILL_ALIASES } = require("./skillExtractor");
 
-// Common spellings of the same skill
+const key = (s) => String(s || "").toLowerCase().replace(/[\s._-]/g, "");
+
+// Common spellings of the same skill, plus every alias the resume reader knows
 const ALIASES = {
     html5: "html", css3: "css", js: "javascript", es6: "javascript", ts: "typescript",
     reactjs: "react", expressjs: "express", mongo: "mongodb", postgres: "postgresql",
-    tailwind: "tailwindcss", vuejs: "vue", nextjs: "next", golang: "go",
+    tailwind: "tailwindcss", vuejs: "vue", nextjs: "next", golang: "go", node: "nodejs", angularjs: "angular",
+    ml: "machinelearning", dl: "deeplearning", msexcel: "excel", microsoftexcel: "excel", advancedexcel: "excel",
+    corejava: "java", advancedjava: "java", python3: "python", oracledatabase: "oracle",
 };
+SKILL_ALIASES.forEach(([name, ...others]) => {
+    const target = ALIASES[key(name)] || key(name);
+    others.forEach((o) => { if (!ALIASES[key(o)] && key(o) !== target) ALIASES[key(o)] = target; });
+});
 
 // "Node.js", "NodeJS", "node js" (and HTML5/HTML) all count as the same skill
-const norm = (s) => {
-    const key = String(s || "").toLowerCase().replace(/[\s._-]/g, "");
-    return ALIASES[key] || key;
+const norm = (s) => ALIASES[key(s)] || key(s);
+
+// Knowing the left skill means knowing the right one: a MySQL user meets a "SQL" requirement
+const IMPLIES = {
+    mysql: ["sql"], postgresql: ["sql"], sqlserver: ["sql"], sqlite: ["sql"], oracle: ["sql"],
+    django: ["python"], flask: ["python"], fastapi: ["python"], pandas: ["python"], numpy: ["python"], scikitlearn: ["python"],
+    springboot: ["java", "spring"], spring: ["java"], hibernate: ["java"],
+    react: ["javascript"], next: ["react", "javascript"], redux: ["javascript"], express: ["nodejs", "javascript"], nodejs: ["javascript"],
+    typescript: ["javascript"], jquery: ["javascript"], laravel: ["php"], bootstrap: ["css"], tailwindcss: ["css"],
+    github: ["git"], gitlab: ["git"], tensorflow: ["machinelearning"], pytorch: ["machinelearning"], flutter: ["dart"],
 };
+
+/** Normalised skill set, including the skills they imply. */
+function toSkillSet(names) {
+    const set = new Set();
+    [...names].forEach((n) => {
+        const k = norm(n);
+        if (!k) return;
+        set.add(k);
+        (IMPLIES[k] || []).forEach((i) => set.add(i));
+    });
+    return set;
+}
 
 /**
  * Collect every skill a student has: resume skills, profile skills and verified badges.
@@ -35,7 +63,7 @@ async function getStudentSkills(userId) {
         user,
         resume,
         all: [...claimed.values()],
-        allSet: new Set(claimed.keys()),
+        allSet: toSkillSet(claimed.keys()),
         verified,
         verifiedSet: new Set(verified.map(norm)),
     };
@@ -79,4 +107,4 @@ function computeSkillGaps(jobs, skillSet, limit = 5) {
         .slice(0, limit);
 }
 
-module.exports = { norm, getStudentSkills, matchJob, computeSkillGaps };
+module.exports = { norm, toSkillSet, getStudentSkills, matchJob, computeSkillGaps };

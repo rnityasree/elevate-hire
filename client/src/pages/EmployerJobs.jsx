@@ -28,6 +28,8 @@ function EmployerJobs() {
 
     const [error, setError] = useState("");
 
+    const [notice, setNotice] = useState("");
+
     const fetchJobs = async () => {
 
         try {
@@ -65,6 +67,45 @@ function EmployerJobs() {
         fetchJobs();
 
     }, []);
+
+    // Close, reopen or publish without opening the form
+    const setStatus = async (id, status) => {
+
+        setError("");
+        setNotice("");
+
+        try {
+
+            const token = localStorage.getItem("employerToken");
+
+            const res = await API.put(
+                `/employer/jobs/${id}`,
+                { status },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setNotice(
+                status === "Closed"
+                    ? "Closed. Students can no longer see or apply to it."
+                    : `Now open to students.${res.data.alerted ? ` ${res.data.alerted} matching student${res.data.alerted > 1 ? "s" : ""} alerted.` : ""}`
+            );
+
+            fetchJobs();
+
+        } catch (err) {
+
+            setError(
+                err.response?.data?.message ||
+                "Failed to update opportunity."
+            );
+
+        }
+
+    };
 
     const deleteJob = async (id) => {
 
@@ -159,6 +200,20 @@ function EmployerJobs() {
 
             )}
 
+            {notice && (
+
+                <Alert
+                    severity="success"
+                    sx={{ mb: 2 }}
+                    onClose={() => setNotice("")}
+                >
+
+                    {notice}
+
+                </Alert>
+
+            )}
+
             <TableContainer component={Paper}>
 
                 <Table>
@@ -188,6 +243,10 @@ function EmployerJobs() {
                             </TableCell>
 
                             <TableCell>
+                                Applicants
+                            </TableCell>
+
+                            <TableCell>
                                 Created
                             </TableCell>
 
@@ -210,7 +269,7 @@ function EmployerJobs() {
                                     <TableRow>
 
                                         <TableCell
-                                            colSpan={7}
+                                            colSpan={8}
                                             align="center"
                                         >
 
@@ -233,9 +292,9 @@ function EmployerJobs() {
                                         <TableCell>
 
                                             <Chip
-                                                label={job.opportunityType}
+                                                label={job.opportunityType || "Job"}
                                                 color={
-                                                    job.opportunityType === "Job"
+                                                    (job.opportunityType || "Job") === "Job"
                                                         ? "primary"
                                                         : job.opportunityType === "Internship"
                                                             ? "success"
@@ -266,13 +325,29 @@ function EmployerJobs() {
                                         <TableCell>
 
                                             <Chip
-                                                label={job.status}
+                                                label={job.expired && job.status === "Open" ? "Expired" : job.status || "Open"}
                                                 color={
-                                                    job.status === "Open"
+                                                    job.visibleToStudents
                                                         ? "success"
                                                         : "default"
                                                 }
                                             />
+
+                                        </TableCell>
+
+                                        <TableCell>
+
+                                            <Button
+                                                size="small"
+                                                sx={{ whiteSpace: "nowrap" }}
+                                                onClick={() =>
+                                                    navigate(`/employer/applicants?jobId=${job._id}`)
+                                                }
+                                            >
+
+                                                {job.applicantCount || 0} view
+
+                                            </Button>
 
                                         </TableCell>
 
@@ -297,6 +372,31 @@ function EmployerJobs() {
                                             >
 
                                                 Edit
+
+                                            </Button>
+
+                                            <Button
+                                                size="small"
+                                                sx={{ mr: 1 }}
+                                                onClick={() =>
+                                                    navigate(`/employer/candidates?jobId=${job._id}`)
+                                                }
+                                            >
+
+                                                Candidates
+
+                                            </Button>
+
+                                            <Button
+                                                size="small"
+                                                color={["Draft", "Closed"].includes(job.status) ? "success" : "warning"}
+                                                sx={{ mr: 1 }}
+                                                onClick={() =>
+                                                    setStatus(job._id, ["Draft", "Closed"].includes(job.status) ? "Open" : "Closed")
+                                                }
+                                            >
+
+                                                {job.status === "Draft" ? "Publish" : job.status === "Closed" ? "Reopen" : "Close"}
 
                                             </Button>
 

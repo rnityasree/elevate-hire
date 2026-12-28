@@ -18,8 +18,11 @@ import {
     Work,
     Description,
     Business,
+    PersonSearch,
     Logout
 } from "@mui/icons-material";
+
+import NavbarNotification from "../components/NavbarNotification";
 
 const drawerWidth = 250;
 
@@ -38,6 +41,11 @@ const menuItems = [
         text: "Applicants",
         icon: <Description />,
         path: "/employer/applicants"
+    },
+    {
+        text: "Find Candidates",
+        icon: <PersonSearch />,
+        path: "/employer/candidates"
     },
     {
         text: "Company Profile",
@@ -79,7 +87,9 @@ function EmployerLayout() {
                         ElevateHire Employer Portal
                     </Typography>
 
-                    <Typography sx={{ mr: 3 }}>
+                    <NavbarNotification tokenKey="employerToken" />
+
+                    <Typography sx={{ ml: 1, mr: 3 }}>
                         {employer.companyName || "Employer"}
                     </Typography>
 

@@ -17,6 +17,7 @@ function JobDetails({ formData, handleChange }) {
                     value={formData.skills}
                     onChange={handleChange}
                     placeholder="React, Node.js, MongoDB"
+                    helperText="Used to rank applicants and alert matching students"
                 />
             </Grid>
 

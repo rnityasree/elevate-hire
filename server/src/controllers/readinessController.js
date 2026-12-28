@@ -1,5 +1,6 @@
 const Job = require("../models/Job");
 const Application = require("../models/Application");
+const { openJobs } = require("../utils/jobStatus");
 const { norm, getStudentSkills, matchJob, computeSkillGaps } = require("../utils/skillMatch");
 
 // Weights of each part of the score (they add up to 100)
@@ -21,7 +22,7 @@ const getReadiness = async (req, res) => {
         const student = await getStudentSkills(req.user.id);
 
         const [jobs, applications] = await Promise.all([
-            Job.find({ isActive: true }).select("title company skills").lean(),
+            Job.find(openJobs()).select("title company skills").lean(),
             Application.find({ user: req.user.id }).select("status").lean(),
         ]);
 

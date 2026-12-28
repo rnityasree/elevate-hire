@@ -68,6 +68,7 @@ const ResumeAnalysis = () => {
   const certifications = data?.certifications || [];
   const experience = data?.experience || [];
   const atsScore = data?.atsScore || 0;
+  const atsBreakdown = data?.atsBreakdown || [];
 
   return (
     <Box
@@ -448,6 +449,46 @@ const ResumeAnalysis = () => {
           )}
         </Paper>
       </Box>
+
+      {/* Where the ATS points came from */}
+      {atsBreakdown.length > 0 && (
+        <Paper
+          elevation={0}
+          sx={{
+            p: 3.5,
+            borderRadius: "20px",
+            bgcolor: "rgba(17, 24, 39, 0.65)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
+          }}
+        >
+          <Typography variant="h6" sx={{ fontWeight: 800, color: "text.primary" }}>
+            How your ATS score adds up
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            {atsScore} out of 100. The tips show where you can gain more points.
+          </Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, columnGap: 5, rowGap: 2.5 }}>
+            {atsBreakdown.map((part) => (
+              <Box key={part.label}>
+                <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.7 }}>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>{part.label}</Typography>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: "text.primary" }}>{part.points}/{part.max}</Typography>
+                </Stack>
+                <LinearProgress
+                  variant="determinate"
+                  value={(part.points / part.max) * 100}
+                  color={part.points >= part.max * 0.8 ? "success" : part.points >= part.max * 0.4 ? "warning" : "error"}
+                  sx={{ height: 7, borderRadius: 4 }}
+                />
+                {part.tip && (
+                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.7 }}>{part.tip}</Typography>
+                )}
+              </Box>
+            ))}
+          </Box>
+        </Paper>
+      )}
 
       {/* Full Width Experience Card */}
       <Paper

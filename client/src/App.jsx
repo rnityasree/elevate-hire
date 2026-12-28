@@ -62,6 +62,7 @@ import EmployerJobs from "./pages/EmployerJobs";
 
 import CompanyProfile from "./pages/employer/CompanyProfile";
 import EmployerApplicants from "./pages/EmployerApplicants";
+import EmployerCandidates from "./pages/EmployerCandidates";
 
 function ProtectedLayout({ children }) {
   return (
@@ -112,6 +113,7 @@ function AppContent() {
                 <Route path="post-job" element={<PostJob />} />
                 <Route path="jobs/edit/:id" element={<EditJob />} />
                 <Route path="applicants" element={<EmployerApplicants />} />
+                <Route path="candidates" element={<EmployerCandidates />} />
                 <Route path="profile" element={<CompanyProfile />} />
               </Route>
 
